@@ -21,6 +21,8 @@ export async function loadOrder(id: string): Promise<OrderWithItems | null> {
 
 /** Opens the provider's payment page for an unpaid order. Returns null when there is nothing to do online. */
 export async function startPayment(order: OrderWithItems) {
+  // Forget the earlier payment page first: closing it sends an "expired" notice, which must not cancel this retry.
+  if (order.payment_reference) await serviceClient().from("orders").update({ payment_reference: null }).eq("id", order.id);
   const started = await getProvider(order.payment_provider)?.start(order);
   if (!started) return null;
   await serviceClient().from("orders").update({ payment_reference: started.reference }).eq("id", order.id);

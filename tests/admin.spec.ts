@@ -54,13 +54,14 @@ test("add, publish, edit and delete a product with images, options and collectio
 
   await page.goto(`/admin/products?q=${encodeURIComponent(name)}`);
   await page.getByRole("link", { name }).click();
+  await expect(page.getByLabel("Stock, option 1")).toHaveValue("4");
   // a sale happens while the form is open: saving must not undo it
   const db = service();
   const { data: v } = await db.from("product_variants").select("id, products!inner(slug)").eq("products.slug", slug).eq("size", "45 cm").single();
   await db.from("product_variants").update({ stock: 3 }).eq("id", v!.id);
   await page.getByLabel("Price", { exact: true }).fill("990");
   await page.getByRole("button", { name: "Save product" }).click();
-  await expect(page.getByText("Product saved.").or(page.getByLabel("Stock, option 1").and(page.locator('[value="3"]')))).toBeVisible();
+  await expect(page.getByText("Product saved.")).toBeVisible();
   expect((await db.from("product_variants").select("stock").eq("id", v!.id).single()).data!.stock).toBe(3);
   await page.goto(`/products/${slug}`);
   await expect(page.getByText("From $990").first()).toBeVisible();

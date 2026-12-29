@@ -338,7 +338,7 @@ declare
 begin
   select coalesce(jsonb_agg(jsonb_build_object(
       'variant_id', v.id, 'product_id', p.id, 'slug', p.slug, 'name', p.name,
-      'label', concat_ws(' · ', nullif(v.size, ''), nullif(v.color, ''), nullif(v.material, '')),
+      'label', concat_ws(' · ', case when v.size ~ '^([0-9.]+|[XSML]+)$' then 'Size ' || v.size else nullif(v.size, '') end, nullif(v.color, ''), nullif(v.material, '')),
       'unit_price', coalesce(v.price, p.price), 'quantity', ci.quantity, 'stock', v.stock,
       'available', p.status = 'active' and v.stock >= ci.quantity,
       'image', (select path from public.product_images where product_id = p.id order by position limit 1)
