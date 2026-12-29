@@ -1,0 +1,2 @@
+"use client";
+export default function PanelError({ error, reset }: { error: Error; reset: () => void }) { return <div className="max-w-lg border border-beige bg-white p-8"><h1 className="text-d3">This did not load</h1><p className="mt-3 text-stone">{error.message || "The database could not be reached."}</p><button type="button" className="btn btn-sm mt-5" onClick={reset}>Try again</button></div>; }

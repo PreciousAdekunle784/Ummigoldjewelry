@@ -1,0 +1,198 @@
+/**
+ * Everything the owner can edit under Admin → Site content.
+ * `defaults` is what the site shows until a value is saved; `editor` describes the form.
+ * To make something new editable, add it to both: the form, storage and types follow.
+ */
+export const defaults = {
+  store: {
+    currency: "USD",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    address: "",
+    hours: "",
+    instagram: "",
+    tiktok: "",
+    facebook: "",
+    pinterest: "",
+  },
+  payment: {
+    transfer_enabled: true,
+    transfer_label: "Bank transfer",
+    transfer_instructions:
+      "We will contact you with transfer details using the email and phone number you gave us. Your pieces are reserved in the meantime and sent once payment has cleared.",
+  },
+  announcement: {
+    enabled: true,
+    messages: [
+      { text: "Free insured delivery on orders over $500", href: "/policies/shipping" },
+      { text: "Need help with sizing? Ask us before you order", href: "/contact" },
+    ],
+  },
+  hero: {
+    title: "Gold worth handing down",
+    text: "Bangles, chains and rings with enough weight to be worn for a lifetime, and then by someone else.",
+    cta_label: "Shop now",
+    cta_href: "/shop",
+    link_label: "See the collections",
+    link_href: "/collections",
+    image: "/samples/hero-desktop.webp",
+    image_mobile: "/samples/hero-mobile.webp",
+  },
+  story: {
+    title: "Ummi means “my mother”",
+    text: "For many of us, gold begins with her. The bangles you heard before she entered the room. The chain she never took off. The ring she promised would be yours.\n\nWe make jewellery for that kind of life: pieces chosen carefully, worn constantly, and passed on with a story attached.",
+    link_label: "Read our story",
+    link_href: "/about",
+    image: "/samples/story-3.webp",
+  },
+  campaign: {
+    enabled: true,
+    title: "Layer it. Then add one more.",
+    text: "Heavy links, open links and a medal to anchor them. Start with one chain and build from there.",
+    cta_label: "Shop necklaces",
+    cta_href: "/collections/necklaces",
+    image: "/samples/campaign-desktop.webp",
+    image_mobile: "/samples/campaign-mobile.webp",
+  },
+  promises: {
+    title: "Before you buy, know what you are buying",
+    items: [
+      { title: "Fineness on every piece", text: "Gold content, weight and stones are listed on each product page, not in the small print." },
+      { title: "Delivery priced up front", text: "See what delivery costs in your cart, before you enter a single detail." },
+      { title: "Insured until it is in your hands", text: "Every parcel is insured in transit and signed for on arrival." },
+      { title: "Returns within 14 days", text: "Unworn pieces can come back for a refund. The full policy is one page long." },
+    ],
+  },
+  social: {
+    title: "Worn, stacked and shared",
+    images: [
+      { image: "/samples/morning-bangles-2.webp", href: "", alt: "Gold bangles in window light" },
+      { image: "/samples/story-4.webp", href: "", alt: "A pearl earring beside a solitaire ring" },
+      { image: "/samples/daughter-chain-3.webp", href: "", alt: "Close view of an oval link chain" },
+      { image: "/samples/crescent-hoops-1.webp", href: "", alt: "A pair of sculpted gold hoops" },
+      { image: "/samples/twine-ring-2.webp", href: "", alt: "A twisted gold ring casting a shadow" },
+    ],
+  },
+  newsletter: {
+    title: "First to see new pieces",
+    text: "An occasional letter when something new is ready. Nothing else.",
+  },
+  product: {
+    delivery: "Standard insured delivery takes 5 to 8 working days. Express takes 2 to 3. Prices are shown in your cart.",
+    returns: "Return an unworn piece within 14 days of delivery for a refund. Engraved or made-to-order pieces are excluded.",
+  },
+  about: {
+    title: "The jewellery you remember was always on someone",
+    intro: "UMMIGOLD takes its name from the Arabic word for “my mother”, because that is where most of us first saw gold being worn.",
+    image: "/samples/story-wide.webp",
+    sections: [
+      {
+        title: "Made to be kept",
+        text: "We start with weight and proportion. A chain should drape. A bangle should sound like something. A ring should be comfortable enough that you stop noticing it, and good enough that other people do not.",
+        image: "/samples/story-2.webp",
+      },
+      {
+        title: "Plain about materials",
+        text: "Gold is sold by its fineness, so we put that number next to every piece: 750 for 18k, 585 for 14k, 916 for 22k. Weight and stones are listed too. You should never have to ask what something is made of.",
+        image: "/samples/medal-pendant-3.webp",
+      },
+      {
+        title: "Here after the sale",
+        text: "Jewellery that is worn every day needs looking after. Write to us about sizing, care or a clasp that has loosened, and a person will reply.",
+        image: "/samples/story-4.webp",
+      },
+    ],
+  },
+} as const;
+
+type Widen<T> = T extends string ? string : T extends boolean ? boolean : T extends readonly (infer U)[] ? Widen<U>[] : { -readonly [K in keyof T]: Widen<T[K]> };
+export type SiteContent = Widen<typeof defaults>;
+export type ContentKey = keyof SiteContent;
+
+export type Field =
+  | { name: string; label: string; type: "text" | "textarea" | "image" | "toggle" | "url"; hint?: string }
+  | { name: string; label: string; type: "select"; options: [string, string][]; hint?: string }
+  | { name: string; label: string; type: "list"; item: string; fields: Field[]; hint?: string };
+
+const cta = (n = "cta", l = "Button"): Field[] => [
+  { name: `${n}_label`, label: `${l} text`, type: "text" },
+  { name: `${n}_href`, label: `${l} link`, type: "url", hint: "A page on this site such as /shop, or a full address" },
+];
+
+export const editor: Record<ContentKey, { title: string; description: string; fields: Field[] }> = {
+  store: {
+    title: "Store details", description: "Contact details, social links and currency. Anything left empty is hidden from the site.",
+    fields: [
+      { name: "email", label: "Customer email", type: "text" },
+      { name: "phone", label: "Phone", type: "text" },
+      { name: "whatsapp", label: "WhatsApp number", type: "text", hint: "With country code, for example +234 800 000 0000" },
+      { name: "address", label: "Address", type: "textarea" },
+      { name: "hours", label: "Opening hours", type: "text" },
+      { name: "instagram", label: "Instagram link", type: "url" },
+      { name: "tiktok", label: "TikTok link", type: "url" },
+      { name: "facebook", label: "Facebook link", type: "url" },
+      { name: "pinterest", label: "Pinterest link", type: "url" },
+      { name: "currency", label: "Currency", type: "select", options: [["USD", "US dollar"], ["GBP", "British pound"], ["EUR", "Euro"], ["NGN", "Nigerian naira"], ["AED", "UAE dirham"], ["CAD", "Canadian dollar"]], hint: "Changes the symbol only. Existing prices are not converted." },
+    ],
+  },
+  payment: {
+    title: "Payment", description: "Card payment appears by itself once Stripe keys are set on the server.",
+    fields: [
+      { name: "transfer_enabled", label: "Accept orders paid by bank transfer", type: "toggle" },
+      { name: "transfer_label", label: "Name shown at checkout", type: "text" },
+      { name: "transfer_instructions", label: "Instructions shown after ordering", type: "textarea" },
+    ],
+  },
+  announcement: {
+    title: "Announcement bar", description: "The slim line at the very top of the shop.",
+    fields: [
+      { name: "enabled", label: "Show the bar", type: "toggle" },
+      { name: "messages", label: "Messages", type: "list", item: "message", hint: "With more than one, they take turns.", fields: [{ name: "text", label: "Text", type: "text" }, { name: "href", label: "Link (optional)", type: "url" }] },
+    ],
+  },
+  hero: {
+    title: "Homepage hero", description: "The first thing visitors see.",
+    fields: [
+      { name: "title", label: "Headline", type: "text" }, { name: "text", label: "Supporting text", type: "textarea" },
+      ...cta(), ...cta("link", "Second link"),
+      { name: "image", label: "Wide image", type: "image", hint: "Landscape, at least 2400 px wide. Keep the left side calm so text stays readable." },
+      { name: "image_mobile", label: "Phone image", type: "image", hint: "Portrait, at least 1000 px wide. Keep the top calm." },
+    ],
+  },
+  story: {
+    title: "Homepage brand story", description: "The editorial section halfway down the homepage.",
+    fields: [{ name: "title", label: "Headline", type: "text" }, { name: "text", label: "Text", type: "textarea" }, ...cta("link", "Link"), { name: "image", label: "Image", type: "image" }],
+  },
+  campaign: {
+    title: "Promotional banner", description: "A full-width campaign on the homepage.",
+    fields: [
+      { name: "enabled", label: "Show the banner", type: "toggle" },
+      { name: "title", label: "Headline", type: "text" }, { name: "text", label: "Text", type: "textarea" }, ...cta(),
+      { name: "image", label: "Wide image", type: "image", hint: "Dark images work best: the text is light." }, { name: "image_mobile", label: "Phone image", type: "image" },
+    ],
+  },
+  promises: {
+    title: "Why shop with us", description: "Reassurance on the homepage. Only promise what you do.",
+    fields: [{ name: "title", label: "Headline", type: "text" }, { name: "items", label: "Reasons", type: "list", item: "reason", fields: [{ name: "title", label: "Title", type: "text" }, { name: "text", label: "Text", type: "textarea" }] }],
+  },
+  social: {
+    title: "Social gallery", description: "Images from Instagram or your own shoots.",
+    fields: [{ name: "title", label: "Headline", type: "text" }, { name: "images", label: "Images", type: "list", item: "image", fields: [{ name: "image", label: "Image", type: "image" }, { name: "alt", label: "Describe the image", type: "text" }, { name: "href", label: "Link to the post (optional)", type: "url" }] }],
+  },
+  newsletter: {
+    title: "Newsletter", description: "The sign-up section above the footer.",
+    fields: [{ name: "title", label: "Headline", type: "text" }, { name: "text", label: "Text", type: "textarea" }],
+  },
+  product: {
+    title: "Product page delivery notes", description: "Short summaries shown on every product.",
+    fields: [{ name: "delivery", label: "Delivery", type: "textarea" }, { name: "returns", label: "Returns", type: "textarea" }],
+  },
+  about: {
+    title: "About page", description: "Your brand story.",
+    fields: [
+      { name: "title", label: "Headline", type: "text" }, { name: "intro", label: "Introduction", type: "textarea" }, { name: "image", label: "Main image", type: "image" },
+      { name: "sections", label: "Sections", type: "list", item: "section", fields: [{ name: "title", label: "Title", type: "text" }, { name: "text", label: "Text", type: "textarea" }, { name: "image", label: "Image", type: "image" }] },
+    ],
+  },
+};
