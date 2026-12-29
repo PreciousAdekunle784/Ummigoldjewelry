@@ -116,7 +116,7 @@ export default async function Home() {
       {campaign.enabled && (
         <section className="relative flex min-h-[44rem] items-end overflow-hidden bg-charcoal text-ivory md:min-h-[44rem]">
           <Backdrop wide={campaign.image} tall={campaign.image_mobile} className="object-top max-md:-translate-y-[12%]" />
-          <div className="absolute inset-0 bg-charcoal/85 md:bg-charcoal/45 [mask-image:linear-gradient(to_top,black_20%,transparent_65%)] md:[mask-image:linear-gradient(to_right,black,transparent_60%)]" />
+          <div className="absolute inset-0 bg-charcoal md:bg-charcoal/45 [mask-image:linear-gradient(to_top,black_20%,transparent_65%)] md:[mask-image:linear-gradient(to_right,black,transparent_60%)]" />
           <div className="wrap relative flex py-10 md:self-center md:py-16">
             <div className="max-w-[27rem]">
               <h2 className="text-d2">{campaign.title}</h2>

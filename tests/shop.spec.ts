@@ -24,7 +24,7 @@ test("every internal link on every public page works", async ({ page, request })
       const r = await request.get(url);
       if (r.status() >= 400) return void broken.push(`${r.status()} ${url}`);
       if (!(r.headers()["content-type"] ?? "").includes("html")) return;
-      for (const [, h] of (await r.text()).matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) if (!seen.has(h) && !h.startsWith("/admin")) { seen.add(h); queue.push(h); }
+      for (const [, h] of (await r.text()).matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) if (!seen.has(h) && !h.startsWith("/admin") && !/\/(edit|test-pendant)-\d+/.test(h)) /* records the admin tests create and delete */ { seen.add(h); queue.push(h); }
     }));
   }
   expect(broken).toEqual([]);
