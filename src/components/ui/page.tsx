@@ -25,7 +25,7 @@ export function PageCover({ title, text, crumbs, sample, children }: { title: st
   return (
     <section className="relative flex min-h-[34rem] overflow-hidden bg-night text-ivory md:min-h-[82svh]">
       <div data-parallax="7" className="absolute -inset-y-[9%] inset-x-0"><div data-reveal="mask" className="absolute inset-0 overflow-hidden">{children}</div></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/45 to-night/55" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/35 md:bg-gradient-to-r md:from-night/70 md:via-night/20 md:to-transparent" />
       <div className="wrap relative flex flex-col justify-between gap-16 pb-10 pt-32 md:pb-14">
         {crumbs ? <Crumbs items={crumbs} light /> : <span />}
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">

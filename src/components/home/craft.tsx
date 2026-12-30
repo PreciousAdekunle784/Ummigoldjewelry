@@ -5,7 +5,8 @@ import { useScene } from "../motion/scene";
 import { Arc, Words } from "../motion/words";
 
 const FRAMES = 64;
-const src = (i: number, small: boolean) => `/samples/ring/${small ? "s" : "l"}${String(i).padStart(2, "0")}.webp`;
+const src = (i: number, small: boolean) => `/samples/ring/${small ? "s" : "l"}${String(i).padStart(2, "0")}.avif`;
+const STILL = "/samples/ring/still.webp";
 
 /**
  * A ring turns in the dark as you scroll, stops facing you with its fineness inside, and the page passes through it.
@@ -54,7 +55,7 @@ export function Craft({ craft }: { craft: SiteContent["craft"] }) {
     tl.fromTo(disc, { scale: 0 }, { scale: 1, duration: 0.07, ease: "power2.out" }, 0.76)
       .fromTo("[data-number]", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.05 }, 0.79)
       .to("[data-number]", { opacity: 0, duration: 0.04 }, 0.9)
-      .to(ring, { scale: wide ? 5 : 7, duration: 0.12, ease: "power2.in" }, 0.88);
+      .to(ring, { scale: wide ? 4 : 3.8, duration: 0.12, ease: "power2.in" }, 0.88);
   });
   return (
     <section ref={ref} className="craft relative z-[1] bg-night text-ivory" aria-labelledby="craft">
@@ -62,11 +63,11 @@ export function Craft({ craft }: { craft: SiteContent["craft"] }) {
       <div className="craft-stage max-md:pb-20 [html:not([data-motion=on])_&]:py-24">
         <h2 id="craft" className="craft-title wrap z-10 text-d1 md:inset-x-0 md:top-1/2 md:-translate-y-1/2 max-md:bottom-[9svh] max-md:left-0"><Words text={craft.title} className="max-w-[8em]" /></h2>
         <div className="craft-ring">
-          <div className="craft-disc absolute inset-[16.2%] content-center justify-items-center rounded-full bg-ivory text-center text-charcoal">
+          <div className="craft-disc absolute inset-[15.4%] content-center justify-items-center rounded-full bg-ivory text-center text-charcoal">
             <div data-number><p className="display text-[clamp(4.5rem,13vw,14rem)] leading-[0.8]">{craft.number}</p><p className="mx-auto mt-4 max-w-[15rem] text-[0.9375rem] leading-snug text-stone md:text-lg">{craft.number_text}</p></div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- a pre-sized frame of the sequence below */}
-          <img data-still src={src(0, true)} alt="" width={640} height={640} loading="lazy" className="absolute inset-0 h-full w-full" />
+          <img data-still src={STILL} alt="" width={640} height={640} loading="lazy" className="absolute inset-0 h-full w-full" />
           <canvas aria-hidden className="absolute inset-0 h-full w-full" />
         </div>
         <ol className="craft-beats wrap grid gap-10">

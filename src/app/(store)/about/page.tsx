@@ -21,7 +21,7 @@ export default async function AboutPage() {
           {i > 0 && <Arc />}
           <div className="wrap grid items-center gap-x-[clamp(2rem,7vw,8rem)] gap-y-10 py-[clamp(5rem,11vw,12rem)] md:grid-cols-12">
             <h2 className={cx("relative z-10 text-d0 md:col-span-12", i % 2 === 1 && "md:text-right")}><Words text={x.title} /></h2>
-            <div className={cx("relative aspect-[4/5] overflow-hidden", i % 2 ? "md:order-2 md:col-span-5 md:col-start-8 md:-mt-[5vw]" : "md:col-span-6 md:-mt-[4vw]")} data-reveal="mask"><div className="absolute inset-0 overflow-hidden bg-linen"><div data-parallax="6" className="absolute -inset-y-[9%] inset-x-0"><Photo path={x.image} alt="" sizes="(min-width: 768px) 48vw, 100vw" /></div></div></div>
+            <div className={cx("relative aspect-[4/5] overflow-hidden", i % 2 ? "md:order-2 md:col-span-5 md:col-start-8" : "md:col-span-6 md:-mt-[4vw]")} data-reveal="mask"><div className="absolute inset-0 overflow-hidden bg-linen"><div data-parallax="6" className="absolute -inset-y-[9%] inset-x-0"><Photo path={x.image} alt="" sizes="(min-width: 768px) 48vw, 100vw" /></div></div></div>
             <div className={i % 2 ? "md:col-span-6" : "md:col-span-5"}><Fill text={x.text} className="display text-[clamp(1.625rem,2.5vw,2.625rem)] leading-[1.18]" /></div>
           </div>
         </section>

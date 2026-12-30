@@ -81,7 +81,7 @@ To animate something new, add an attribute: `data-reveal="up"`, `data-reveal="ma
 
 Hidden starting states exist only while `<html data-motion="on">` is set. It is never set for visitors who ask for less motion, and it is removed if scripts fail, so nothing can stay invisible. Cart, checkout, account and admin change pages instantly.
 
-The ring sequence is `public/samples/ring/`: 64 transparent frames, `l00` to `l63` for large screens and `s00` to `s63` for phones. Replace them with frames of a real piece, keeping the last one facing the camera.
+The ring sequence is `public/samples/ring/`: 64 transparent frames, `l00` to `l63` for large screens, every second one plus the last as `s…` for phones, and `still.webp` for everyone else. Replace them with frames of a real piece, keeping the last one facing the camera.
 
 ## Test it
 
