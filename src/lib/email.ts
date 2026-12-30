@@ -1,4 +1,5 @@
 import "server-only";
+import { getContent } from "./content";
 import { env } from "./env";
 import { formatMoney } from "./money";
 import type { Tables } from "./database.types";
@@ -26,16 +27,21 @@ export async function sendEmail(to: string, subject: string, paragraphs: string[
 
 type Order = Tables<"orders">;
 export const orderUrl = (o: Pick<Order, "number" | "access_token">) => `${env.siteUrl}/order/${o.number}?key=${o.access_token}`;
+const faultyUrl = (o: Pick<Order, "number">) => `${env.siteUrl}/contact?subject=${encodeURIComponent(`Faulty item, order ${o.number}`)}`;
+/** The owner's policies, in the same words as the shop. */
+const notices = async (o: Order) => { const { notices: n } = await getContent(); return { final: n.final, faulty: `${n.faulty}\n\nReport a faulty item: ${faultyUrl(o)}` }; };
 const view = (o: Order) => ({ label: "View your order", href: orderUrl(o) });
 
-export const emailOrderReceived = (o: Order, items: Tables<"order_items">[], instructions?: string) =>
-  sendEmail(o.email, `We have your order ${o.number}`, [
-    `Hello ${o.full_name},`, `Thank you for your order. Your pieces are reserved.`,
+export const emailOrderReceived = async (o: Order, items: Tables<"order_items">[], instructions?: string) => {
+  const n = await notices(o);
+  return sendEmail(o.email, `We have your order ${o.number}`, [
+    `Hello ${o.full_name},`, `Thank you for your order. Your items are reserved.`,
     items.map((i) => `${i.quantity} × ${i.name}${i.variant_label ? ` (${i.variant_label})` : ""}, ${formatMoney(i.unit_price * i.quantity, o.currency)}`).join("\n"),
-    `Total: ${formatMoney(o.total, o.currency)}`, ...(instructions ? [instructions] : []),
+    `Total: ${formatMoney(o.total, o.currency)}`, ...(instructions ? [instructions] : []), n.final, n.faulty,
   ], view(o));
-export const emailOrderPaid = (o: Order) =>
-  sendEmail(o.email, `Payment received for ${o.number}`, [`Hello ${o.full_name},`, `We have received your payment of ${formatMoney(o.total, o.currency)} and are preparing your order.`], view(o));
-export const emailOrderShipped = (o: Order) =>
-  sendEmail(o.email, `Your order ${o.number} is on its way`, [`Hello ${o.full_name},`, `Your order has been sent${o.carrier ? ` with ${o.carrier}` : ""}.${o.tracking_number ? ` Tracking number: ${o.tracking_number}.` : ""}`],
+};
+export const emailOrderPaid = async (o: Order) =>
+  sendEmail(o.email, `Payment received for ${o.number}`, [`Hello ${o.full_name},`, `We have received your payment of ${formatMoney(o.total, o.currency)} and are preparing your order.`, "Your order is now confirmed and can no longer be changed or cancelled.", (await notices(o)).faulty], view(o));
+export const emailOrderShipped = async (o: Order) =>
+  sendEmail(o.email, `Your order ${o.number} is on its way`, [`Hello ${o.full_name},`, `Your order has been sent${o.carrier ? ` with ${o.carrier}` : ""}.${o.tracking_number ? ` Tracking number: ${o.tracking_number}.` : ""}`, (await notices(o)).faulty],
     o.tracking_url ? { label: "Track your parcel", href: o.tracking_url } : view(o));

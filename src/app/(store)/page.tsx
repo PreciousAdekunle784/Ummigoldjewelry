@@ -8,12 +8,13 @@ import { Quotes } from "@/components/home/quotes";
 import { Fill } from "@/components/motion/fill";
 import { Arc, Words } from "@/components/motion/words";
 import { Photo } from "@/components/shop/bits";
+import { PostTile } from "@/components/blog/post";
 import { Newsletter } from "@/components/shop/newsletter";
 import { ProductCard } from "@/components/shop/product-card";
 import { Rail } from "@/components/shop/rail";
 import { Backdrop } from "@/components/ui/backdrop";
-import { getCollections, searchProducts } from "@/lib/catalog";
-import { getContent, getTestimonials } from "@/lib/content";
+import { getCollections, getLive, searchProducts } from "@/lib/catalog";
+import { getContent, getPosts, getTestimonials } from "@/lib/content";
 import { cx } from "@/lib/cx";
 import { isSample } from "@/lib/media";
 
@@ -24,8 +25,8 @@ const HANG = ["md:col-span-7 md:row-span-2", "md:col-span-4 md:col-start-9 md:pt
 const COLLAGE = [["md:col-span-4 md:mt-28", "aspect-[4/5]", 50], ["md:col-span-3", "aspect-square", -30], ["md:col-span-5 md:mt-44", "aspect-[5/4]", 70], ["md:col-span-3 md:col-start-2 md:-mt-10", "aspect-square", -20], ["md:col-span-4 md:col-start-6 md:mt-8", "aspect-[4/5]", 40]] as const;
 
 export default async function Home() {
-  const [content, collections, best, fresh, testimonials] = await Promise.all([
-    getContent(), getCollections(), searchProducts({ rule: "bestseller", size: 4 }), searchProducts({ sort: "newest", size: 8 }), getTestimonials(),
+  const [content, collections, best, fresh, testimonials, live, posts] = await Promise.all([
+    getContent(), getCollections(), searchProducts({ rule: "bestseller", size: 4 }), searchProducts({ sort: "newest", size: 8 }), getTestimonials(), getLive(), getPosts(),
   ]);
   const { hero, story, craft, campaign, promises, social, newsletter, store } = content;
   const featured = collections.filter((c) => c.is_featured);
@@ -52,7 +53,7 @@ export default async function Home() {
         </section>
       </div>
 
-      {featured.length > 0 && <CollectionIndex collections={featured} />}
+      {featured.length > 0 && <CollectionIndex collections={featured} live={live} />}
 
       {best.products.length > 0 && (
         <section className="wrap section-gap">
@@ -89,6 +90,13 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      {posts.length > 0 && (
+        <section className="wrap pb-[clamp(5rem,10vw,10rem)]">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 md:mb-16"><h2 className="text-d1"><Words text="From the blog" /></h2><Link href="/blog" className="link mb-2 text-lg">All articles</Link></div>
+          <ul className="grid gap-x-6 gap-y-14 md:grid-cols-3">{posts.slice(0, 3).map((p, i) => <li key={p.id} className={i === 1 ? "md:pt-16" : ""}><PostTile post={p} /></li>)}</ul>
+        </section>
+      )}
 
       {testimonials.length > 0 && <Quotes quotes={testimonials} />}
 

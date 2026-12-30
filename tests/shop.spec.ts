@@ -24,13 +24,13 @@ test("every internal link on every public page works", async ({ page, request })
       const r = await request.get(url);
       if (r.status() >= 400) return void broken.push(`${r.status()} ${url}`);
       if (!(r.headers()["content-type"] ?? "").includes("html")) return;
-      for (const [, h] of (await r.text()).matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) if (!seen.has(h) && !h.startsWith("/admin") && !/\/(edit|test-pendant)-\d+/.test(h)) /* records the admin tests create and delete */ { seen.add(h); queue.push(h); }
+      for (const [, h] of (await r.text()).matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) if (!seen.has(h) && !h.startsWith("/admin") && !/\/(edit|test-[a-z-]+)-\d+/.test(h)) /* records the admin tests create and delete */ { seen.add(h); queue.push(h); }
     }));
   }
   expect(broken).toEqual([]);
   expect(seen.size).toBeGreaterThan(40);
   await page.goto("/");
-  for (const [name, url] of [["Shop", "/shop"], ["Collections", "/collections"], ["About us", "/about"], ["Contact", "/contact"], ["Home", "/"]]) {
+  for (const [name, url] of [["Shop", "/shop"], ["Collections", "/collections"], ["Blog", "/blog"], ["About us", "/about"], ["Contact", "/contact"], ["Home", "/"]]) {
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${url}$`));
   }
@@ -192,6 +192,7 @@ test("account: register, keep the guest cart, order, sign out, sign in", async (
   await page.goto("/account");
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
+  await service().from("rate_limits").delete().neq("key", ""); // the other tests sign in from this address too
   await page.goto("/account/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("wrong-password");
@@ -245,7 +246,7 @@ test("the public key cannot read or change private data", async () => {
 for (const width of [360, 768, 1024]) {
   test(`no sideways scrolling at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const url of ["/", "/shop", "/collections", "/collections/rings", "/products/first-light-solitaire", "/cart", "/checkout", "/about", "/contact", "/faq", "/policies/returns", "/track", "/account/login", "/admin/login"]) {
+    for (const url of ["/", "/shop", "/collections", "/collections/rings", "/collections/bags", "/collections/mens-watches", "/blog", "/products/sunday-top-handle", "/products/quarter-past-watch", "/products/first-light-solitaire", "/cart", "/checkout", "/about", "/contact", "/faq", "/policies/returns", "/track", "/account/login", "/admin/login"]) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(0);
     }

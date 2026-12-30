@@ -14,7 +14,8 @@ export function Intro() {
     // however it was dismissed, the panel is taken away once it has lifted
     let last: ReturnType<typeof setTimeout>;
     const watch = new MutationObserver(() => { if (root.dataset.intro !== "on") { watch.disconnect(); last = setTimeout(end, 950); } });
-    watch.observe(root, { attributeFilter: ["data-intro"] });
+    if (root.dataset.intro !== "on") last = setTimeout(end, 950); // skipped before this script arrived
+    else watch.observe(root, { attributeFilter: ["data-intro"] });
     const key = (e: KeyboardEvent) => e.key === "Escape" && lift();
     window.addEventListener("keydown", key);
     window.addEventListener("wheel", lift, { once: true, passive: true });
@@ -28,7 +29,7 @@ export function Intro() {
         <MakersMark className="intro-mark size-20 md:size-24" />
         <p className="display intro-name">{[..."UMMIGOLD"].map((c, i) => <span key={i} className="word"><span style={{ "--i": i } as React.CSSProperties}>{c}</span></span>)}</p>
       </div>
-      <button type="button" onClick={lift} className="intro-skip">Skip intro</button>
+      <button type="button" className="intro-skip">Skip intro</button>
     </div>
   );
 }

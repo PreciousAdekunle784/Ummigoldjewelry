@@ -10,7 +10,7 @@ import { useShop } from "./provider";
 
 type Method = Tables<"shipping_methods">;
 
-export function CartView({ methods, suggestions }: { methods: Method[]; suggestions: { id: string; card: React.ReactNode }[] }) {
+export function CartView({ methods, suggestions, notices }: { methods: Method[]; notices: { final: string; faulty: string }; suggestions: { id: string; card: React.ReactNode }[] }) {
   const { shop, currency, count, notice } = useShop();
   const [chosen, setChosen] = useState(methods[0]?.id);
   const cart = shop?.cart;
@@ -25,7 +25,7 @@ export function CartView({ methods, suggestions }: { methods: Method[]; suggesti
       <div className="wrap pb-40 pt-12 md:pt-20">
         <h1 className="text-d1"><Words text="Your cart" /></h1>
         {!cart ? <p role="status" className="py-24 text-stone">Loading your cart…</p> : !count ? (
-          <div className="py-16"><p className="text-lg text-stone">Nothing here yet. Pieces you add will wait here for you, even if you leave and come back.</p><Link href="/shop" className="btn mt-8">Shop all jewellery</Link></div>
+          <div className="py-16"><p className="text-lg text-stone">Nothing here yet. Items you add will wait here for you, even if you leave and come back.</p><Link href="/shop" className="btn mt-8">Shop everything</Link></div>
         ) : (
           <div className="mt-8 grid items-start gap-x-16 gap-y-10 lg:grid-cols-[1.6fr_1fr]">
             <div className="border-t border-beige">
@@ -56,8 +56,9 @@ export function CartView({ methods, suggestions }: { methods: Method[]; suggesti
               )}
               <div className="my-5 border-y border-beige py-5"><DiscountForm /></div>
               <p className="flex items-baseline justify-between text-lg"><span>{method ? "Estimated total" : "Total before delivery"}</span><strong className="display text-d3 tabular-nums">{formatMoney(cart.subtotal - cart.discount + (method ? costOf(method) : 0), currency)}</strong></p>
-              {cart.items.every((i) => i.available) ? <Link href="/checkout" className="btn mt-6 w-full">Check out</Link> : <p className="mt-6 bg-ivory p-4 text-sm text-alert">Update the pieces marked in your cart to check out.</p>}
+              {cart.items.every((i) => i.available) ? <Link href="/checkout" className="btn mt-6 w-full">Check out</Link> : <p className="mt-6 bg-ivory p-4 text-sm text-alert">Update the items marked in your cart to check out.</p>}
               <p className="mt-4 flex items-center justify-center gap-2 text-sm text-stone"><Icon name="lock" className="size-4" />Encrypted checkout</p>
+              <div className="mt-5 space-y-3 border-t border-beige pt-5 text-sm text-stone"><p className="text-charcoal">{notices.final}</p><p>{notices.faulty} <Link href="/policies/returns" className="underline underline-offset-4">Read the returns policy</Link></p></div>
             </section>
           </div>
         )}

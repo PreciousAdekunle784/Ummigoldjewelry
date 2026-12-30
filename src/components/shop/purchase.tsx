@@ -6,15 +6,16 @@ import type { Product, Variant } from "@/lib/catalog";
 import { cx } from "@/lib/cx";
 import { Price, Quantity, WishButton } from "./bits";
 import { useShop } from "./provider";
+import { RingGuideButton } from "./ring-guide";
 
-const AXES = [["size", "Size"], ["color", "Colour"], ["material", "Metal"]] as const;
+const AXES = [["purity", "Gold purity"], ["size", "Size"], ["color", "Colour"], ["material", "Material"]] as const;
 type Axis = (typeof AXES)[number][0];
 type Choice = Partial<Record<Axis, string>>;
 
 export function usePurchase(product: Product) {
-  const axes = AXES.filter(([k]) => product.variants.some((v) => v[k])).map(([key, label]) => ({
-    key, label, options: [...new Set(product.variants.map((v) => v[key]).filter(Boolean))],
-  }));
+  const axes = AXES.map(([key, label]) => ({
+    key, label: key === "material" && product.purities.length ? "Metal" : label, options: [...new Set(product.variants.map((v) => v[key]).filter((v) => !!v))] as string[],
+  })).filter((a) => a.options.length > (a.key === "purity" ? 1 : 0)); // one purity is a fact, not a choice
   const [choice, setChoice] = useState<Choice>(() => Object.fromEntries(axes.filter((a) => a.options.length === 1).map((a) => [a.key, a.options[0]])));
   const matches = (v: Variant, c: Choice) => axes.every((a) => !c[a.key] || v[a.key] === c[a.key]);
   const complete = axes.every((a) => choice[a.key]);
@@ -58,6 +59,7 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
         <fieldset key={a.key} className="mt-7">
           <legend className="mb-3 flex w-full items-baseline justify-between text-sm">
             <span><span className="font-medium">{a.label}</span>{choice[a.key] && <span className="ml-2 text-stone">{choice[a.key]}</span>}</span>
+            {a.key === "size" && product.size_guide && <RingGuideButton />}
           </legend>
           <div className="flex flex-wrap gap-2">
             {a.options.map((o) => {
@@ -69,7 +71,7 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
                   <label htmlFor={id} className={cx("relative isolate grid min-h-13 min-w-14 cursor-pointer place-items-center overflow-hidden border border-[#b9ad9b] px-4 text-base transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:scale-0 before:rounded-full before:bg-charcoal before:transition-[scale] before:duration-500 before:ease-out hover:border-charcoal",
                     "peer-checked:border-charcoal peer-checked:text-ivory peer-checked:before:scale-[1.6] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze",
                     !available && "cursor-not-allowed border-dashed text-stone/60 line-through hover:border-[#b9ad9b]")}>
-                    {o}{!available && <span className="sr-only"> sold out</span>}
+                    {a.key === "purity" ? <span>{o} <small className="ml-0.5 text-xs opacity-70">{product.marks[o]}</small></span> : o}{!available && <span className="sr-only"> sold out</span>}
                   </label>
                 </div>
               );
@@ -91,9 +93,9 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
         <WishButton id={product.id} name={product.name} withLabel />
         {compact
           ? <Link href={`/products/${product.slug}`} className="link">See full details</Link>
-          : axes.some((a) => a.key === "size") && <Link href="/faq#pieces" className="link">Help with sizing</Link>}
+          : axes.some((a) => a.key === "size") && !product.size_guide && <Link href="/contact" className="link">Help with sizing</Link>}
       </div>
-      {soldOut && !compact && <p className="mt-5 text-sm text-stone">Want this piece? <Link href={`/contact?subject=${encodeURIComponent(product.name)}`} className="link text-charcoal">Ask when it will be back</Link></p>}
+      {soldOut && !compact && <p className="mt-5 text-sm text-stone">Would you like this one? <Link href={`/contact?subject=${encodeURIComponent(product.name)}`} className="link text-charcoal">Ask when it will be back</Link></p>}
     </div>
   );
 }

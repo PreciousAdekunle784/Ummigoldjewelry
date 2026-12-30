@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CheckoutForm } from "@/components/shop/checkout-form";
 import { Wordmark } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icons";
+import { countries } from "@/lib/countries";
 import { getQuote } from "@/lib/cart";
 import { getContent, getShippingMethods } from "@/lib/content";
 import { getPaymentOptions } from "@/lib/payments";
@@ -11,7 +12,7 @@ import { getUser, serviceClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 
 export default async function CheckoutPage() {
-  const [quote, methods, payments, user, { store }] = await Promise.all([getQuote(), getShippingMethods(), getPaymentOptions(), getUser(), getContent()]);
+  const [quote, methods, payments, user, { store, notices }] = await Promise.all([getQuote(), getShippingMethods(), getPaymentOptions(), getUser(), getContent()]);
   let saved: Record<string, string> = {};
   if (user) {
     const db = serviceClient();
@@ -31,8 +32,8 @@ export default async function CheckoutPage() {
         </div>
       </header>
       <main>
-        {quote.items.length ? <CheckoutForm initial={quote} methods={methods} payments={payments} saved={saved} signedIn={!!user} currency={store.currency} /> : (
-          <div className="wrap py-28 text-center"><h1 className="text-d2">Your cart is empty</h1><p className="mt-4 text-stone">Add a piece and come back to check out.</p><Link href="/shop" className="btn mt-8">Shop all jewellery</Link></div>
+        {quote.items.length ? <CheckoutForm initial={quote} methods={methods} payments={payments} saved={saved} signedIn={!!user} currency={store.currency} notices={notices} countries={countries} /> : (
+          <div className="wrap py-28 text-center"><h1 className="text-d2">Your cart is empty</h1><p className="mt-4 text-stone">Add something and come back to check out.</p><Link href="/shop" className="btn mt-8">Shop everything</Link></div>
         )}
       </main>
     </>

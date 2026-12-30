@@ -11,7 +11,7 @@ const signIn = async (page: Page) => {
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dwn4EIAAAyCQH/Sq3p4wAAAABJRU5ErkJggg==", "base64");
 
 test("signed-out visitors are turned away from every dashboard page", async ({ page }) => {
-  for (const p of ["", "/orders", "/products", "/products/new", "/customers", "/content/hero", "/manage/discounts", "/subscribers/export"]) {
+  for (const p of ["", "/orders", "/products", "/products/new", "/blog", "/blog/new", "/customers", "/content/hero", "/manage/discounts", "/subscribers/export"]) {
     await page.goto(`/admin${p}`);
     await expect(page).toHaveURL(/admin\/login/);
   }
@@ -35,9 +35,9 @@ test("add, publish, edit and delete a product with images, options and collectio
   await page.getByLabel("Size, option 2").fill("50 cm");
   await page.getByLabel("Price, option 2").fill("1400");
   await page.getByLabel("Stock, option 2").fill("1");
-  await page.getByRole("button", { name: "Add specification" }).click();
-  await page.getByLabel("Specification 1 name").fill("Clasp");
-  await page.getByLabel("Specification 1 value").fill("Lobster");
+  await page.getByRole("button", { name: "Add detail" }).click();
+  await page.getByLabel("Detail 1 name").fill("Clasp");
+  await page.getByLabel("Detail 1 value").fill("Lobster");
   await page.getByLabel(/^Necklaces/).check();
   await page.getByLabel("Bestseller").check();
   await page.getByLabel("Visibility").selectOption("active");
@@ -172,7 +172,6 @@ test("site content, discounts, testimonials and policies reach the shop", async 
   await page.goto("/admin/manage/collections/new");
   await page.getByLabel("Name").fill(`Edit ${stamp}`);
   await page.getByLabel("Web address").fill(`edit-${stamp}`);
-  await page.getByLabel("Kind").selectOption("edit");
   await page.getByRole("button", { name: "Save collection" }).click();
   await expect(page.getByText("Saved.")).toBeVisible();
   expect((await page.request.get(`/collections/edit-${stamp}`)).status()).toBe(200);
@@ -187,7 +186,7 @@ test("every dashboard page loads and fits a phone", async ({ page }) => {
   test.slow();
   await signIn(page);
   await page.setViewportSize({ width: 390, height: 800 });
-  for (const p of ["", "?days=365", "/orders", "/customers", "/messages", "/products", "/products/new", "/reviews", "/content", "/content/social", "/content/about", "/pages", "/pages/returns", "/subscribers", "/manage/collections", "/manage/delivery", "/manage/faqs", "/manage/discounts/new"]) {
+  for (const p of ["", "?days=365", "/orders", "/customers", "/messages", "/products", "/products/new", "/reviews", "/content", "/content/social", "/content/about", "/pages", "/pages/returns", "/subscribers", "/manage/collections", "/manage/categories", "/manage/categories/new", "/manage/specifications", "/manage/purities", "/manage/topics", "/blog", "/blog/new", "/content/ring_guide", "/content/notices", "/manage/delivery", "/manage/faqs", "/manage/discounts/new"]) {
     const r = await page.goto(`/admin${p}`);
     expect(r!.status(), p).toBe(200);
     await expect(page.getByRole("heading", { level: 1 }), p).toBeVisible();

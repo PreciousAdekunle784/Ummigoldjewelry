@@ -8,8 +8,10 @@ The site ships with sample content so you can see it working. Replace or confirm
 
 - **Products, prices, weights and stock** are samples. Product codes start with `SAMPLE`.
 - **Pictures** are computer renderings, not photographs of your jewellery. The shop labels them "Sample image" until you upload your own in Dashboard → Products, Collections and Site content.
-- **Brand story and promises** (14-day returns, insured delivery, delivery times and prices, free delivery level) are drafts.
-- **Policies** (shipping, returns, privacy, terms) are drafts. Have someone qualified check them.
+- **Brand story and promises** (insured delivery, delivery times and prices, free delivery level) are drafts.
+- **Policies**: returns, faulty items and paid orders state the owner's own rules. Shipping, privacy and the rest of the terms are drafts. Have someone qualified check all of them for the countries you sell to.
+- **Ring sizing guide** says "Available soon" until you upload yours in Dashboard → Ring sizing guide.
+- **Blog** is empty until you publish an article in Dashboard → Articles.
 - **Contact details and social links** are empty and stay hidden until you add them in Dashboard → Site content.
 - **Testimonials** stay hidden until you publish real ones.
 
@@ -38,6 +40,10 @@ To turn it into the real shop, follow the steps below, add the environment varia
 
 Import the repository in Vercel (or any Node host), add the same variables with `SITE_URL` set to your real address, and deploy.
 
+### Update a shop that is already online
+
+New files in `supabase/migrations` have to be run on your database before the new version of the site goes live: paste each new file into Supabase → SQL Editor and run it once, or use `npx supabase db push`. Then deploy. The build checks this first and stops with instructions if the database is behind, so the version that is online keeps working.
+
 ### Take card payments
 
 Card payment appears at checkout only when both Stripe keys are set.
@@ -63,6 +69,16 @@ Set `RESEND_API_KEY` and `EMAIL_FROM` to send order and contact emails. Without 
 | `src/lib/payments` | Ways to pay |
 | `src/lib/site-content.ts` | Editable text and pictures, with their defaults |
 | `supabase/migrations` | Tables, security rules, pricing and order functions |
+
+## Categories and specifications
+
+Nothing about product types is written in the code. In the dashboard:
+
+- **Categories**: a main category (Jewellery, Bags, Wristwatches) holds others and ticks the specifications its products use. Menus, filters, the homepage and product forms follow.
+- **Specifications**: what can be recorded about a product. Each can be a shop filter, a highlight, or a line in the details.
+- **Gold purities**: 18K (750), 21K (875), 22K (916) and 24K (999). Karat is gold purity. Diamond weight in carats (ct) is a separate field, "Diamond weight".
+
+`src/lib/specs.ts` is the one place that reads a product's specifications. Purity, material, weight and diamond weight are product columns; every other specification lives in `products.attributes`.
 
 Prices, discounts, delivery and stock are always worked out in the database, never taken from the browser. Row level security keeps dashboard data to the accounts in `admin_users`.
 

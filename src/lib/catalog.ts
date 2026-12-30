@@ -4,6 +4,7 @@ import { isPreview } from "./env";
 import * as preview from "./preview";
 import { publicClient } from "./supabase/server";
 import type { Database, Tables } from "./database.types";
+import { COLUMN, type SpecSource } from "./specs";
 
 export type Card = Omit<Tables<"product_cards">, "images" | "id" | "slug" | "name"> & {
   id: string; slug: string; name: string; images: { path: string; alt: string }[] | null;
@@ -11,9 +12,12 @@ export type Card = Omit<Tables<"product_cards">, "images" | "id" | "slug" | "nam
 export type Collection = Tables<"collections">;
 export type Variant = Tables<"product_variants">;
 export type Review = Pick<Tables<"reviews">, "id" | "author_name" | "rating" | "body" | "created_at">;
+export type Department = Pick<Collection, "slug" | "name" | "spec_keys">;
 export type Product = Omit<Tables<"products">, "specs"> & {
-  specs: { label: string; value: string }[]; variants: Variant[];
-  images: { path: string; alt: string }[]; collections: Pick<Collection, "slug" | "name" | "kind">[]; reviews: Review[];
+  specs: { label: string; value: string }[]; variants: Variant[]; department: Department | null; size_guide: boolean;
+  /** Every gold purity it can be bought in, and what each one is stamped with. */
+  purities: string[]; marks: Record<string, string>;
+  images: { path: string; alt: string }[]; collections: Pick<Collection, "slug" | "name" | "kind" | "size_guide">[]; reviews: Review[];
 };
 
 export const PAGE_SIZE = 12;
@@ -21,10 +25,10 @@ export const SORTS = { featured: "Our picks", newest: "Newest", popular: "Most p
 export type Sort = keyof typeof SORTS;
 
 export type ShopQuery = {
-  q?: string; collections?: string[]; rule?: string | null; metals?: string[]; min?: number; max?: number; inStock?: boolean; sort?: Sort; page?: number; size?: number;
+  q?: string; collections?: string[]; rule?: string | null; specs?: Record<string, string[]>; min?: number; max?: number; inStock?: boolean; sort?: Sort; page?: number; size?: number;
 };
 
-const CARD = "id, slug, name, tagline, price, compare_at_price, metal, fineness, weight_grams, is_featured, is_bestseller, units_sold, created_at, status, is_new, stock, variant_count, only_variant_id, min_price, max_price, images, collection_slugs, search_text";
+const CARD = "id, slug, name, tagline, price, compare_at_price, metal, fineness, purities, diamond_carat, weight_grams, attributes, department_slug, department_name, category_name, is_featured, is_bestseller, units_sold, created_at, status, is_new, stock, variant_count, only_variant_id, min_price, max_price, images, collection_slugs, search_text";
 
 export async function searchProducts(query: ShopQuery): Promise<{ products: Card[]; total: number }> {
   return isPreview ? preview.search(query) : cachedSearch(query);
@@ -41,7 +45,11 @@ const cachedSearch = unstable_cache(
     if (f.rule === "new") q = q.eq("is_new", true);
     if (f.rule === "bestseller") q = q.eq("is_bestseller", true);
     if (f.rule === "featured") q = q.eq("is_featured", true);
-    if (f.metals?.length) q = q.in("metal", f.metals);
+    for (const [key, values] of Object.entries(f.specs ?? {})) {
+      if (!values.length || !/^[a-z][a-z0-9_]*$/.test(key)) continue;
+      // the key was matched against spec_fields by the caller; "->>" reads it out of the attributes
+      q = COLUMN[key] === "purities" ? q.overlaps("purities", values) : q.in((COLUMN[key] ?? `attributes->>${key}`) as "metal", values);
+    }
     if (f.min != null) q = q.gte("min_price", f.min);
     if (f.max != null) q = q.lte("min_price", f.max);
     if (f.inStock) q = q.gt("stock", 0);
@@ -56,51 +64,102 @@ const cachedSearch = unstable_cache(
     if (error) throw new Error(`Could not load products: ${error.message}`);
     return { products: data as unknown as Card[], total: count ?? 0 };
   },
-  ["search-products"],
+  ["search-products-v2"],
   { tags: ["catalog"], revalidate: 300 },
 );
 
-export const getCollections = async () => (isPreview ? preview.collections : cachedCollections());
+/** Departments first, each followed by its categories, then the edits. Categories borrow their department's picture if they have none. */
+export const arrange = (all: Collection[]) => {
+  const by = (list: Collection[]) => list.sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
+  const tops = by(all.filter((c) => c.kind === "category" && !c.parent_id));
+  return [
+    ...tops.flatMap((d) => [d, ...by(all.filter((c) => c.parent_id === d.id)).map((c) => ({ ...c, image_path: c.image_path || d.image_path }))]),
+    ...by(all.filter((c) => c.kind === "edit")),
+  ];
+};
+export const getCollections = async () => (isPreview ? arrange([...preview.collections]) : cachedCollections());
 const cachedCollections = unstable_cache(
   async () => {
-    const { data, error } = await publicClient().from("collections").select("*").eq("is_published", true).order("position");
+    const { data, error } = await publicClient().from("collections").select("*").eq("is_published", true);
     if (error) throw new Error(`Could not load collections: ${error.message}`);
+    return arrange(data);
+  },
+  ["collections-v2"],
+  { tags: ["catalog"], revalidate: 600 },
+);
+
+export const getSpecFields = async () => (isPreview ? preview.specFields : cachedFields());
+const cachedFields = unstable_cache(
+  async () => {
+    const { data, error } = await publicClient().from("spec_fields").select("*").order("position");
+    if (error) throw new Error(`Could not load specifications: ${error.message}`);
     return data;
   },
-  ["collections"],
+  ["spec-fields"],
   { tags: ["catalog"], revalidate: 600 },
 );
-
-export const getMetals = async () => (isPreview ? preview.metals : cachedMetals());
-const cachedMetals = unstable_cache(
+export const getPurities = async () => (isPreview ? preview.purities : cachedPurities());
+const cachedPurities = unstable_cache(
   async () => {
-    const { data } = await publicClient().from("products").select("metal").eq("status", "active").neq("metal", "");
-    return [...new Set((data ?? []).map((p) => p.metal))].sort();
+    const { data, error } = await publicClient().from("gold_purities").select("*").order("position");
+    if (error) throw new Error(`Could not load gold purities: ${error.message}`);
+    return data;
   },
-  ["metals"],
+  ["purities"],
   { tags: ["catalog"], revalidate: 600 },
 );
 
-export const getProduct = async (slug: string) => (isPreview ? preview.product(slug) : cachedProduct(slug));
+export type Facet = SpecSource & { department_slug: string | null; collection_slugs: string[] | null };
+/** The specifications of everything on sale: decides which filters are worth showing and which categories are still empty. */
+export const getFacets = async (): Promise<Facet[]> => (isPreview ? preview.cards : cachedFacets());
+const cachedFacets = unstable_cache(
+  async () => {
+    const out: Facet[] = [], size = 1000;
+    for (let from = 0; ; from += size) {
+      const { data, error } = await publicClient().from("product_cards").select("department_slug, collection_slugs, purities, metal, diamond_carat, weight_grams, attributes").eq("status", "active").order("id").range(from, from + size - 1);
+      if (error) throw new Error(`Could not load filters: ${error.message}`);
+      out.push(...data);
+      if (data.length < size) return out;
+    }
+  },
+  ["facets"],
+  { tags: ["catalog"], revalidate: 600 },
+);
+/** Categories that have something in them today. The rest are shown as arriving soon. */
+export const getLive = async () => [...new Set((await getFacets()).flatMap((f) => f.collection_slugs ?? []))];
+
+/** Works out what the shop needs from a stored product. Options without their own purity take the product's. */
+export function shape(p: Omit<Product, "purities" | "marks" | "size_guide">, purities: Tables<"gold_purities">[]): Product {
+  const variants = p.variants.map((v) => ({ ...v, purity: v.purity ?? p.purity }));
+  const own = new Set(variants.length ? variants.map((v) => v.purity) : [p.purity]);
+  const sold = purities.filter((x) => own.has(x.code));
+  return { ...p, variants, purities: sold.map((x) => x.code), marks: Object.fromEntries(sold.map((x) => [x.code, x.fineness])), size_guide: p.collections.some((c) => c.size_guide) };
+}
+
+export const getProduct = async (slug: string) => {
+  if (!isPreview) return cachedProduct(slug);
+  const p = preview.product(slug);
+  return p && shape(p, preview.purities);
+};
 const cachedProduct = unstable_cache(
   async (slug: string): Promise<Product | null> => {
     const { data, error } = await publicClient()
       .from("products")
-      .select("*, variants:product_variants(*), images:product_images(path, alt, position), links:product_collections(collections(slug, name, kind)), reviews(id, author_name, rating, body, created_at)")
+      .select("*, variants:product_variants(*), images:product_images(path, alt, position), links:product_collections(collections(slug, name, kind, size_guide)), department:collections!products_department_id_fkey(slug, name, spec_keys), reviews(id, author_name, rating, body, created_at)")
       .eq("slug", slug).eq("status", "active").maybeSingle();
     if (error) throw new Error(`Could not load product: ${error.message}`);
     if (!data) return null;
     const { links, ...p } = data;
-    return {
+    return shape({
       ...p,
       specs: p.specs as Product["specs"],
       variants: p.variants.sort((a, b) => a.position - b.position),
       images: p.images.sort((a, b) => a.position - b.position),
       collections: links.map((l) => l.collections).filter((c) => c != null),
       reviews: p.reviews.sort((a, b) => b.created_at.localeCompare(a.created_at)),
-    };
+    }, await getPurities());
   },
-  ["product"],
+  ["product-v2"],
   { tags: ["catalog"], revalidate: 300 },
 );
 

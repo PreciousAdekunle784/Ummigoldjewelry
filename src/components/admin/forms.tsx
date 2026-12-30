@@ -16,7 +16,7 @@ export function OrderForm({ order: o, canEmail }: { order: Order; canEmail: bool
   const [status, setStatus] = useState(o.status);
   const sent = ["shipped", "delivered"].includes(o.status);
   return (
-    <KeepForm action={action} pending={pending} className="space-y-4" onSubmit={(e) => { if (status === "cancelled" && o.status !== "cancelled" && !confirm("Cancel this order and return its pieces to stock? This cannot be undone.")) e.preventDefault(); }}>
+    <KeepForm action={action} pending={pending} className="space-y-4" onSubmit={(e) => { if (status === "cancelled" && o.status !== "cancelled" && !confirm(o.payment_status === "paid" ? "This order has been paid for, and your policy is that paid orders are not cancelled. Only go on if you cannot fulfil it. Its items return to stock, you will need to refund the customer yourself, and this cannot be undone." : "Cancel this order and return its items to stock? This cannot be undone.")) e.preventDefault(); }}>
       <input type="hidden" name="id" value={o.id} />
       <Input as="select" label="Order status" name="status" value={status} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setStatus(e.target.value)}>
         {[["received", "Received"], ["processing", "Preparing"], ["shipped", "Sent"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]].filter(([v]) => (o.status === "cancelled" ? v === "cancelled" : v !== "cancelled" || !sent)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -48,12 +48,14 @@ export function PageForm({ page }: { page: Tables<"pages"> }) {
   return <KeepForm action={action} pending={pending} className="space-y-5"><input type="hidden" name="slug" value={page.slug} /><Input label="Title" name="title" defaultValue={page.title} /><Input label="Introduction" name="intro" defaultValue={page.intro} /><Input label="Text" name="body" as="textarea" rows={24} defaultValue={page.body} hint="Start a line with ## for a heading, or - for a list. Make a link like [contact us](/contact)." /><Notice state={s} /><Submit className="btn btn-sm">Save and mark as reviewed</Submit></KeepForm>;
 }
 
-export function RecordForm({ resource, record, currency }: { resource: string; record: Record<string, unknown> | null; currency: string }) {
+export type Choices = Record<string, [string, string][]>;
+export function RecordForm({ resource, record, currency, choices, next }: { resource: string; record: Record<string, unknown> | null; currency: string; choices: Choices; next: number }) {
   const [s, action, pending] = useActionState(saveRecord, null);
   const r = resources[resource];
   const [deleting, start] = useTransition(), [problem, setProblem] = useState<AdminState>(null);
+  const [refs, setRefs] = useState<Record<string, string>>(() => Object.fromEntries(r.fields.filter((f) => f.type === "reference").map((f) => [f.name, String(record?.[f.name] ?? "")])));
   const valueOf = (f: (typeof r.fields)[number]) => {
-    const v = record ? record[f.name] : f.initial;
+    const v = record ? record[f.name] : f.name === "position" ? next : f.initial;
     if (v == null) return "";
     if (f.type === "money" || (r.table === "discounts" && f.name === "value" && record?.type === "fixed")) return String(toMajor(Number(v), currency));
     if (f.type === "datetime") return String(v).slice(0, 16);
@@ -64,10 +66,13 @@ export function RecordForm({ resource, record, currency }: { resource: string; r
     <KeepForm action={action} pending={pending} className="max-w-2xl space-y-5"><input type="hidden" name="_resource" value={resource} /><input type="hidden" name="_id" value={record ? String(record.id) : "new"} />
       <Panel><div className="space-y-5">{r.fields.map((f) => {
         const error = s?.errors?.[f.name];
+        if (f.unless && refs[f.unless]) return null;
+        if (f.type === "reference") return <Input key={f.name} as="select" label={f.label} name={f.name} hint={f.hint} error={error} value={refs[f.name]} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setRefs({ ...refs, [f.name]: e.target.value })}><option value="">{f.none}</option>{choices[f.name]?.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Input>;
+        if (f.type === "multi") { const on = (record?.[f.name] as string[] | undefined) ?? []; return <fieldset key={f.name}><legend className="text-sm font-medium">{f.label}</legend>{f.hint && <p className="mt-1 text-sm text-stone">{f.hint}</p>}<ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">{choices[f.name]?.map(([v, l]) => <li key={v}><label className="flex cursor-pointer items-center gap-3"><input type="checkbox" name={f.name} value={v} defaultChecked={on.includes(v)} className="size-4 accent-charcoal" />{l}</label></li>)}</ul></fieldset>; }
         if (f.type === "toggle") return <label key={f.name} className="flex cursor-pointer items-start gap-3"><input type="checkbox" name={f.name} defaultChecked={Boolean(record ? record[f.name] : f.initial)} className="mt-1 size-4 accent-charcoal" /><span>{f.label}{f.hint && <span className="block text-sm text-stone">{f.hint}</span>}</span></label>;
         if (f.type === "image") return <ImageField key={f.name} name={f.name} label={f.label} hint={f.hint} value={valueOf(f)} folder={resource} />;
         const common = { label: f.type === "money" ? `${f.label} (${currency})` : f.label, name: f.name, hint: f.hint, error, defaultValue: valueOf(f), optional: f.nullable && f.type !== "select" };
-        if (f.type === "select") return <Input key={f.name} as="select" {...common}>{f.options!.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Input>;
+        if (f.type === "select") return <Input key={f.name} as="select" {...common} disabled={f.locked && !!record}>{f.locked && record && !f.options!.some(([v]) => v === record[f.name]) && <option value={valueOf(f)}>Gold purity</option>}{f.options!.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Input>;
         if (f.type === "textarea") return <Input key={f.name} as="textarea" {...common} />;
         return <Input key={f.name} {...common} type={f.type === "datetime" ? "datetime-local" : "text"} inputMode={f.type === "money" ? "decimal" : f.type === "number" ? "decimal" : undefined} />;
       })}</div></Panel>
@@ -94,6 +99,7 @@ function Fields({ fields, value, onChange, path }: { fields: Field[]; value: Val
             <div className="mt-4 flex gap-4 text-sm"><button type="button" className="underline underline-offset-4 disabled:opacity-40" disabled={!i} onClick={() => move(i, -1)}>Move up</button><button type="button" className="underline underline-offset-4 disabled:opacity-40" disabled={i === list.length - 1} onClick={() => move(i, 1)}>Move down</button><button type="button" className="text-alert underline underline-offset-4" onClick={() => set(f.name, list.filter((_, k) => k !== i))}>Remove</button></div></li>)}</ul>
           <button type="button" className="btn btn-line btn-sm mt-3" onClick={() => set(f.name, [...list, empty(f.fields)])}>Add {f.item}</button></fieldset>;
       }
+      if (f.type === "file") return <ImageField key={name} pdf label={f.label} hint={f.hint} value={String(v ?? "")} onChange={(p) => set(f.name, p)} />;
       const common = { label: f.label, name, hint: f.hint, value: String(v ?? ""), onChange: (e: React.ChangeEvent<HTMLInputElement>) => set(f.name, e.target.value) };
       if (f.type === "select") return <Input key={name} as="select" {...common}>{f.options.map(([o, l]) => <option key={o} value={o}>{l}</option>)}</Input>;
       return <Input key={name} as={f.type === "textarea" ? "textarea" : "input"} {...common} />;

@@ -16,7 +16,7 @@ export function Craft({ craft }: { craft: SiteContent["craft"] }) {
   const ref = useRef<HTMLElement>(null);
   useScene(ref, (el, { gsap, ScrollTrigger }) => {
     const $ = (s: string) => el.querySelector(s)!;
-    const canvas = $("canvas") as HTMLCanvasElement, pen = canvas.getContext("2d")!, still = $("[data-still]"), ring = $(".craft-ring"), disc = $(".craft-disc");
+    const canvas = $("canvas") as HTMLCanvasElement, pen = canvas.getContext("2d")!, still = $("[data-still]"), ring = $(".craft-ring") as HTMLElement, disc = $(".craft-disc");
     const wide = matchMedia("(min-width: 768px)").matches;
     const step = wide ? 1 : 2, count = Math.ceil(FRAMES / step), pics: HTMLImageElement[] = [];
     canvas.width = canvas.height = wide ? 1000 : 640;
@@ -42,7 +42,7 @@ export function Craft({ craft }: { craft: SiteContent["craft"] }) {
     ScrollTrigger.create({ trigger: el, start: "top bottom+=150%", once: true, onEnter: fetchAll });
 
     const beats = gsap.utils.toArray<HTMLElement>(".craft-beats > li"), n = Math.max(beats.length, 1), room = 0.54 / n;
-    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 } });
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true } });
     tl.to(turn, { at: 1, duration: 0.74, onUpdate: draw }, 0);
     tl.fromTo(".craft-title", { opacity: 1, y: 0 }, { opacity: 0, y: -60, duration: 0.06 }, 0.07);
     beats.forEach((b, i) => {
@@ -51,7 +51,7 @@ export function Craft({ craft }: { craft: SiteContent["craft"] }) {
       tl.fromTo(b, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" }, from).to(b, { opacity: 0, y: -50, duration: 0.04, ease: "power1.in" }, from + room - 0.05);
     });
     if (wide) tl.to(ring, { xPercent: -50, duration: 0.09, ease: "power1.inOut" }, 0.69);
-    else tl.to(ring, { top: "50%", duration: 0.09, ease: "power1.inOut" }, 0.69);
+    else tl.to(ring, { y: () => ring.parentElement!.clientHeight / 2 - ring.offsetTop, duration: 0.09, ease: "power1.inOut" }, 0.69);
     tl.fromTo(disc, { scale: 0 }, { scale: 1, duration: 0.07, ease: "power2.out" }, 0.76)
       .fromTo("[data-number]", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.05 }, 0.79)
       .to("[data-number]", { opacity: 0, duration: 0.04 }, 0.9)

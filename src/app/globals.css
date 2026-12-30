@@ -215,6 +215,18 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   & p, & li { line-height: 1.75; } & p { margin: 0 0 1rem; } & ul { list-style: disc; } & ol { list-style: decimal; } & ul, & ol { padding-left: 1.25rem; margin: 0 0 1rem; } & li { margin-bottom: 0.4rem; }
   & a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-champagne); } & > :first-child { margin-top: 0; } }
 
+/* a blog article: a comfortable measure, a drop capital, and pictures and quotes that step outside the column */
+.article { font-size: clamp(1.125rem, 1.3vw, 1.25rem); line-height: 1.8; color: #3b3631; overflow-wrap: break-word;
+  & > * + * { margin-top: 1.5em; }
+  & > p:first-child::first-letter { float: left; font-family: var(--font-display); font-size: 5.1em; line-height: 0.74; padding: 0.09em 0.1em 0 0; color: var(--color-bronze); }
+  & h2 { font-size: var(--text-d2); line-height: 1.02; color: var(--color-charcoal); margin-top: 1.5em; } & h3 { font-size: var(--text-d3); line-height: 1.15; color: var(--color-charcoal); margin-top: 1.6em; }
+  & h2 + *, & h3 + * { margin-top: 0.75em; }
+  & ul { list-style: disc; } & ol { list-style: decimal; } & ul, & ol { padding-left: 1.4rem; } & li + li { margin-top: 0.4em; } & li::marker { color: var(--color-bronze); }
+  & a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-champagne); &:hover { text-decoration-color: currentColor; } }
+  & blockquote { font-family: var(--font-display); font-size: clamp(1.75rem, 3.1vw, 2.75rem); line-height: 1.14; color: var(--color-charcoal); text-wrap: balance; margin-block: 1.6em; }
+  & img { width: 100%; height: auto; } & hr { border: 0; height: 1px; background: var(--color-beige); margin-block: 3em; } }
+@media (min-width: 1024px) { .article > p:has(> img:only-child), .article > blockquote { margin-inline: -7rem; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

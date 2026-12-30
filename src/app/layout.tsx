@@ -7,7 +7,7 @@ import "./globals.css";
 const bellefair = localFont({ variable: "--font-bellefair", src: "./fonts/bellefair-latin-400-normal.woff2", weight: "400", display: "swap", adjustFontFallback: "Times New Roman" });
 const hanken = localFont({ variable: "--font-hanken", src: "./fonts/hanken-grotesk-latin-wght-normal.woff2", weight: "100 900", display: "swap" });
 
-const description = "Gold and diamond jewellery made to be worn every day and handed down. Rings, necklaces, bracelets and earrings with fineness, weight and stones listed on every piece.";
+const description = "Gold and diamond jewellery made to be worn every day and handed down, with bags and wristwatches chosen with the same care.";
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: "UMMIGOLD JEWELRY | Gold worth handing down", template: "%s | UMMIGOLD JEWELRY" },

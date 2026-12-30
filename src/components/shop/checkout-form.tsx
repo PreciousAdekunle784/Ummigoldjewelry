@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { placeOrder, quoteShipping } from "@/lib/actions/checkout";
 import type { Quote } from "@/lib/cart";
-import { countries } from "@/lib/countries";
 import { cx } from "@/lib/cx";
 import type { Tables } from "@/lib/database.types";
 import { formatMoney } from "@/lib/money";
@@ -14,7 +13,7 @@ import Image from "next/image";
 type Method = Tables<"shipping_methods">;
 type Payment = { id: string; label: string; description: string };
 
-export function CheckoutForm({ initial, methods, payments, saved, signedIn, currency }: { initial: Quote; methods: Method[]; payments: Payment[]; saved: Record<string, string>; signedIn: boolean; currency: string }) {
+export function CheckoutForm({ initial, methods, payments, saved, signedIn, currency, notices, countries }: { initial: Quote; methods: Method[]; payments: Payment[]; saved: Record<string, string>; signedIn: boolean; currency: string; notices: { final: string; faulty: string }; /* named on the server: browsers spell a few differently */ countries: { code: string; name: string }[] }) {
   const [state, submit, placing] = useActionState(placeOrder, null);
   const [v, setV] = useState<Record<string, string>>({ email: "", phone: "", full_name: "", line1: "", line2: "", city: "", region: "", postcode: "", country: "", note: "", payment: payments[0]?.id ?? "", ...saved });
   const [shipping, setShipping] = useState("");
@@ -119,6 +118,11 @@ export function CheckoutForm({ initial, methods, payments, saved, signedIn, curr
             <label htmlFor="note" className="mb-1.5 block text-sm font-medium">Note for us <span className="font-normal text-stone">(optional)</span></label>
             <textarea id="note" name="note" maxLength={500} value={v.note} onChange={(e) => setV((s) => ({ ...s, note: e.target.value }))} className="field min-h-24" placeholder="Engraving, gift message or delivery instructions" />
           </div>
+          <section aria-labelledby="before-pay" className="border-l-2 border-champagne bg-linen p-5 md:p-6">
+            <h2 id="before-pay" className="text-d4">Before you pay</h2>
+            <p className="mt-2.5">{notices.final}</p>
+            <p className="mt-2.5 text-stone">{notices.faulty}</p>
+          </section>
           <div>
             <button className="btn w-full" disabled={placing || updating || !payments.length} aria-busy={placing}>{placing ? "Placing your order…" : v.payment === "stripe" ? `Continue to payment, ${formatMoney(quote.total, currency)}` : `Place order, ${formatMoney(quote.total, currency)}`}</button>
             <p className="mt-4 text-sm text-stone">By placing your order you agree to our <Link href="/policies/terms" className="underline">terms</Link> and <Link href="/policies/returns" className="underline">returns policy</Link>. We use your details as set out in our <Link href="/policies/privacy" className="underline">privacy policy</Link>.</p>

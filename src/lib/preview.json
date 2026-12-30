@@ -1,19 +1,27 @@
 {
  "cards": [
   {
-   "id": "906bc81e-34d9-484b-b1ff-9e58dd58530b",
+   "id": "a1dd33fc-feda-47d0-be13-1957204e3cd1",
    "slug": "morning-bangles",
    "name": "Morning Bangles",
    "tagline": "A pair of round bangles that chime when they meet.",
    "price": 340000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 32,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Bracelets",
    "is_featured": true,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-28T05:21:14.475951+00:00",
+   "created_at": "2026-12-28T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 8,
@@ -32,26 +40,35 @@
     }
    ],
    "collection_slugs": [
-    "bracelets",
     "gold-jewellery",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "bracelets"
    ],
-   "search_text": "morning bangles a pair of round bangles that chime when they meet. 18k yellow gold 750 sold as a pair, because the sound is half the point. each bangle is a perfect round with a seamless join. bracelets gold jewellery to give"
+   "search_text": "morning bangles a pair of round bangles that chime when they meet. 18k 750 yellow gold sold as a pair, because the sound is half the point. each bangle is a perfect round with a seamless join. jewellery bracelets gold jewellery to give"
   },
   {
-   "id": "00a4a502-4946-4b5b-ad25-c5a237e57b91",
+   "id": "3b26c38e-607c-4f81-8315-73142f4ac0c5",
    "slug": "medal-pendant",
    "name": "Medal Pendant",
    "tagline": "A struck disc with engraved rays and a small diamond.",
    "price": 192000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 0.05,
    "weight_grams": 7.9,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Necklaces",
    "is_featured": true,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-27T05:21:14.475951+00:00",
+   "created_at": "2026-12-27T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 13,
@@ -70,27 +87,36 @@
     }
    ],
    "collection_slugs": [
+    "diamond-jewellery",
     "necklaces",
     "gold-jewellery",
-    "diamond-jewellery",
+    "jewellery",
     "gifts"
    ],
-   "search_text": "medal pendant a struck disc with engraved rays and a small diamond. 18k yellow gold 750 hand-drawn rays spread from a single diamond at the centre of a raised-edge disc. the reverse is left plain for engraving. necklaces gold jewellery diamond jewellery to give"
+   "search_text": "medal pendant a struck disc with engraved rays and a small diamond. 18k 750 yellow gold diamond hand-drawn rays spread from a single diamond at the centre of a raised-edge disc. the reverse is left plain for engraving. jewellery necklaces gold jewellery diamond jewellery to give"
   },
   {
-   "id": "6b10622c-1b53-4142-9ab6-260058bca9e8",
+   "id": "aea74771-1449-4002-b584-520f0be2c5b1",
    "slug": "hearth-band",
    "name": "Hearth Band",
    "tagline": "A wide, domed band with a softened inner edge.",
    "price": 124000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 6.4,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Rings",
    "is_featured": true,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-26T05:21:14.475951+00:00",
+   "created_at": "2026-12-26T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 22,
@@ -109,25 +135,34 @@
     }
    ],
    "collection_slugs": [
-    "rings",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery",
+    "rings"
    ],
-   "search_text": "hearth band a wide, domed band with a softened inner edge. 18k yellow gold 750 broad enough to feel like something, rounded enough to forget about. the hearth band is domed on the outside and eased on the inside, so it slides over the knuckle and settles.\n\nwear it alone or as the anchor of a stack. rings gold jewellery"
+   "search_text": "hearth band a wide, domed band with a softened inner edge. 18k 750 yellow gold broad enough to feel like something, rounded enough to forget about. the hearth band is domed on the outside and eased on the inside, so it slides over the knuckle and settles.\n\nwear it alone or as the anchor of a stack. jewellery rings gold jewellery"
   },
   {
-   "id": "54235127-bd88-44bc-94df-056b0f6761b3",
+   "id": "b37d8103-5532-445f-8938-1761e982f814",
    "slug": "daughter-chain",
    "name": "Daughter Chain",
    "tagline": "A generous oval link with real weight.",
    "price": 285000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "916",
+   "purities": [
+    "22K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 28.5,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Necklaces",
    "is_featured": true,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-24T05:21:14.475951+00:00",
+   "created_at": "2026-12-24T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 15,
@@ -147,24 +182,33 @@
    ],
    "collection_slugs": [
     "necklaces",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery"
    ],
-   "search_text": "daughter chain a generous oval link with real weight. 18k yellow gold 750 full oval links that lie flat at the collarbone and move like fabric. it is the chain you put on once and leave on.\n\nfinished with a lobster clasp sized to be fastened without help. necklaces gold jewellery"
+   "search_text": "daughter chain a generous oval link with real weight. 22k 916 yellow gold full oval links that lie flat at the collarbone and move like fabric. it is the chain you put on once and leave on.\n\nfinished with a lobster clasp sized to be fastened without help. jewellery necklaces gold jewellery"
   },
   {
-   "id": "e721d375-311d-4120-92ff-84fd503cf0ba",
+   "id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce",
    "slug": "first-light-solitaire",
    "name": "First Light Solitaire",
    "tagline": "One round brilliant, four fine claws.",
    "price": 420000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 0.7,
    "weight_grams": 3.2,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Rings",
    "is_featured": true,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-10T05:21:14.475951+00:00",
+   "created_at": "2026-12-10T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 46,
@@ -183,30 +227,39 @@
     }
    ],
    "collection_slugs": [
-    "rings",
-    "diamond-jewellery"
+    "diamond-jewellery",
+    "jewellery",
+    "rings"
    ],
-   "search_text": "first light solitaire one round brilliant, four fine claws. 18k yellow gold 750 a single round brilliant held high in four claws, so light reaches it from every side.\n\nthe band is kept deliberately slim. it stacks flush with most straight wedding bands. rings diamond jewellery"
+   "search_text": "first light solitaire one round brilliant, four fine claws. 18k 750 yellow gold diamond a single round brilliant held high in four claws, so light reaches it from every side.\n\nthe band is kept deliberately slim. it stacks flush with most straight wedding bands. jewellery rings diamond jewellery"
   },
   {
-   "id": "66b0e191-36f1-421a-817c-e9476f89b6f2",
+   "id": "19c01419-27d5-4f07-ac83-cccd8fe8bcef",
    "slug": "crescent-hoops",
    "name": "Crescent Hoops",
    "tagline": "Full at the base, tapering to nothing.",
    "price": 134000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 9.2,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Earrings",
    "is_featured": true,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-25T05:21:14.475951+00:00",
+   "created_at": "2026-12-25T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 5,
    "variant_count": 1,
-   "only_variant_id": "35fe707a-399a-4927-bc22-ce3b0380192c",
+   "only_variant_id": "0e43b46f-50fa-4008-9a84-5297b8022a96",
    "min_price": 134000,
    "max_price": 134000,
    "images": [
@@ -220,25 +273,34 @@
     }
    ],
    "collection_slugs": [
-    "earrings",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery",
+    "earrings"
    ],
-   "search_text": "crescent hoops full at the base, tapering to nothing. 18k yellow gold 750 a sculptural hoop that swells towards the bottom. hollow-formed, so it has the volume without the pull. earrings gold jewellery"
+   "search_text": "crescent hoops full at the base, tapering to nothing. 18k 750 yellow gold a sculptural hoop that swells towards the bottom. hollow-formed, so it has the volume without the pull. jewellery earrings gold jewellery"
   },
   {
-   "id": "a8c87c0d-a113-47d5-b1f5-3d340c201434",
+   "id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5",
    "slug": "inherit-signet",
    "name": "Inherit Signet",
    "tagline": "A smooth oval face, ready to engrave.",
    "price": 148000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 8.1,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Rings",
    "is_featured": true,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-18T05:21:14.475951+00:00",
+   "created_at": "2026-12-18T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 21,
@@ -257,31 +319,40 @@
     }
    ],
    "collection_slugs": [
-    "rings",
     "gold-jewellery",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "rings"
    ],
-   "search_text": "inherit signet a smooth oval face, ready to engrave. 18k yellow gold 750 a signet with no crest on it yet. the oval face is left clean for initials, a date or nothing at all.\n\nthe shoulders taper into a slim band so it sits low on the hand. rings gold jewellery to give"
+   "search_text": "inherit signet a smooth oval face, ready to engrave. 18k 750 yellow gold a signet with no crest on it yet. the oval face is left clean for initials, a date or nothing at all.\n\nthe shoulders taper into a slim band so it sits low on the hand. jewellery rings gold jewellery to give"
   },
   {
-   "id": "615b02ed-0c1e-401d-a898-6e8d79a04eec",
+   "id": "0b53a4e2-e059-4937-a15a-dcbcf7eb320b",
    "slug": "point-studs",
    "name": "Point Studs",
    "tagline": "A matched pair of round brilliants.",
    "price": 298000,
    "compare_at_price": null,
-   "metal": "18k white gold",
+   "metal": "White gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 1,
    "weight_grams": 1.9,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Earrings",
    "is_featured": false,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-20T05:21:14.475951+00:00",
+   "created_at": "2026-12-20T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 5,
    "variant_count": 1,
-   "only_variant_id": "98c1172d-a84b-47c1-8d55-0832782ec410",
+   "only_variant_id": "b28caf9c-b5b6-43a2-b314-ce4375dc5bad",
    "min_price": 298000,
    "max_price": 298000,
    "images": [
@@ -295,26 +366,35 @@
     }
    ],
    "collection_slugs": [
-    "earrings",
     "diamond-jewellery",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "earrings"
    ],
-   "search_text": "point studs a matched pair of round brilliants. 18k white gold 750 two stones matched for size and colour, set in four claws that all but disappear when worn. earrings diamond jewellery to give"
+   "search_text": "point studs a matched pair of round brilliants. 18k 750 white gold diamond two stones matched for size and colour, set in four claws that all but disappear when worn. jewellery earrings diamond jewellery to give"
   },
   {
-   "id": "731240b5-90a8-4ee2-b433-1bb5cd460c91",
+   "id": "63090ad7-cbf9-4bb0-ad1c-6306983ec1ac",
    "slug": "everyday-hoops",
    "name": "Everyday Hoops",
    "tagline": "A slender round hoop at just the right size.",
    "price": 72000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 3.4,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Earrings",
    "is_featured": false,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-12-12T05:21:14.475951+00:00",
+   "created_at": "2026-12-12T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 13,
@@ -333,26 +413,35 @@
     }
    ],
    "collection_slugs": [
-    "earrings",
     "gold-jewellery",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "earrings"
    ],
-   "search_text": "everyday hoops a slender round hoop at just the right size. 18k yellow gold 750 light enough to sleep in, large enough to notice. the hinged post closes with a soft click. earrings gold jewellery to give"
+   "search_text": "everyday hoops a slender round hoop at just the right size. 18k 750 yellow gold light enough to sleep in, large enough to notice. the hinged post closes with a soft click. jewellery earrings gold jewellery to give"
   },
   {
-   "id": "d8d5c68c-85c7-4313-8910-3ad9f5714695",
+   "id": "d30fcdeb-0f17-435b-9a88-f8f8421358c1",
    "slug": "kin-bracelet",
    "name": "Kin Bracelet",
    "tagline": "Our heaviest link, scaled for the wrist.",
    "price": 312000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "875",
+   "purities": [
+    "21K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 30.6,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Bracelets",
    "is_featured": false,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-11-25T05:21:14.475951+00:00",
+   "created_at": "2026-11-25T10:12:52.890245+00:00",
    "status": "active",
    "is_new": false,
    "stock": 11,
@@ -371,25 +460,34 @@
     }
    ],
    "collection_slugs": [
-    "bracelets",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery",
+    "bracelets"
    ],
-   "search_text": "kin bracelet our heaviest link, scaled for the wrist. 18k yellow gold 750 large interlocking links with rounded edges that sit comfortably against the skin. pairs with the daughter chain. bracelets gold jewellery"
+   "search_text": "kin bracelet our heaviest link, scaled for the wrist. 21k 875 yellow gold large interlocking links with rounded edges that sit comfortably against the skin. pairs with the daughter chain. jewellery bracelets gold jewellery"
   },
   {
-   "id": "9d1c27b0-67da-4099-9c80-28b52765f5b5",
+   "id": "309181a7-694f-4da8-8663-7080d6831444",
    "slug": "unbroken-eternity",
    "name": "Unbroken Eternity",
    "tagline": "Diamonds all the way round.",
    "price": 365000,
    "compare_at_price": null,
-   "metal": "18k white gold",
+   "metal": "White gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 1.3,
    "weight_grams": 3.6,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Rings",
    "is_featured": false,
    "is_bestseller": true,
    "units_sold": 0,
-   "created_at": "2026-10-21T05:21:14.475951+00:00",
+   "created_at": "2026-10-21T10:12:52.890245+00:00",
    "status": "active",
    "is_new": false,
    "stock": 18,
@@ -408,25 +506,34 @@
     }
    ],
    "collection_slugs": [
-    "rings",
-    "diamond-jewellery"
+    "diamond-jewellery",
+    "jewellery",
+    "rings"
    ],
-   "search_text": "unbroken eternity diamonds all the way round. 18k white gold 750 twenty-six stones set edge to edge with no start and no finish.\n\nbecause the diamonds run the full circle this ring cannot be resized, so please check your size before ordering. rings diamond jewellery"
+   "search_text": "unbroken eternity diamonds all the way round. 18k 750 white gold diamond twenty-six stones set edge to edge with no start and no finish.\n\nbecause the diamonds run the full circle this ring cannot be resized, so please check your size before ordering. jewellery rings diamond jewellery"
   },
   {
-   "id": "006119c6-0795-4eed-8679-995e154a19b2",
+   "id": "e0c32fcd-1856-42b0-b26e-76538056d391",
    "slug": "evening-line-bracelet",
    "name": "Evening Line Bracelet",
    "tagline": "Round diamonds in polished gold collets.",
    "price": 545000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 3.4,
    "weight_grams": 12.8,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Bracelets",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-22T05:21:14.475951+00:00",
+   "created_at": "2026-12-22T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 10,
@@ -445,25 +552,34 @@
     }
    ],
    "collection_slugs": [
-    "bracelets",
-    "diamond-jewellery"
+    "diamond-jewellery",
+    "jewellery",
+    "bracelets"
    ],
-   "search_text": "evening line bracelet round diamonds in polished gold collets. 18k yellow gold 750 a classic line bracelet warmed up with yellow gold collets. hinged at every stone, with a safety catch on the clasp. bracelets diamond jewellery"
+   "search_text": "evening line bracelet round diamonds in polished gold collets. 18k 750 yellow gold diamond a classic line bracelet warmed up with yellow gold collets. hinged at every stone, with a safety catch on the clasp. jewellery bracelets diamond jewellery"
   },
   {
-   "id": "3185e96e-bea3-41c5-9abf-60d01c74ea2e",
+   "id": "3dd516ce-a394-4475-bbb0-9d7a1662e3d0",
    "slug": "long-table-chain",
    "name": "Long Table Chain",
    "tagline": "Slim, elongated links with plenty of air.",
    "price": 168000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 11.2,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Necklaces",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-15T05:21:14.475951+00:00",
+   "created_at": "2026-12-15T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 19,
@@ -483,29 +599,38 @@
    ],
    "collection_slugs": [
     "necklaces",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery"
    ],
-   "search_text": "long table chain slim, elongated links with plenty of air. 18k yellow gold 750 elongated links with open space between them. clip a pendant to any link, or layer it over something heavier. necklaces gold jewellery"
+   "search_text": "long table chain slim, elongated links with plenty of air. 18k 750 yellow gold elongated links with open space between them. clip a pendant to any link, or layer it over something heavier. jewellery necklaces gold jewellery"
   },
   {
-   "id": "206f1b5d-ddc6-42fa-b8b7-110c5e46e88a",
+   "id": "f116d63c-b22f-410f-981a-2ba758e13c2f",
    "slug": "dew-drops",
    "name": "Dew Drops",
    "tagline": "Freshwater pearls on a fine gold hook.",
    "price": 58000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 2.7,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Earrings",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-05T05:21:14.475951+00:00",
+   "created_at": "2026-12-05T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 5,
    "variant_count": 1,
-   "only_variant_id": "50b93a9c-4ddd-4cf5-b532-04d47329cc6e",
+   "only_variant_id": "4167a632-2aa6-429d-aabc-bbd5242118fc",
    "min_price": 58000,
    "max_price": 58000,
    "images": [
@@ -519,30 +644,39 @@
     }
    ],
    "collection_slugs": [
-    "earrings",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "earrings"
    ],
-   "search_text": "dew drops freshwater pearls on a fine gold hook. 18k yellow gold 750 a single round pearl hanging from a hand-bent hook. they move when you do. earrings to give"
+   "search_text": "dew drops freshwater pearls on a fine gold hook. 18k 750 yellow gold a single round pearl hanging from a hand-bent hook. they move when you do. jewellery earrings to give"
   },
   {
-   "id": "1d2f91a1-04fe-44e3-8305-6a01d73756f7",
+   "id": "fe872d96-680c-4a11-852b-0ed2fa841842",
    "slug": "open-cuff",
    "name": "Open Cuff",
    "tagline": "A flat, polished cuff that opens at the wrist.",
    "price": 228000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 19.4,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Bracelets",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-12-02T05:21:14.475951+00:00",
+   "created_at": "2026-12-02T10:12:52.890245+00:00",
    "status": "active",
    "is_new": true,
    "stock": 2,
    "variant_count": 1,
-   "only_variant_id": "330c4788-7076-472f-a46d-51ed0e5a1eee",
+   "only_variant_id": "753bfca1-3c95-4874-a610-ed39b5820fae",
    "min_price": 228000,
    "max_price": 228000,
    "images": [
@@ -556,30 +690,39 @@
     }
    ],
    "collection_slugs": [
-    "bracelets",
-    "gold-jewellery"
+    "gold-jewellery",
+    "jewellery",
+    "bracelets"
    ],
-   "search_text": "open cuff a flat, polished cuff that opens at the wrist. 18k yellow gold 750 a broad ribbon of gold, open at one side so it slips on over the narrow part of the wrist. bracelets gold jewellery"
+   "search_text": "open cuff a flat, polished cuff that opens at the wrist. 18k 750 yellow gold a broad ribbon of gold, open at one side so it slips on over the narrow part of the wrist. jewellery bracelets gold jewellery"
   },
   {
-   "id": "cb96d2a5-098f-4b2a-9256-c8a3c479a3ff",
+   "id": "64ee8370-0b60-4de6-99c7-2cd605cba0d2",
    "slug": "evening-line-necklace",
    "name": "Evening Line Necklace",
    "tagline": "A continuous line of round diamonds.",
    "price": 1180000,
    "compare_at_price": null,
-   "metal": "18k white gold",
+   "metal": "White gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": 9.8,
    "weight_grams": 21,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Necklaces",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-11-20T05:21:14.475951+00:00",
+   "created_at": "2026-11-20T10:12:52.890245+00:00",
    "status": "active",
    "is_new": false,
    "stock": 0,
    "variant_count": 1,
-   "only_variant_id": "3545cdba-91cb-453b-ac4b-fddfad5eb18b",
+   "only_variant_id": "b86aae5b-284d-430a-a6dd-a1df3105e5b7",
    "min_price": 1180000,
    "max_price": 1180000,
    "images": [
@@ -593,25 +736,130 @@
     }
    ],
    "collection_slugs": [
+    "diamond-jewellery",
     "necklaces",
-    "diamond-jewellery"
+    "jewellery"
    ],
-   "search_text": "evening line necklace a continuous line of round diamonds. 18k white gold 750 round brilliants in individual collets, hinged one to the next so the line follows the neck without twisting. necklaces diamond jewellery"
+   "search_text": "evening line necklace a continuous line of round diamonds. 18k 750 white gold diamond round brilliants in individual collets, hinged one to the next so the line follows the neck without twisting. jewellery necklaces diamond jewellery"
   },
   {
-   "id": "c36bf29b-b824-459b-80dd-6e8a433a4040",
+   "id": "99901f65-a592-456c-8739-200d4ef12900",
+   "slug": "sunday-top-handle",
+   "name": "Sunday Top Handle",
+   "tagline": "A structured bag that closes with a gold ring.",
+   "price": 145000,
+   "compare_at_price": null,
+   "metal": "Calf leather",
+   "fineness": null,
+   "purities": [],
+   "diamond_carat": null,
+   "weight_grams": null,
+   "attributes": {
+    "colour": "Chestnut",
+    "hardware": "Gold-toned metal",
+    "dimensions": "28 × 21 × 11 cm"
+   },
+   "department_slug": "bags",
+   "department_name": "Bags",
+   "category_name": "Handbags",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "created_at": "2026-11-20T10:12:52.890245+00:00",
+   "status": "active",
+   "is_new": false,
+   "stock": 3,
+   "variant_count": 1,
+   "only_variant_id": "75bb5b30-3652-4b42-af01-008ec9675b0e",
+   "min_price": 145000,
+   "max_price": 145000,
+   "images": [
+    {
+     "alt": "Sunday Top Handle, sample rendering, front view",
+     "path": "/samples/bag-1.webp"
+    },
+    {
+     "alt": "Sunday Top Handle, sample rendering, close up",
+     "path": "/samples/bag-2.webp"
+    }
+   ],
+   "collection_slugs": [
+    "handbags",
+    "bags"
+   ],
+   "search_text": "sunday top handle a structured bag that closes with a gold ring. calf leather chestnut gold-toned metal 28 × 21 × 11 cm firm sides, one rounded handle and a flap that closes on a ring borrowed from our bangles. it stands up by itself and holds what a day needs. bags handbags"
+  },
+  {
+   "id": "37c2dc55-4201-4b0e-a79a-87766ce2ef33",
+   "slug": "quarter-past-watch",
+   "name": "Quarter Past",
+   "tagline": "A clear dial, two hands and nothing else.",
+   "price": 240000,
+   "compare_at_price": null,
+   "metal": "",
+   "fineness": null,
+   "purities": [],
+   "diamond_carat": null,
+   "weight_grams": null,
+   "attributes": {
+    "brand": "Sample",
+    "movement": "Automatic",
+    "case_size": "36",
+    "case_material": "Gold-toned steel",
+    "strap_material": "Calf leather"
+   },
+   "department_slug": "watches",
+   "department_name": "Wristwatches",
+   "category_name": "Women’s watches",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "created_at": "2026-11-19T10:12:52.890245+00:00",
+   "status": "active",
+   "is_new": false,
+   "stock": 6,
+   "variant_count": 2,
+   "only_variant_id": null,
+   "min_price": 240000,
+   "max_price": 240000,
+   "images": [
+    {
+     "alt": "Quarter Past, sample rendering, front view",
+     "path": "/samples/watch-1.webp"
+    },
+    {
+     "alt": "Quarter Past, sample rendering, close up of the dial",
+     "path": "/samples/watch-3.webp"
+    }
+   ],
+   "collection_slugs": [
+    "watches",
+    "womens-watches"
+   ],
+   "search_text": "quarter past a clear dial, two hands and nothing else.  sample automatic 36 gold-toned steel calf leather twelve raised markers on a pale dial, inside a rounded case that catches the light like a band. the strap softens with wear. wristwatches women’s watches"
+  },
+  {
+   "id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db",
    "slug": "twine-ring",
    "name": "Twine Ring",
    "tagline": "Three strands of gold, twisted into one.",
    "price": 96000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
+   "metal": "Yellow gold",
    "fineness": "750",
+   "purities": [
+    "18K"
+   ],
+   "diamond_carat": null,
    "weight_grams": 4.8,
+   "attributes": {},
+   "department_slug": "jewellery",
+   "department_name": "Jewellery",
+   "category_name": "Rings",
    "is_featured": false,
    "is_bestseller": false,
    "units_sold": 0,
-   "created_at": "2026-10-01T05:21:14.475951+00:00",
+   "created_at": "2026-10-01T10:12:52.890245+00:00",
    "status": "active",
    "is_new": false,
    "stock": 24,
@@ -630,16 +878,55 @@
     }
    ],
    "collection_slugs": [
-    "rings",
     "gold-jewellery",
-    "gifts"
+    "jewellery",
+    "gifts",
+    "rings"
    ],
-   "search_text": "twine ring three strands of gold, twisted into one. 18k yellow gold 750 three round wires twisted together and joined without a visible seam. the twist catches light in small flashes as your hand moves. rings gold jewellery to give"
+   "search_text": "twine ring three strands of gold, twisted into one. 18k 750 yellow gold three round wires twisted together and joined without a visible seam. the twist catches light in small flashes as your hand moves. jewellery rings gold jewellery to give"
   }
  ],
  "collections": [
   {
-   "id": "0861e7cc-561c-47e8-94ba-c365c31aee49",
+   "id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "slug": "jewellery",
+   "name": "Jewellery",
+   "description": "Gold and diamonds, made to be worn every day and handed down.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/story-3.webp",
+   "is_featured": false,
+   "is_published": true,
+   "position": 1,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": null,
+   "spec_keys": [
+    "purity",
+    "material",
+    "diamond_carat",
+    "weight_grams",
+    "hallmark"
+   ],
+   "size_guide": false
+  },
+  {
+   "id": "e38a2ab1-9ece-4500-9921-dfdae7e72f2f",
+   "slug": "handbags",
+   "name": "Handbags",
+   "description": "Top handles, shoulder straps and room for the day.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/bag-2.webp",
+   "is_featured": false,
+   "is_published": true,
+   "position": 1,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "5c85f7f0-e0e5-4f36-8e23-d5dcd89846c2",
+   "spec_keys": [],
+   "size_guide": false
+  },
+  {
+   "id": "a622d750-5a52-4633-b8a7-a3e13fb1403d",
    "slug": "rings",
    "name": "Rings",
    "description": "Bands, signets and solitaires, made to be worn every day.",
@@ -649,10 +936,66 @@
    "is_featured": true,
    "is_published": true,
    "position": 1,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "spec_keys": [],
+   "size_guide": true
   },
   {
-   "id": "79f8516e-9f53-4abb-a365-6b6ef6d683af",
+   "id": "107bbe19-3732-4e32-be87-016040498683",
+   "slug": "womens-watches",
+   "name": "Women’s watches",
+   "description": "Finer cases and slimmer straps.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/watch-2.webp",
+   "is_featured": false,
+   "is_published": true,
+   "position": 1,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "c0cea32a-bb98-4e3b-a25b-90675d964b8b",
+   "spec_keys": [],
+   "size_guide": false
+  },
+  {
+   "id": "5b0bacce-7947-46ad-8fc9-ac0f3586f76f",
+   "slug": "mens-watches",
+   "name": "Men’s watches",
+   "description": "Clear dials with some weight on the wrist.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/watch-3.webp",
+   "is_featured": false,
+   "is_published": true,
+   "position": 2,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "c0cea32a-bb98-4e3b-a25b-90675d964b8b",
+   "spec_keys": [],
+   "size_guide": false
+  },
+  {
+   "id": "5c85f7f0-e0e5-4f36-8e23-d5dcd89846c2",
+   "slug": "bags",
+   "name": "Bags",
+   "description": "Shapes that hold a life together, chosen the way we choose gold.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/bag-1.webp",
+   "is_featured": true,
+   "is_published": true,
+   "position": 2,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": null,
+   "spec_keys": [
+    "material",
+    "colour",
+    "dimensions",
+    "hardware"
+   ],
+   "size_guide": false
+  },
+  {
+   "id": "46f13353-c310-4314-908c-d28c14476fbb",
    "slug": "necklaces",
    "name": "Necklaces",
    "description": "Chains with weight and pendants with a reason.",
@@ -662,10 +1005,13 @@
    "is_featured": true,
    "is_published": true,
    "position": 2,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "4ce0f39d-8c7e-4d18-9d32-96bfb6689a15",
+   "id": "23f0a930-603c-41a6-a878-4c1e68578d07",
    "slug": "bracelets",
    "name": "Bracelets",
    "description": "Bangles, cuffs and links for one wrist or both.",
@@ -675,10 +1021,35 @@
    "is_featured": true,
    "is_published": true,
    "position": 3,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "a5c83a08-5238-4b92-8a28-4c8f4a435c54",
+   "id": "c0cea32a-bb98-4e3b-a25b-90675d964b8b",
+   "slug": "watches",
+   "name": "Wristwatches",
+   "description": "Time, worn as carefully as a bracelet.",
+   "kind": "category",
+   "rule": null,
+   "image_path": "/samples/watch-1.webp",
+   "is_featured": true,
+   "is_published": true,
+   "position": 3,
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": null,
+   "spec_keys": [
+    "brand",
+    "movement",
+    "case_material",
+    "strap_material",
+    "case_size"
+   ],
+   "size_guide": false
+  },
+  {
+   "id": "889e4105-b24b-40a2-9532-6020e383435a",
    "slug": "earrings",
    "name": "Earrings",
    "description": "From the smallest stud to a full, sculpted hoop.",
@@ -688,10 +1059,13 @@
    "is_featured": true,
    "is_published": true,
    "position": 4,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.84744+00:00",
+   "parent_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "32761815-5cc0-4f9e-8e4c-de77b2202007",
+   "id": "c823a2ca-3913-4cc9-88a4-84560cd8065d",
    "slug": "gold-jewellery",
    "name": "Gold jewellery",
    "description": "Pieces where the metal does all the talking.",
@@ -701,10 +1075,13 @@
    "is_featured": false,
    "is_published": true,
    "position": 5,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "3d292a92-51a8-4648-b84e-31381cb0c0de",
+   "id": "e99dc8fa-cd75-44f3-83d8-3a5234685c31",
    "slug": "diamond-jewellery",
    "name": "Diamond jewellery",
    "description": "Solitaires, line settings and quiet flashes of light.",
@@ -714,10 +1091,13 @@
    "is_featured": false,
    "is_published": true,
    "position": 6,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "fbf4fe8a-c3eb-4478-8045-b11b8c2f76d0",
+   "id": "81519c23-223e-4a1e-8f63-90eeac07d7be",
    "slug": "gifts",
    "name": "To give",
    "description": "Pieces that need no sizing, and a few worth asking about.",
@@ -727,10 +1107,13 @@
    "is_featured": false,
    "is_published": true,
    "position": 7,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "1c20f141-281e-4522-89c4-f6969149d977",
+   "id": "7f65e613-7b29-4826-9cb5-45bdcda0ce7d",
    "slug": "featured",
    "name": "The house edit",
    "description": "The pieces we would show you first.",
@@ -740,10 +1123,13 @@
    "is_featured": false,
    "is_published": true,
    "position": 8,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "0b14c7e1-5add-4199-b3e1-a9c648d71017",
+   "id": "888eb816-ca14-4e87-866a-f169ba447399",
    "slug": "new-arrivals",
    "name": "New arrivals",
    "description": "The latest pieces to join the collection.",
@@ -753,10 +1139,13 @@
    "is_featured": false,
    "is_published": true,
    "position": 9,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   },
   {
-   "id": "570c65b9-2659-4b98-9ef5-049d852dde6a",
+   "id": "643b3d07-2194-4bbb-836d-1220210dbfdc",
    "slug": "bestsellers",
    "name": "Bestsellers",
    "description": "The pieces people come back for.",
@@ -766,12 +1155,180 @@
    "is_featured": false,
    "is_published": true,
    "position": 10,
-   "created_at": "2026-12-30T05:21:14.475951+00:00"
+   "created_at": "2026-12-30T10:12:52.890245+00:00",
+   "parent_id": null,
+   "spec_keys": [],
+   "size_guide": false
   }
  ],
  "products": [
   {
-   "id": "6b10622c-1b53-4142-9ab6-260058bca9e8",
+   "id": "99901f65-a592-456c-8739-200d4ef12900",
+   "slug": "sunday-top-handle",
+   "name": "Sunday Top Handle",
+   "tagline": "A structured bag that closes with a gold ring.",
+   "description": "Firm sides, one rounded handle and a flap that closes on a ring borrowed from our bangles. It stands up by itself and holds what a day needs.",
+   "status": "active",
+   "price": 145000,
+   "compare_at_price": null,
+   "metal": "Calf leather",
+   "fineness": "",
+   "weight_grams": null,
+   "specs": [],
+   "care": "",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-11-20T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "5c85f7f0-e0e5-4f36-8e23-d5dcd89846c2",
+   "purity": null,
+   "diamond_carat": null,
+   "attributes": {
+    "colour": "Chestnut",
+    "hardware": "Gold-toned metal",
+    "dimensions": "28 × 21 × 11 cm"
+   },
+   "variants": [
+    {
+     "id": "75bb5b30-3652-4b42-af01-008ec9675b0e",
+     "sku": "SAMPLE-18-1",
+     "size": "",
+     "color": "",
+     "price": null,
+     "stock": 3,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "99901f65-a592-456c-8739-200d4ef12900"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Sunday Top Handle, sample rendering, front view",
+     "path": "/samples/bag-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Sunday Top Handle, sample rendering, close up",
+     "path": "/samples/bag-2.webp",
+     "position": 2
+    }
+   ],
+   "department": {
+    "name": "Bags",
+    "slug": "bags",
+    "spec_keys": [
+     "material",
+     "colour",
+     "dimensions",
+     "hardware"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Handbags",
+     "slug": "handbags",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "37c2dc55-4201-4b0e-a79a-87766ce2ef33",
+   "slug": "quarter-past-watch",
+   "name": "Quarter Past",
+   "tagline": "A clear dial, two hands and nothing else.",
+   "description": "Twelve raised markers on a pale dial, inside a rounded case that catches the light like a band. The strap softens with wear.",
+   "status": "active",
+   "price": 240000,
+   "compare_at_price": null,
+   "metal": "",
+   "fineness": "",
+   "weight_grams": null,
+   "specs": [],
+   "care": "",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-11-19T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "c0cea32a-bb98-4e3b-a25b-90675d964b8b",
+   "purity": null,
+   "diamond_carat": null,
+   "attributes": {
+    "brand": "Sample",
+    "movement": "Automatic",
+    "case_size": "36",
+    "case_material": "Gold-toned steel",
+    "strap_material": "Calf leather"
+   },
+   "variants": [
+    {
+     "id": "622411d3-7837-4ee2-913c-5867fe929302",
+     "sku": "SAMPLE-19-1",
+     "size": "",
+     "color": "Dark brown strap",
+     "price": null,
+     "stock": 4,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "37c2dc55-4201-4b0e-a79a-87766ce2ef33"
+    },
+    {
+     "id": "43f6e5fe-8571-4be7-ba6c-ebdcb9b08c64",
+     "sku": "SAMPLE-19-2",
+     "size": "",
+     "color": "Tan strap",
+     "price": null,
+     "stock": 2,
+     "purity": null,
+     "material": "",
+     "position": 2,
+     "product_id": "37c2dc55-4201-4b0e-a79a-87766ce2ef33"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Quarter Past, sample rendering, front view",
+     "path": "/samples/watch-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Quarter Past, sample rendering, close up of the dial",
+     "path": "/samples/watch-3.webp",
+     "position": 2
+    }
+   ],
+   "department": {
+    "name": "Wristwatches",
+    "slug": "watches",
+    "spec_keys": [
+     "brand",
+     "movement",
+     "case_material",
+     "strap_material",
+     "case_size"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Women’s watches",
+     "slug": "womens-watches",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "aea74771-1449-4002-b584-520f0be2c5b1",
    "slug": "hearth-band",
    "name": "Hearth Band",
    "tagline": "A wide, domed band with a softened inner edge.",
@@ -779,8 +1336,8 @@
    "status": "active",
    "price": 124000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 6.4,
    "specs": [
     {
@@ -802,63 +1359,72 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-26T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-26T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "8d3d09bd-80bf-4963-880a-c1a2224c9633",
+     "id": "a7be9a80-11a5-4de7-845e-dd6f44fa64d8",
      "sku": "SAMPLE-01-1",
      "size": "5",
      "color": "",
      "price": null,
      "stock": 6,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "6b10622c-1b53-4142-9ab6-260058bca9e8"
+     "product_id": "aea74771-1449-4002-b584-520f0be2c5b1"
     },
     {
-     "id": "b7bbee6d-0ae6-4cfa-965c-6c4a79fa25f8",
+     "id": "def21736-88ef-445f-a033-785feb88f72c",
      "sku": "SAMPLE-01-2",
      "size": "6",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "6b10622c-1b53-4142-9ab6-260058bca9e8"
+     "product_id": "aea74771-1449-4002-b584-520f0be2c5b1"
     },
     {
-     "id": "916ae37d-c1fb-4d3c-b291-521cb608ade4",
+     "id": "cf3ef238-2d3b-4df5-ac0e-d1c6f4131844",
      "sku": "SAMPLE-01-3",
      "size": "7",
      "color": "",
      "price": null,
      "stock": 9,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "6b10622c-1b53-4142-9ab6-260058bca9e8"
+     "product_id": "aea74771-1449-4002-b584-520f0be2c5b1"
     },
     {
-     "id": "e6a99f96-0007-401a-99db-6a0a45fa29f0",
+     "id": "a046ed73-48cc-4d25-931b-d8eb14bda2c2",
      "sku": "SAMPLE-01-4",
      "size": "8",
      "color": "",
      "price": null,
      "stock": 3,
+     "purity": null,
      "material": "",
      "position": 4,
-     "product_id": "6b10622c-1b53-4142-9ab6-260058bca9e8"
+     "product_id": "aea74771-1449-4002-b584-520f0be2c5b1"
     },
     {
-     "id": "30fdfcd0-09df-434d-bb70-2473724ce8da",
+     "id": "796b08db-0291-466c-b140-bbf94cbb5d2d",
      "sku": "SAMPLE-01-5",
      "size": "9",
      "color": "",
      "price": null,
      "stock": 0,
+     "purity": null,
      "material": "",
      "position": 5,
-     "product_id": "6b10622c-1b53-4142-9ab6-260058bca9e8"
+     "product_id": "aea74771-1449-4002-b584-520f0be2c5b1"
     }
    ],
    "images": [
@@ -878,22 +1444,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Rings",
-     "slug": "rings"
+     "slug": "rings",
+     "size_guide": true
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "a8c87c0d-a113-47d5-b1f5-3d340c201434",
+   "id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5",
    "slug": "inherit-signet",
    "name": "Inherit Signet",
    "tagline": "A smooth oval face, ready to engrave.",
@@ -901,8 +1480,8 @@
    "status": "active",
    "price": 148000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 8.1,
    "specs": [
     {
@@ -924,63 +1503,72 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-18T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-18T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "21fa9fc0-6292-4c4c-95e1-688229a070ec",
+     "id": "c81a0457-6092-460e-a91a-ece6fbf2eb0a",
      "sku": "SAMPLE-02-1",
      "size": "5",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "a8c87c0d-a113-47d5-b1f5-3d340c201434"
+     "product_id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5"
     },
     {
-     "id": "241ea363-bf7d-4676-9c0d-d9272a725ccf",
+     "id": "a6d01db5-82ef-4369-bdc4-ac782bf83e39",
      "sku": "SAMPLE-02-2",
      "size": "6",
      "color": "",
      "price": null,
      "stock": 9,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "a8c87c0d-a113-47d5-b1f5-3d340c201434"
+     "product_id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5"
     },
     {
-     "id": "fdc69ebd-3f1b-4d67-8908-4972853b2003",
+     "id": "41cf1fab-1f5e-4a93-afc1-d962bb37adc5",
      "sku": "SAMPLE-02-3",
      "size": "7",
      "color": "",
      "price": null,
      "stock": 3,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "a8c87c0d-a113-47d5-b1f5-3d340c201434"
+     "product_id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5"
     },
     {
-     "id": "433e82b3-f479-454c-8fc7-13f9203d6032",
+     "id": "dd83ada5-73d6-42bb-92d3-2d84bf28d04f",
      "sku": "SAMPLE-02-4",
      "size": "8",
      "color": "",
      "price": null,
      "stock": 0,
+     "purity": null,
      "material": "",
      "position": 4,
-     "product_id": "a8c87c0d-a113-47d5-b1f5-3d340c201434"
+     "product_id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5"
     },
     {
-     "id": "0bc6d42c-7059-46e8-a652-bf16ec1f3ebe",
+     "id": "f58921ab-97b1-4310-8bb3-9618c0f4cd6a",
      "sku": "SAMPLE-02-5",
      "size": "9",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 5,
-     "product_id": "a8c87c0d-a113-47d5-b1f5-3d340c201434"
+     "product_id": "3d8a9c4f-b4d4-4e05-9b17-3d09c48cdec5"
     }
    ],
    "images": [
@@ -1000,330 +1588,41 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Rings",
-     "slug": "rings"
+     "slug": "rings",
+     "size_guide": true
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "To give",
-     "slug": "gifts"
+     "slug": "gifts",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "e721d375-311d-4120-92ff-84fd503cf0ba",
-   "slug": "first-light-solitaire",
-   "name": "First Light Solitaire",
-   "tagline": "One round brilliant, four fine claws.",
-   "description": "A single round brilliant held high in four claws, so light reaches it from every side.\n\nThe band is kept deliberately slim. It stacks flush with most straight wedding bands.",
-   "status": "active",
-   "price": 420000,
-   "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
-   "weight_grams": 3.2,
-   "specs": [
-    {
-     "label": "Stone",
-     "value": "Round brilliant diamond"
-    },
-    {
-     "label": "Carat weight",
-     "value": "0.70 ct"
-    },
-    {
-     "label": "Setting",
-     "value": "Four claw"
-    },
-    {
-     "label": "Band width",
-     "value": "1.8 mm"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": true,
-   "is_bestseller": true,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-12-10T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "95136154-1f1e-4d99-83dc-92f0ece19527",
-     "sku": "SAMPLE-03-1",
-     "size": "5",
-     "color": "",
-     "price": null,
-     "stock": 9,
-     "material": "18k yellow gold",
-     "position": 1,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "87f4f210-b35b-4b08-b834-bb8f0fee65fc",
-     "sku": "SAMPLE-03-2",
-     "size": "5",
-     "color": "",
-     "price": 430000,
-     "stock": 9,
-     "material": "18k white gold",
-     "position": 2,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "a05d53ed-9ac1-45ea-9126-5fbbaf820c9c",
-     "sku": "SAMPLE-03-3",
-     "size": "6",
-     "color": "",
-     "price": null,
-     "stock": 3,
-     "material": "18k yellow gold",
-     "position": 3,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "947bf3cb-683b-4b72-990e-f8c333a2d504",
-     "sku": "SAMPLE-03-4",
-     "size": "6",
-     "color": "",
-     "price": 430000,
-     "stock": 3,
-     "material": "18k white gold",
-     "position": 4,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "78fb7cdd-5b0b-4c2c-8c8b-3f940a468a9f",
-     "sku": "SAMPLE-03-5",
-     "size": "7",
-     "color": "",
-     "price": null,
-     "stock": 0,
-     "material": "18k yellow gold",
-     "position": 5,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "4a09452a-cb3b-4c49-aff5-d594554d32cf",
-     "sku": "SAMPLE-03-6",
-     "size": "7",
-     "color": "",
-     "price": 430000,
-     "stock": 0,
-     "material": "18k white gold",
-     "position": 6,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "5db230d8-c5d8-4bd4-a166-9aaffaea4610",
-     "sku": "SAMPLE-03-7",
-     "size": "8",
-     "color": "",
-     "price": null,
-     "stock": 5,
-     "material": "18k yellow gold",
-     "position": 7,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "26d54ee0-9398-461f-9102-77d4bb7e60a7",
-     "sku": "SAMPLE-03-8",
-     "size": "8",
-     "color": "",
-     "price": 430000,
-     "stock": 5,
-     "material": "18k white gold",
-     "position": 8,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "af0d4181-f6ec-4718-b1fb-7e5215908fc1",
-     "sku": "SAMPLE-03-9",
-     "size": "9",
-     "color": "",
-     "price": null,
-     "stock": 6,
-     "material": "18k yellow gold",
-     "position": 9,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    },
-    {
-     "id": "302783cd-bbeb-4661-9e37-11989487ee9a",
-     "sku": "SAMPLE-03-10",
-     "size": "9",
-     "color": "",
-     "price": 430000,
-     "stock": 6,
-     "material": "18k white gold",
-     "position": 10,
-     "product_id": "e721d375-311d-4120-92ff-84fd503cf0ba"
-    }
-   ],
-   "images": [
-    {
-     "alt": "First Light Solitaire, sample rendering, front view",
-     "path": "/samples/first-light-solitaire-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "First Light Solitaire, sample rendering in window light",
-     "path": "/samples/first-light-solitaire-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "First Light Solitaire, sample rendering, close up",
-     "path": "/samples/first-light-solitaire-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Rings",
-     "slug": "rings"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "9d1c27b0-67da-4099-9c80-28b52765f5b5",
-   "slug": "unbroken-eternity",
-   "name": "Unbroken Eternity",
-   "tagline": "Diamonds all the way round.",
-   "description": "Twenty-six stones set edge to edge with no start and no finish.\n\nBecause the diamonds run the full circle this ring cannot be resized, so please check your size before ordering.",
-   "status": "active",
-   "price": 365000,
-   "compare_at_price": null,
-   "metal": "18k white gold",
-   "fineness": "750",
-   "weight_grams": 3.6,
-   "specs": [
-    {
-     "label": "Stones",
-     "value": "26 round brilliant diamonds"
-    },
-    {
-     "label": "Total carat weight",
-     "value": "1.30 ct"
-    },
-    {
-     "label": "Resizing",
-     "value": "Not possible"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": false,
-   "is_bestseller": true,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-10-21T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "c012c06a-f2a6-46b9-881a-471904bf9624",
-     "sku": "SAMPLE-04-1",
-     "size": "5",
-     "color": "",
-     "price": null,
-     "stock": 3,
-     "material": "",
-     "position": 1,
-     "product_id": "9d1c27b0-67da-4099-9c80-28b52765f5b5"
-    },
-    {
-     "id": "a1fd0d9b-dfd9-4e15-9e19-7839e08c1254",
-     "sku": "SAMPLE-04-2",
-     "size": "6",
-     "color": "",
-     "price": null,
-     "stock": 0,
-     "material": "",
-     "position": 2,
-     "product_id": "9d1c27b0-67da-4099-9c80-28b52765f5b5"
-    },
-    {
-     "id": "6a7962ba-6b5d-48f7-8780-700e0a024910",
-     "sku": "SAMPLE-04-3",
-     "size": "7",
-     "color": "",
-     "price": null,
-     "stock": 5,
-     "material": "",
-     "position": 3,
-     "product_id": "9d1c27b0-67da-4099-9c80-28b52765f5b5"
-    },
-    {
-     "id": "a20ebd98-2152-4ad4-9400-785df29917f7",
-     "sku": "SAMPLE-04-4",
-     "size": "8",
-     "color": "",
-     "price": null,
-     "stock": 6,
-     "material": "",
-     "position": 4,
-     "product_id": "9d1c27b0-67da-4099-9c80-28b52765f5b5"
-    },
-    {
-     "id": "0113b3fe-e2d1-4f96-acab-27e62ec6920c",
-     "sku": "SAMPLE-04-5",
-     "size": "9",
-     "color": "",
-     "price": null,
-     "stock": 4,
-     "material": "",
-     "position": 5,
-     "product_id": "9d1c27b0-67da-4099-9c80-28b52765f5b5"
-    }
-   ],
-   "images": [
-    {
-     "alt": "Unbroken Eternity, sample rendering, front view",
-     "path": "/samples/unbroken-eternity-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "Unbroken Eternity, sample rendering in window light",
-     "path": "/samples/unbroken-eternity-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "Unbroken Eternity, sample rendering, close up",
-     "path": "/samples/unbroken-eternity-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Rings",
-     "slug": "rings"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "c36bf29b-b824-459b-80dd-6e8a433a4040",
+   "id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db",
    "slug": "twine-ring",
    "name": "Twine Ring",
    "tagline": "Three strands of gold, twisted into one.",
@@ -1331,8 +1630,8 @@
    "status": "active",
    "price": 96000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 4.8,
    "specs": [
     {
@@ -1350,63 +1649,72 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-10-01T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-10-01T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "fd8b5f82-75a2-4eab-bcf4-7ecf3f5a1f7a",
+     "id": "5d6ad485-dc4b-4c19-b9c5-71844b1b189d",
      "sku": "SAMPLE-05-1",
      "size": "5",
      "color": "",
      "price": null,
      "stock": 0,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "c36bf29b-b824-459b-80dd-6e8a433a4040"
+     "product_id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db"
     },
     {
-     "id": "f40b236a-bc47-4266-b3a3-3c5b5c3f1f04",
+     "id": "d37584b8-bd02-493a-b07a-090c768754e5",
      "sku": "SAMPLE-05-2",
      "size": "6",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "c36bf29b-b824-459b-80dd-6e8a433a4040"
+     "product_id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db"
     },
     {
-     "id": "efd251d1-472a-4129-a4ec-fb9a1d8ec243",
+     "id": "22d4c8d4-66b6-4ce8-902e-a1274c96b9e5",
      "sku": "SAMPLE-05-3",
      "size": "7",
      "color": "",
      "price": null,
      "stock": 6,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "c36bf29b-b824-459b-80dd-6e8a433a4040"
+     "product_id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db"
     },
     {
-     "id": "4cc4e2fa-6a25-4ea7-bd6c-c259bca059d5",
+     "id": "3532d4c6-9896-4f8f-a18f-e62f0389d0cc",
      "sku": "SAMPLE-05-4",
      "size": "8",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 4,
-     "product_id": "c36bf29b-b824-459b-80dd-6e8a433a4040"
+     "product_id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db"
     },
     {
-     "id": "9a6ad430-2d81-493c-ac9e-241598c2f1ae",
+     "id": "be393aea-cb9a-4f64-806d-fc806ae46987",
      "sku": "SAMPLE-05-5",
      "size": "9",
      "color": "",
      "price": null,
      "stock": 9,
+     "purity": null,
      "material": "",
      "position": 5,
-     "product_id": "c36bf29b-b824-459b-80dd-6e8a433a4040"
+     "product_id": "4384bc3a-6cdb-4fc1-a488-8d879363a4db"
     }
    ],
    "images": [
@@ -1426,27 +1734,41 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Rings",
-     "slug": "rings"
+     "slug": "rings",
+     "size_guide": true
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "To give",
-     "slug": "gifts"
+     "slug": "gifts",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "54235127-bd88-44bc-94df-056b0f6761b3",
+   "id": "b37d8103-5532-445f-8938-1761e982f814",
    "slug": "daughter-chain",
    "name": "Daughter Chain",
    "tagline": "A generous oval link with real weight.",
@@ -1454,8 +1776,8 @@
    "status": "active",
    "price": 285000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 28.5,
    "specs": [
     {
@@ -1477,41 +1799,48 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-24T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-24T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "22K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "addcb500-7161-4096-bf77-e8be6634ed07",
+     "id": "a5ab8a6c-4bdd-4e5a-9693-06aa43b4b46d",
      "sku": "SAMPLE-06-1",
      "size": "42 cm",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "54235127-bd88-44bc-94df-056b0f6761b3"
+     "product_id": "b37d8103-5532-445f-8938-1761e982f814"
     },
     {
-     "id": "0e98369c-9c9c-4eea-87c3-c80baa078025",
+     "id": "ed885970-a703-4be9-bcdc-4a3abec4daf3",
      "sku": "SAMPLE-06-2",
      "size": "45 cm",
      "color": "",
      "price": null,
      "stock": 6,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "54235127-bd88-44bc-94df-056b0f6761b3"
+     "product_id": "b37d8103-5532-445f-8938-1761e982f814"
     },
     {
-     "id": "d957bd5d-cbdb-4cec-aaa5-7584a85018e6",
+     "id": "b0169d95-1df7-43ae-bbac-26190279318d",
      "sku": "SAMPLE-06-3",
      "size": "50 cm",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "54235127-bd88-44bc-94df-056b0f6761b3"
+     "product_id": "b37d8103-5532-445f-8938-1761e982f814"
     }
    ],
    "images": [
@@ -1531,22 +1860,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Necklaces",
-     "slug": "necklaces"
+     "slug": "necklaces",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "3185e96e-bea3-41c5-9abf-60d01c74ea2e",
+   "id": "3dd516ce-a394-4475-bbb0-9d7a1662e3d0",
    "slug": "long-table-chain",
    "name": "Long Table Chain",
    "tagline": "Slim, elongated links with plenty of air.",
@@ -1554,8 +1896,8 @@
    "status": "active",
    "price": 168000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 11.2,
    "specs": [
     {
@@ -1573,41 +1915,48 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-15T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-15T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "916d87bb-f84f-47d0-99eb-4bc02a51fbcc",
+     "id": "4365e4d2-9b03-4823-b3f5-8f1d97299c05",
      "sku": "SAMPLE-07-1",
      "size": "45 cm",
      "color": "",
      "price": null,
      "stock": 6,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "3185e96e-bea3-41c5-9abf-60d01c74ea2e"
+     "product_id": "3dd516ce-a394-4475-bbb0-9d7a1662e3d0"
     },
     {
-     "id": "8d2e35ae-05c7-4baa-83f8-0d07375a0b9e",
+     "id": "f0f47b57-a255-46ed-acc1-c62cf3d61cba",
      "sku": "SAMPLE-07-2",
      "size": "50 cm",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "3185e96e-bea3-41c5-9abf-60d01c74ea2e"
+     "product_id": "3dd516ce-a394-4475-bbb0-9d7a1662e3d0"
     },
     {
-     "id": "dcde1c37-a274-4aa9-8df7-25a5d005d47b",
+     "id": "8ea4690e-0de7-40e8-831c-7e637bce3e13",
      "sku": "SAMPLE-07-3",
      "size": "60 cm",
      "color": "",
      "price": null,
      "stock": 9,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "3185e96e-bea3-41c5-9abf-60d01c74ea2e"
+     "product_id": "3dd516ce-a394-4475-bbb0-9d7a1662e3d0"
     }
    ],
    "images": [
@@ -1627,195 +1976,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Necklaces",
-     "slug": "necklaces"
+     "slug": "necklaces",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "00a4a502-4946-4b5b-ad25-c5a237e57b91",
-   "slug": "medal-pendant",
-   "name": "Medal Pendant",
-   "tagline": "A struck disc with engraved rays and a small diamond.",
-   "description": "Hand-drawn rays spread from a single diamond at the centre of a raised-edge disc. The reverse is left plain for engraving.",
-   "status": "active",
-   "price": 192000,
-   "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
-   "weight_grams": 7.9,
-   "specs": [
-    {
-     "label": "Disc",
-     "value": "18 mm"
-    },
-    {
-     "label": "Stone",
-     "value": "0.05 ct round diamond"
-    },
-    {
-     "label": "Chain",
-     "value": "Included, cable link"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": true,
-   "is_bestseller": true,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-12-27T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "31044296-44ec-4d6a-894e-9bab1a71eb2c",
-     "sku": "SAMPLE-08-1",
-     "size": "45 cm",
-     "color": "",
-     "price": null,
-     "stock": 4,
-     "material": "",
-     "position": 1,
-     "product_id": "00a4a502-4946-4b5b-ad25-c5a237e57b91"
-    },
-    {
-     "id": "74fd2732-7bd8-48d3-a74a-7df9e87b7beb",
-     "sku": "SAMPLE-08-2",
-     "size": "50 cm",
-     "color": "",
-     "price": null,
-     "stock": 9,
-     "material": "",
-     "position": 2,
-     "product_id": "00a4a502-4946-4b5b-ad25-c5a237e57b91"
-    }
-   ],
-   "images": [
-    {
-     "alt": "Medal Pendant, sample rendering, front view",
-     "path": "/samples/medal-pendant-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "Medal Pendant, sample rendering in window light",
-     "path": "/samples/medal-pendant-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "Medal Pendant, sample rendering, close up",
-     "path": "/samples/medal-pendant-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Necklaces",
-     "slug": "necklaces"
-    },
-    {
-     "kind": "edit",
-     "name": "Gold jewellery",
-     "slug": "gold-jewellery"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    },
-    {
-     "kind": "edit",
-     "name": "To give",
-     "slug": "gifts"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "cb96d2a5-098f-4b2a-9256-c8a3c479a3ff",
-   "slug": "evening-line-necklace",
-   "name": "Evening Line Necklace",
-   "tagline": "A continuous line of round diamonds.",
-   "description": "Round brilliants in individual collets, hinged one to the next so the line follows the neck without twisting.",
-   "status": "active",
-   "price": 1180000,
-   "compare_at_price": null,
-   "metal": "18k white gold",
-   "fineness": "750",
-   "weight_grams": 21,
-   "specs": [
-    {
-     "label": "Total carat weight",
-     "value": "9.80 ct"
-    },
-    {
-     "label": "Clasp",
-     "value": "Tongue clasp with safety catch"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": false,
-   "is_bestseller": false,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-11-20T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "3545cdba-91cb-453b-ac4b-fddfad5eb18b",
-     "sku": "SAMPLE-09-1",
-     "size": "42 cm",
-     "color": "",
-     "price": null,
-     "stock": 0,
-     "material": "",
-     "position": 1,
-     "product_id": "cb96d2a5-098f-4b2a-9256-c8a3c479a3ff"
-    }
-   ],
-   "images": [
-    {
-     "alt": "Evening Line Necklace, sample rendering, front view",
-     "path": "/samples/evening-line-necklace-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "Evening Line Necklace, sample rendering in window light",
-     "path": "/samples/evening-line-necklace-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "Evening Line Necklace, sample rendering, close up",
-     "path": "/samples/evening-line-necklace-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Necklaces",
-     "slug": "necklaces"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "906bc81e-34d9-484b-b1ff-9e58dd58530b",
+   "id": "a1dd33fc-feda-47d0-be13-1957204e3cd1",
    "slug": "morning-bangles",
    "name": "Morning Bangles",
    "tagline": "A pair of round bangles that chime when they meet.",
@@ -1823,8 +2012,8 @@
    "status": "active",
    "price": 340000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 32,
    "specs": [
     {
@@ -1846,41 +2035,48 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-28T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-28T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "7e53000f-ffda-45cc-bb0d-34c42875d92d",
+     "id": "9c5e0176-a4ed-41e1-89d0-956c15cd13bb",
      "sku": "SAMPLE-10-1",
      "size": "Small",
      "color": "",
      "price": null,
      "stock": 3,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "906bc81e-34d9-484b-b1ff-9e58dd58530b"
+     "product_id": "a1dd33fc-feda-47d0-be13-1957204e3cd1"
     },
     {
-     "id": "84f763a5-f5ba-4b84-bfcf-6415f3b346bf",
+     "id": "0b275f6b-8e08-4ac7-abb8-8d7748fbfba8",
      "sku": "SAMPLE-10-2",
      "size": "Medium",
      "color": "",
      "price": null,
      "stock": 0,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "906bc81e-34d9-484b-b1ff-9e58dd58530b"
+     "product_id": "a1dd33fc-feda-47d0-be13-1957204e3cd1"
     },
     {
-     "id": "6ddaa2a0-64d7-4a0b-8e0f-cd0d9dbde2a6",
+     "id": "76ce3c0c-e04f-4582-87e2-e0ecc5200531",
      "sku": "SAMPLE-10-3",
      "size": "Large",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 3,
-     "product_id": "906bc81e-34d9-484b-b1ff-9e58dd58530b"
+     "product_id": "a1dd33fc-feda-47d0-be13-1957204e3cd1"
     }
    ],
    "images": [
@@ -1900,27 +2096,41 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Bracelets",
-     "slug": "bracelets"
+     "slug": "bracelets",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "To give",
-     "slug": "gifts"
+     "slug": "gifts",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "1d2f91a1-04fe-44e3-8305-6a01d73756f7",
+   "id": "fe872d96-680c-4a11-852b-0ed2fa841842",
    "slug": "open-cuff",
    "name": "Open Cuff",
    "tagline": "A flat, polished cuff that opens at the wrist.",
@@ -1928,8 +2138,8 @@
    "status": "active",
    "price": 228000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 19.4,
    "specs": [
     {
@@ -1947,19 +2157,24 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-02T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-02T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "330c4788-7076-472f-a46d-51ed0e5a1eee",
+     "id": "753bfca1-3c95-4874-a610-ed39b5820fae",
      "sku": "SAMPLE-11-1",
      "size": "",
      "color": "",
      "price": null,
      "stock": 2,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "1d2f91a1-04fe-44e3-8305-6a01d73756f7"
+     "product_id": "fe872d96-680c-4a11-852b-0ed2fa841842"
     }
    ],
    "images": [
@@ -1979,22 +2194,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Bracelets",
-     "slug": "bracelets"
+     "slug": "bracelets",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "d8d5c68c-85c7-4313-8910-3ad9f5714695",
+   "id": "d30fcdeb-0f17-435b-9a88-f8f8421358c1",
    "slug": "kin-bracelet",
    "name": "Kin Bracelet",
    "tagline": "Our heaviest link, scaled for the wrist.",
@@ -2002,8 +2230,8 @@
    "status": "active",
    "price": 312000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 30.6,
    "specs": [
     {
@@ -2021,30 +2249,36 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-11-25T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-11-25T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "21K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "bf44f323-b052-4feb-83c2-7ecbe16d83e4",
+     "id": "d4d01909-1048-4641-a04a-4106a1aab029",
      "sku": "SAMPLE-12-1",
      "size": "17 cm",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "d8d5c68c-85c7-4313-8910-3ad9f5714695"
+     "product_id": "d30fcdeb-0f17-435b-9a88-f8f8421358c1"
     },
     {
-     "id": "3dfc9415-a9d8-42b5-bc0b-4f0d8ea46f45",
+     "id": "ab24c126-433d-4fe1-9581-3a9ee7749fda",
      "sku": "SAMPLE-12-2",
      "size": "19 cm",
      "color": "",
      "price": null,
      "stock": 6,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "d8d5c68c-85c7-4313-8910-3ad9f5714695"
+     "product_id": "d30fcdeb-0f17-435b-9a88-f8f8421358c1"
     }
    ],
    "images": [
@@ -2064,107 +2298,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Bracelets",
-     "slug": "bracelets"
+     "slug": "bracelets",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "006119c6-0795-4eed-8679-995e154a19b2",
-   "slug": "evening-line-bracelet",
-   "name": "Evening Line Bracelet",
-   "tagline": "Round diamonds in polished gold collets.",
-   "description": "A classic line bracelet warmed up with yellow gold collets. Hinged at every stone, with a safety catch on the clasp.",
-   "status": "active",
-   "price": 545000,
-   "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
-   "weight_grams": 12.8,
-   "specs": [
-    {
-     "label": "Total carat weight",
-     "value": "3.40 ct"
-    },
-    {
-     "label": "Clasp",
-     "value": "Tongue clasp with safety catch"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": false,
-   "is_bestseller": false,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-12-22T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "f47c21d9-d7d7-4f6b-a4be-78f35e924eea",
-     "sku": "SAMPLE-13-1",
-     "size": "17 cm",
-     "color": "",
-     "price": null,
-     "stock": 6,
-     "material": "",
-     "position": 1,
-     "product_id": "006119c6-0795-4eed-8679-995e154a19b2"
-    },
-    {
-     "id": "269d70d4-04ad-4bc1-b705-5b2309d0024d",
-     "sku": "SAMPLE-13-2",
-     "size": "19 cm",
-     "color": "",
-     "price": null,
-     "stock": 4,
-     "material": "",
-     "position": 2,
-     "product_id": "006119c6-0795-4eed-8679-995e154a19b2"
-    }
-   ],
-   "images": [
-    {
-     "alt": "Evening Line Bracelet, sample rendering, front view",
-     "path": "/samples/evening-line-bracelet-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "Evening Line Bracelet, sample rendering in window light",
-     "path": "/samples/evening-line-bracelet-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "Evening Line Bracelet, sample rendering, close up",
-     "path": "/samples/evening-line-bracelet-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Bracelets",
-     "slug": "bracelets"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "731240b5-90a8-4ee2-b433-1bb5cd460c91",
+   "id": "63090ad7-cbf9-4bb0-ad1c-6306983ec1ac",
    "slug": "everyday-hoops",
    "name": "Everyday Hoops",
    "tagline": "A slender round hoop at just the right size.",
@@ -2172,8 +2334,8 @@
    "status": "active",
    "price": 72000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 3.4,
    "specs": [
     {
@@ -2191,30 +2353,36 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-12T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-12T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "82b7e227-0a35-4fd6-b8a3-16a79c5ff895",
+     "id": "637beb6c-1c1d-47c4-89ec-63cbe45e4e5d",
      "sku": "SAMPLE-14-1",
      "size": "25 mm",
      "color": "",
      "price": null,
      "stock": 4,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "731240b5-90a8-4ee2-b433-1bb5cd460c91"
+     "product_id": "63090ad7-cbf9-4bb0-ad1c-6306983ec1ac"
     },
     {
-     "id": "353df610-8eca-4387-83a9-40467029d39c",
+     "id": "5f5e3242-e177-4dbd-8528-81a70c781cca",
      "sku": "SAMPLE-14-2",
      "size": "35 mm",
      "color": "",
      "price": null,
      "stock": 9,
+     "purity": null,
      "material": "",
      "position": 2,
-     "product_id": "731240b5-90a8-4ee2-b433-1bb5cd460c91"
+     "product_id": "63090ad7-cbf9-4bb0-ad1c-6306983ec1ac"
     }
    ],
    "images": [
@@ -2234,27 +2402,41 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Earrings",
-     "slug": "earrings"
+     "slug": "earrings",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "To give",
-     "slug": "gifts"
+     "slug": "gifts",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "66b0e191-36f1-421a-817c-e9476f89b6f2",
+   "id": "19c01419-27d5-4f07-ac83-cccd8fe8bcef",
    "slug": "crescent-hoops",
    "name": "Crescent Hoops",
    "tagline": "Full at the base, tapering to nothing.",
@@ -2262,8 +2444,8 @@
    "status": "active",
    "price": 134000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 9.2,
    "specs": [
     {
@@ -2285,19 +2467,24 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-25T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-25T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "35fe707a-399a-4927-bc22-ce3b0380192c",
+     "id": "0e43b46f-50fa-4008-9a84-5297b8022a96",
      "sku": "SAMPLE-15-1",
      "size": "",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "66b0e191-36f1-421a-817c-e9476f89b6f2"
+     "product_id": "19c01419-27d5-4f07-ac83-cccd8fe8bcef"
     }
    ],
    "images": [
@@ -2317,101 +2504,35 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Earrings",
-     "slug": "earrings"
+     "slug": "earrings",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "Gold jewellery",
-     "slug": "gold-jewellery"
+     "slug": "gold-jewellery",
+     "size_guide": false
     }
    ],
    "reviews": []
   },
   {
-   "id": "615b02ed-0c1e-401d-a898-6e8d79a04eec",
-   "slug": "point-studs",
-   "name": "Point Studs",
-   "tagline": "A matched pair of round brilliants.",
-   "description": "Two stones matched for size and colour, set in four claws that all but disappear when worn.",
-   "status": "active",
-   "price": 298000,
-   "compare_at_price": null,
-   "metal": "18k white gold",
-   "fineness": "750",
-   "weight_grams": 1.9,
-   "specs": [
-    {
-     "label": "Total carat weight",
-     "value": "1.00 ct"
-    },
-    {
-     "label": "Fastening",
-     "value": "Screw back"
-    }
-   ],
-   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
-   "is_featured": false,
-   "is_bestseller": true,
-   "units_sold": 0,
-   "seo_title": "",
-   "seo_description": "",
-   "created_at": "2026-12-20T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
-   "variants": [
-    {
-     "id": "98c1172d-a84b-47c1-8d55-0832782ec410",
-     "sku": "SAMPLE-16-1",
-     "size": "",
-     "color": "",
-     "price": null,
-     "stock": 5,
-     "material": "",
-     "position": 1,
-     "product_id": "615b02ed-0c1e-401d-a898-6e8d79a04eec"
-    }
-   ],
-   "images": [
-    {
-     "alt": "Point Studs, sample rendering, front view",
-     "path": "/samples/point-studs-1.webp",
-     "position": 1
-    },
-    {
-     "alt": "Point Studs, sample rendering in window light",
-     "path": "/samples/point-studs-2.webp",
-     "position": 2
-    },
-    {
-     "alt": "Point Studs, sample rendering, close up",
-     "path": "/samples/point-studs-3.webp",
-     "position": 3
-    }
-   ],
-   "collections": [
-    {
-     "kind": "category",
-     "name": "Earrings",
-     "slug": "earrings"
-    },
-    {
-     "kind": "edit",
-     "name": "Diamond jewellery",
-     "slug": "diamond-jewellery"
-    },
-    {
-     "kind": "edit",
-     "name": "To give",
-     "slug": "gifts"
-    }
-   ],
-   "reviews": []
-  },
-  {
-   "id": "206f1b5d-ddc6-42fa-b8b7-110c5e46e88a",
+   "id": "f116d63c-b22f-410f-981a-2ba758e13c2f",
    "slug": "dew-drops",
    "name": "Dew Drops",
    "tagline": "Freshwater pearls on a fine gold hook.",
@@ -2419,8 +2540,8 @@
    "status": "active",
    "price": 58000,
    "compare_at_price": null,
-   "metal": "18k yellow gold",
-   "fineness": "750",
+   "metal": "Yellow gold",
+   "fineness": "",
    "weight_grams": 2.7,
    "specs": [
     {
@@ -2438,19 +2559,24 @@
    "units_sold": 0,
    "seo_title": "",
    "seo_description": "",
-   "created_at": "2026-12-05T05:21:14.475951+00:00",
-   "updated_at": "2026-12-30T05:21:14.475951+00:00",
+   "created_at": "2026-12-05T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": null,
+   "attributes": {},
    "variants": [
     {
-     "id": "50b93a9c-4ddd-4cf5-b532-04d47329cc6e",
+     "id": "4167a632-2aa6-429d-aabc-bbd5242118fc",
      "sku": "SAMPLE-17-1",
      "size": "",
      "color": "",
      "price": null,
      "stock": 5,
+     "purity": null,
      "material": "",
      "position": 1,
-     "product_id": "206f1b5d-ddc6-42fa-b8b7-110c5e46e88a"
+     "product_id": "f116d63c-b22f-410f-981a-2ba758e13c2f"
     }
    ],
    "images": [
@@ -2470,77 +2596,1051 @@
      "position": 3
     }
    ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
    "collections": [
     {
      "kind": "category",
      "name": "Earrings",
-     "slug": "earrings"
+     "slug": "earrings",
+     "size_guide": false
     },
     {
      "kind": "edit",
      "name": "To give",
-     "slug": "gifts"
+     "slug": "gifts",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce",
+   "slug": "first-light-solitaire",
+   "name": "First Light Solitaire",
+   "tagline": "One round brilliant, four fine claws.",
+   "description": "A single round brilliant held high in four claws, so light reaches it from every side.\n\nThe band is kept deliberately slim. It stacks flush with most straight wedding bands.",
+   "status": "active",
+   "price": 420000,
+   "compare_at_price": null,
+   "metal": "Yellow gold",
+   "fineness": "",
+   "weight_grams": 3.2,
+   "specs": [
+    {
+     "label": "Stone",
+     "value": "Round brilliant diamond"
+    },
+    {
+     "label": "Setting",
+     "value": "Four claw"
+    },
+    {
+     "label": "Band width",
+     "value": "1.8 mm"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": true,
+   "is_bestseller": true,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-12-10T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 0.7,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "d2005d77-80b2-49c3-bcf9-0214f7893ecb",
+     "sku": "SAMPLE-03-1",
+     "size": "5",
+     "color": "",
+     "price": null,
+     "stock": 9,
+     "purity": null,
+     "material": "Yellow gold",
+     "position": 1,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "89080449-bf6c-44f3-b51c-e62de19f3245",
+     "sku": "SAMPLE-03-2",
+     "size": "5",
+     "color": "",
+     "price": 430000,
+     "stock": 9,
+     "purity": null,
+     "material": "White gold",
+     "position": 2,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "085d1dae-4263-4991-bb39-d2a3613706a6",
+     "sku": "SAMPLE-03-3",
+     "size": "6",
+     "color": "",
+     "price": null,
+     "stock": 3,
+     "purity": null,
+     "material": "Yellow gold",
+     "position": 3,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "171f4a45-72b0-4290-aadc-b47ac91c60c7",
+     "sku": "SAMPLE-03-4",
+     "size": "6",
+     "color": "",
+     "price": 430000,
+     "stock": 3,
+     "purity": null,
+     "material": "White gold",
+     "position": 4,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "639cbe3a-781a-476b-9e2d-d34dab32ab0d",
+     "sku": "SAMPLE-03-5",
+     "size": "7",
+     "color": "",
+     "price": null,
+     "stock": 0,
+     "purity": null,
+     "material": "Yellow gold",
+     "position": 5,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "1c3ddf06-962b-478f-ad37-ef0c0ec3738c",
+     "sku": "SAMPLE-03-6",
+     "size": "7",
+     "color": "",
+     "price": 430000,
+     "stock": 0,
+     "purity": null,
+     "material": "White gold",
+     "position": 6,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "6b397f9c-60f6-43ad-b7ec-e62f565c39f6",
+     "sku": "SAMPLE-03-7",
+     "size": "8",
+     "color": "",
+     "price": null,
+     "stock": 5,
+     "purity": null,
+     "material": "Yellow gold",
+     "position": 7,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "a5ac76d1-5a9b-4278-be28-ca12ccda46c3",
+     "sku": "SAMPLE-03-8",
+     "size": "8",
+     "color": "",
+     "price": 430000,
+     "stock": 5,
+     "purity": null,
+     "material": "White gold",
+     "position": 8,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "c618baf4-24d1-4ba3-922b-77178bc3c287",
+     "sku": "SAMPLE-03-9",
+     "size": "9",
+     "color": "",
+     "price": null,
+     "stock": 6,
+     "purity": null,
+     "material": "Yellow gold",
+     "position": 9,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    },
+    {
+     "id": "fa7c3cea-0600-4891-9341-5b2640e50dba",
+     "sku": "SAMPLE-03-10",
+     "size": "9",
+     "color": "",
+     "price": 430000,
+     "stock": 6,
+     "purity": null,
+     "material": "White gold",
+     "position": 10,
+     "product_id": "42cc21f2-a97d-4a9f-a3c9-061610c9c1ce"
+    }
+   ],
+   "images": [
+    {
+     "alt": "First Light Solitaire, sample rendering, front view",
+     "path": "/samples/first-light-solitaire-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "First Light Solitaire, sample rendering in window light",
+     "path": "/samples/first-light-solitaire-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "First Light Solitaire, sample rendering, close up",
+     "path": "/samples/first-light-solitaire-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Rings",
+     "slug": "rings",
+     "size_guide": true
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "309181a7-694f-4da8-8663-7080d6831444",
+   "slug": "unbroken-eternity",
+   "name": "Unbroken Eternity",
+   "tagline": "Diamonds all the way round.",
+   "description": "Twenty-six stones set edge to edge with no start and no finish.\n\nBecause the diamonds run the full circle this ring cannot be resized, so please check your size before ordering.",
+   "status": "active",
+   "price": 365000,
+   "compare_at_price": null,
+   "metal": "White gold",
+   "fineness": "",
+   "weight_grams": 3.6,
+   "specs": [
+    {
+     "label": "Stones",
+     "value": "26 round brilliant diamonds"
+    },
+    {
+     "label": "Resizing",
+     "value": "Not possible"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": false,
+   "is_bestseller": true,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-10-21T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 1.3,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "97e7ccc6-5bec-4b87-a22c-eba8a99b5b0f",
+     "sku": "SAMPLE-04-1",
+     "size": "5",
+     "color": "",
+     "price": null,
+     "stock": 3,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "309181a7-694f-4da8-8663-7080d6831444"
+    },
+    {
+     "id": "24a5d0c6-f735-4d2c-a8b8-df28a59a939f",
+     "sku": "SAMPLE-04-2",
+     "size": "6",
+     "color": "",
+     "price": null,
+     "stock": 0,
+     "purity": null,
+     "material": "",
+     "position": 2,
+     "product_id": "309181a7-694f-4da8-8663-7080d6831444"
+    },
+    {
+     "id": "33a464b0-8766-452d-a46f-e6590e82a1db",
+     "sku": "SAMPLE-04-3",
+     "size": "7",
+     "color": "",
+     "price": null,
+     "stock": 5,
+     "purity": null,
+     "material": "",
+     "position": 3,
+     "product_id": "309181a7-694f-4da8-8663-7080d6831444"
+    },
+    {
+     "id": "a114e527-2ae9-47b5-82b5-1a171d581130",
+     "sku": "SAMPLE-04-4",
+     "size": "8",
+     "color": "",
+     "price": null,
+     "stock": 6,
+     "purity": null,
+     "material": "",
+     "position": 4,
+     "product_id": "309181a7-694f-4da8-8663-7080d6831444"
+    },
+    {
+     "id": "5693ce19-8d49-4f92-afe3-bdbe7e3a4d5d",
+     "sku": "SAMPLE-04-5",
+     "size": "9",
+     "color": "",
+     "price": null,
+     "stock": 4,
+     "purity": null,
+     "material": "",
+     "position": 5,
+     "product_id": "309181a7-694f-4da8-8663-7080d6831444"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Unbroken Eternity, sample rendering, front view",
+     "path": "/samples/unbroken-eternity-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Unbroken Eternity, sample rendering in window light",
+     "path": "/samples/unbroken-eternity-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "Unbroken Eternity, sample rendering, close up",
+     "path": "/samples/unbroken-eternity-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Rings",
+     "slug": "rings",
+     "size_guide": true
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "3b26c38e-607c-4f81-8315-73142f4ac0c5",
+   "slug": "medal-pendant",
+   "name": "Medal Pendant",
+   "tagline": "A struck disc with engraved rays and a small diamond.",
+   "description": "Hand-drawn rays spread from a single diamond at the centre of a raised-edge disc. The reverse is left plain for engraving.",
+   "status": "active",
+   "price": 192000,
+   "compare_at_price": null,
+   "metal": "Yellow gold",
+   "fineness": "",
+   "weight_grams": 7.9,
+   "specs": [
+    {
+     "label": "Disc",
+     "value": "18 mm"
+    },
+    {
+     "label": "Stone",
+     "value": "0.05 ct round diamond"
+    },
+    {
+     "label": "Chain",
+     "value": "Included, cable link"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": true,
+   "is_bestseller": true,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-12-27T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 0.05,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "dc35cbb5-e811-41e5-8049-3cd2049ff04d",
+     "sku": "SAMPLE-08-1",
+     "size": "45 cm",
+     "color": "",
+     "price": null,
+     "stock": 4,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "3b26c38e-607c-4f81-8315-73142f4ac0c5"
+    },
+    {
+     "id": "538a39d4-248d-4759-a914-7366dc59ba36",
+     "sku": "SAMPLE-08-2",
+     "size": "50 cm",
+     "color": "",
+     "price": null,
+     "stock": 9,
+     "purity": null,
+     "material": "",
+     "position": 2,
+     "product_id": "3b26c38e-607c-4f81-8315-73142f4ac0c5"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Medal Pendant, sample rendering, front view",
+     "path": "/samples/medal-pendant-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Medal Pendant, sample rendering in window light",
+     "path": "/samples/medal-pendant-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "Medal Pendant, sample rendering, close up",
+     "path": "/samples/medal-pendant-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Necklaces",
+     "slug": "necklaces",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "Gold jewellery",
+     "slug": "gold-jewellery",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "To give",
+     "slug": "gifts",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "64ee8370-0b60-4de6-99c7-2cd605cba0d2",
+   "slug": "evening-line-necklace",
+   "name": "Evening Line Necklace",
+   "tagline": "A continuous line of round diamonds.",
+   "description": "Round brilliants in individual collets, hinged one to the next so the line follows the neck without twisting.",
+   "status": "active",
+   "price": 1180000,
+   "compare_at_price": null,
+   "metal": "White gold",
+   "fineness": "",
+   "weight_grams": 21,
+   "specs": [
+    {
+     "label": "Clasp",
+     "value": "Tongue clasp with safety catch"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-11-20T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 9.8,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "b86aae5b-284d-430a-a6dd-a1df3105e5b7",
+     "sku": "SAMPLE-09-1",
+     "size": "42 cm",
+     "color": "",
+     "price": null,
+     "stock": 0,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "64ee8370-0b60-4de6-99c7-2cd605cba0d2"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Evening Line Necklace, sample rendering, front view",
+     "path": "/samples/evening-line-necklace-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Evening Line Necklace, sample rendering in window light",
+     "path": "/samples/evening-line-necklace-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "Evening Line Necklace, sample rendering, close up",
+     "path": "/samples/evening-line-necklace-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Necklaces",
+     "slug": "necklaces",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "e0c32fcd-1856-42b0-b26e-76538056d391",
+   "slug": "evening-line-bracelet",
+   "name": "Evening Line Bracelet",
+   "tagline": "Round diamonds in polished gold collets.",
+   "description": "A classic line bracelet warmed up with yellow gold collets. Hinged at every stone, with a safety catch on the clasp.",
+   "status": "active",
+   "price": 545000,
+   "compare_at_price": null,
+   "metal": "Yellow gold",
+   "fineness": "",
+   "weight_grams": 12.8,
+   "specs": [
+    {
+     "label": "Clasp",
+     "value": "Tongue clasp with safety catch"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": false,
+   "is_bestseller": false,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-12-22T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 3.4,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "38842d30-2858-442a-833b-da36bf596225",
+     "sku": "SAMPLE-13-1",
+     "size": "17 cm",
+     "color": "",
+     "price": null,
+     "stock": 6,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "e0c32fcd-1856-42b0-b26e-76538056d391"
+    },
+    {
+     "id": "cd90b45d-e4b3-455a-9161-251d873d2b0c",
+     "sku": "SAMPLE-13-2",
+     "size": "19 cm",
+     "color": "",
+     "price": null,
+     "stock": 4,
+     "purity": null,
+     "material": "",
+     "position": 2,
+     "product_id": "e0c32fcd-1856-42b0-b26e-76538056d391"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Evening Line Bracelet, sample rendering, front view",
+     "path": "/samples/evening-line-bracelet-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Evening Line Bracelet, sample rendering in window light",
+     "path": "/samples/evening-line-bracelet-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "Evening Line Bracelet, sample rendering, close up",
+     "path": "/samples/evening-line-bracelet-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Bracelets",
+     "slug": "bracelets",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "id": "0b53a4e2-e059-4937-a15a-dcbcf7eb320b",
+   "slug": "point-studs",
+   "name": "Point Studs",
+   "tagline": "A matched pair of round brilliants.",
+   "description": "Two stones matched for size and colour, set in four claws that all but disappear when worn.",
+   "status": "active",
+   "price": 298000,
+   "compare_at_price": null,
+   "metal": "White gold",
+   "fineness": "",
+   "weight_grams": 1.9,
+   "specs": [
+    {
+     "label": "Fastening",
+     "value": "Screw back"
+    }
+   ],
+   "care": "Wipe with a soft, dry cloth after wearing. Store separately from other pieces and remove before swimming or using cleaning products.",
+   "is_featured": false,
+   "is_bestseller": true,
+   "units_sold": 0,
+   "seo_title": "",
+   "seo_description": "",
+   "created_at": "2026-12-20T10:12:52.890245+00:00",
+   "updated_at": "2026-12-30T10:12:52.890245+00:00",
+   "department_id": "2652fdc8-60ff-4180-b216-451f82222862",
+   "purity": "18K",
+   "diamond_carat": 1,
+   "attributes": {},
+   "variants": [
+    {
+     "id": "b28caf9c-b5b6-43a2-b314-ce4375dc5bad",
+     "sku": "SAMPLE-16-1",
+     "size": "",
+     "color": "",
+     "price": null,
+     "stock": 5,
+     "purity": null,
+     "material": "",
+     "position": 1,
+     "product_id": "0b53a4e2-e059-4937-a15a-dcbcf7eb320b"
+    }
+   ],
+   "images": [
+    {
+     "alt": "Point Studs, sample rendering, front view",
+     "path": "/samples/point-studs-1.webp",
+     "position": 1
+    },
+    {
+     "alt": "Point Studs, sample rendering in window light",
+     "path": "/samples/point-studs-2.webp",
+     "position": 2
+    },
+    {
+     "alt": "Point Studs, sample rendering, close up",
+     "path": "/samples/point-studs-3.webp",
+     "position": 3
+    }
+   ],
+   "department": {
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "spec_keys": [
+     "purity",
+     "material",
+     "diamond_carat",
+     "weight_grams",
+     "hallmark"
+    ]
+   },
+   "collections": [
+    {
+     "kind": "category",
+     "name": "Earrings",
+     "slug": "earrings",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "Diamond jewellery",
+     "slug": "diamond-jewellery",
+     "size_guide": false
+    },
+    {
+     "kind": "edit",
+     "name": "To give",
+     "slug": "gifts",
+     "size_guide": false
     }
    ],
    "reviews": []
   }
  ],
+ "specFields": [
+  {
+   "id": "1920bb47-ed0c-4266-9a45-09bd10e6a3a6",
+   "key": "purity",
+   "label": "Gold purity",
+   "type": "purity",
+   "unit": "",
+   "options": "",
+   "hint": "How pure the gold is, in karats (K). Leave empty if the product is not gold.",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": true,
+   "position": 1
+  },
+  {
+   "id": "cb52aef1-88c4-431a-a3c1-b0ea2ce786e0",
+   "key": "material",
+   "label": "Material",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "Shown under the product name, for example Yellow gold or Calf leather",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": true,
+   "position": 2
+  },
+  {
+   "id": "2e5ea959-ccad-4dcb-bfac-5813df3ea66f",
+   "key": "diamond_carat",
+   "label": "Diamond weight",
+   "type": "number",
+   "unit": "ct",
+   "options": "",
+   "hint": "Total diamond weight in carats (ct). This is not the gold purity.",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": true,
+   "position": 3
+  },
+  {
+   "id": "a584e153-c1f8-470d-9c7b-2600b2dd3242",
+   "key": "weight_grams",
+   "label": "Weight",
+   "type": "number",
+   "unit": "g",
+   "options": "",
+   "hint": "",
+   "is_filter": false,
+   "is_highlight": true,
+   "is_system": true,
+   "position": 4
+  },
+  {
+   "id": "b57f1369-57c7-4240-9c40-65de2b4877cc",
+   "key": "hallmark",
+   "label": "Hallmark",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "Any mark stamped on the piece besides its fineness",
+   "is_filter": false,
+   "is_highlight": false,
+   "is_system": false,
+   "position": 5
+  },
+  {
+   "id": "046b99ac-7490-4644-af55-9a98d4980b54",
+   "key": "colour",
+   "label": "Colour",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": false,
+   "position": 10
+  },
+  {
+   "id": "ff2a6e13-2ab0-4fa7-b577-c790eea66625",
+   "key": "dimensions",
+   "label": "Dimensions",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "For example 28 × 20 × 12 cm",
+   "is_filter": false,
+   "is_highlight": true,
+   "is_system": false,
+   "position": 11
+  },
+  {
+   "id": "153371b8-8fa7-477d-8888-46a695f04381",
+   "key": "hardware",
+   "label": "Hardware",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "",
+   "is_filter": false,
+   "is_highlight": false,
+   "is_system": false,
+   "position": 12
+  },
+  {
+   "id": "21ae9978-2ec5-42db-88a5-de6f976dc099",
+   "key": "brand",
+   "label": "Brand",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": false,
+   "position": 20
+  },
+  {
+   "id": "18aa2429-c518-4cd8-bda6-e5562a72543f",
+   "key": "movement",
+   "label": "Movement",
+   "type": "choice",
+   "unit": "",
+   "options": "Automatic\nManual winding\nQuartz",
+   "hint": "",
+   "is_filter": true,
+   "is_highlight": true,
+   "is_system": false,
+   "position": 21
+  },
+  {
+   "id": "05371847-54fe-4157-a686-1e7ae9d676c9",
+   "key": "case_material",
+   "label": "Case material",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "",
+   "is_filter": true,
+   "is_highlight": false,
+   "is_system": false,
+   "position": 22
+  },
+  {
+   "id": "2e1ca263-2a56-4916-a839-847f54afe741",
+   "key": "strap_material",
+   "label": "Strap material",
+   "type": "text",
+   "unit": "",
+   "options": "",
+   "hint": "",
+   "is_filter": true,
+   "is_highlight": false,
+   "is_system": false,
+   "position": 23
+  },
+  {
+   "id": "9e2ee7f6-cd8b-4c79-9a98-270c238d5529",
+   "key": "case_size",
+   "label": "Case size",
+   "type": "number",
+   "unit": "mm",
+   "options": "",
+   "hint": "",
+   "is_filter": false,
+   "is_highlight": true,
+   "is_system": false,
+   "position": 24
+  }
+ ],
+ "purities": [
+  {
+   "id": "8fbb0e32-df3f-4d17-9b00-505da0b58921",
+   "code": "18K",
+   "fineness": "750",
+   "is_active": true,
+   "position": 1
+  },
+  {
+   "id": "c9de1010-bd3d-4050-b9e4-5810d830734c",
+   "code": "21K",
+   "fineness": "875",
+   "is_active": true,
+   "position": 2
+  },
+  {
+   "id": "ce18371d-7606-4c7d-9604-aacea7197642",
+   "code": "22K",
+   "fineness": "916",
+   "is_active": true,
+   "position": 3
+  },
+  {
+   "id": "719fb584-1e00-4bc3-80df-65d8c13651d7",
+   "code": "24K",
+   "fineness": "999",
+   "is_active": true,
+   "position": 4
+  }
+ ],
  "faqs": [
   {
-   "id": "44e46372-2ea2-4e04-be02-8df45bf275e2",
+   "id": "d2ec35d1-4e61-4d75-947b-4288c23b6926",
    "topic": "Orders",
    "question": "Do I need an account to order?",
    "answer": "No. You can check out as a guest. An account saves your details and lets you see past orders in one place.",
    "position": 1
   },
   {
-   "id": "2020e125-76b0-4b81-b3ab-ae04b82b8dd4",
+   "id": "a28eade1-0187-4569-955d-185459047a3d",
    "topic": "Orders",
    "question": "Can I change or cancel an order?",
-   "answer": "Contact us as soon as you can. If the piece has not been dispatched we can change or cancel the order for you.",
+   "answer": "Once payment has been made, an order cannot be changed or cancelled, so please check your items, sizes and delivery address before you pay. For anything else about your order, contact us with your order number and we will help.",
    "position": 2
   },
   {
-   "id": "5b96e5ee-6221-4fb4-bfab-fbfe8baa0ac8",
+   "id": "26bbc4ec-fa66-403d-a4cc-156c0ec89a80",
    "topic": "Orders",
    "question": "How do I track my order?",
    "answer": "Use the order tracking page with your order number and the email address you ordered with.",
    "position": 3
   },
   {
-   "id": "dd7340cd-387f-4afa-8151-1aba681bcaa6",
+   "id": "f9bdc246-c1d5-4ead-bf76-98f77c358b4d",
    "topic": "Pieces",
    "question": "What do the numbers on each product mean?",
-   "answer": "They show the fineness of the gold in parts per thousand. 750 is 18k gold, 585 is 14k and 916 is 22k.",
+   "answer": "They show the fineness of the gold in parts per thousand: 750 is 18K, 875 is 21K, 916 is 22K and 999 is 24K.",
    "position": 4
   },
   {
-   "id": "74af894d-a65c-4521-a105-17533ea9f81a",
+   "id": "b279aeb8-6078-4ed7-aeb6-2fcac5a46e90",
    "topic": "Pieces",
    "question": "How do I find my ring size?",
-   "answer": "Measure the inside diameter of a ring that fits you, in millimetres, and send it to us through the contact page. We will tell you which size to order.",
+   "answer": "Open “Find your ring size” on any ring page. If you are unsure between two sizes, contact us before you order, because a paid order cannot be changed.",
    "position": 5
   },
   {
-   "id": "a2af21a1-70fd-4d5f-a5de-526698177f27",
+   "id": "a5ea9a52-0f17-4a14-bd39-bf551778d738",
    "topic": "Pieces",
    "question": "How should I look after my jewellery?",
    "answer": "Wipe it with a soft, dry cloth after wearing, store pieces apart from each other, and take them off before swimming or cleaning.",
    "position": 6
   },
   {
-   "id": "47d4fda4-3601-494a-9036-4b601fdcd29a",
-   "topic": "Delivery and returns",
-   "question": "How much is delivery?",
-   "answer": "Delivery options and prices are shown in your cart and at checkout before you pay.",
+   "id": "bfdb6f4d-a944-47ac-8fda-35542abae295",
+   "topic": "Pieces",
+   "question": "Are karat and carat the same thing?",
+   "answer": "No. Karat (K) tells you how pure the gold is. Carat (ct) tells you how much a diamond weighs. A piece with both shows them separately.",
    "position": 7
   },
   {
-   "id": "5e7bbab9-f75b-4c55-b3c0-39fd16b75e87",
+   "id": "395dcaec-6864-43a1-bfc1-436accac4057",
    "topic": "Delivery and returns",
-   "question": "Can I return a piece?",
-   "answer": "Yes, within the period set out in our returns policy, as long as it is unworn and in its original packaging. Engraved and made-to-order pieces cannot be returned unless faulty.",
+   "question": "How much is delivery?",
+   "answer": "Delivery options and prices are shown in your cart and at checkout before you pay.",
    "position": 8
+  },
+  {
+   "id": "b7106499-a3aa-4bce-a8a8-8cb731d8e13f",
+   "topic": "Delivery and returns",
+   "question": "Can I return an item?",
+   "answer": "Items can be returned only if they are faulty and the fault is attributable to UMMIGOLD. We cannot accept returns because you have changed your mind or no longer want the item.",
+   "position": 9
+  },
+  {
+   "id": "3cdcf775-4730-41ee-a01a-71e1463717cb",
+   "topic": "Delivery and returns",
+   "question": "What should I do if an item arrives faulty or damaged?",
+   "answer": "Tell us within 24 hours of receiving your order. Send your order number and a short description of the fault through our contact page, and we will reply with what to do next.",
+   "position": 10
   }
  ],
  "pages": [
@@ -2548,17 +3648,17 @@
    "slug": "shipping",
    "title": "Shipping and delivery",
    "intro": "How your order gets to you, and what it costs.",
-   "body": "## Dispatch\n\nOrders are prepared once payment has been confirmed. You will find the current status of your order at any time on the [order tracking page](/track).\n\n## Delivery options\n\nThe options available for your address, with prices and estimated times, are shown at checkout before you pay. Estimates are in working days from dispatch.\n\n## Insurance and signature\n\nEvery parcel is insured until it reaches you. Someone will need to sign for it, so please choose an address where a person will be present.\n\n## International orders\n\nOrders sent abroad may be charged import duty or tax by the destination country. These charges are set by local customs and are paid by the recipient.\n\n## If something goes wrong\n\nIf a parcel is late, damaged or missing, [contact us](/contact) with your order number and we will take it up with the carrier.",
+   "body": "## Dispatch\n\nOrders are prepared once payment has been confirmed. You will find the current status of your order at any time on the [order tracking page](/track).\n\n## Delivery options\n\nThe options available for your address, with prices and estimated times, are shown at checkout before you pay. Estimates are in working days from dispatch.\n\n## Insurance and signature\n\nEvery parcel is insured until it reaches you. Someone will need to sign for it, so please choose an address where a person will be present.\n\n## International orders\n\nOrders sent abroad may be charged import duty or tax by the destination country. These charges are set by local customs and are paid by the recipient.\n\n## If something goes wrong\n\nIf an item arrives faulty or damaged, tell us within 24 hours of receiving it. If a parcel is late or missing, [contact us](/contact) with your order number and we will take it up with the carrier.",
    "is_draft": true,
-   "updated_at": "2026-12-30T05:21:14.475951+00:00"
+   "updated_at": "2026-12-30T10:12:52.890245+00:00"
   },
   {
    "slug": "returns",
    "title": "Returns and refunds",
-   "intro": "If it is not right, here is how to send it back.",
-   "body": "## Returning a piece\n\nYou can return an unworn piece within 14 days of delivery for a refund. It must be in its original condition and packaging, with any certificates included.\n\n## Pieces we cannot take back\n\nEngraved, resized or made-to-order pieces cannot be returned unless they are faulty. For hygiene reasons, earrings can only be returned unworn.\n\n## How to start a return\n\n1. [Contact us](/contact) with your order number.\n2. We will confirm the return and send instructions.\n3. Pack the piece securely and send it by an insured, tracked service.\n\n## Refunds\n\nOnce we have received and checked the piece, we refund the original payment method. Your bank may take several more days to show it.\n\n## Faulty pieces\n\nIf a piece arrives damaged or develops a fault, contact us with photographs. We will repair, replace or refund it. Your statutory rights are not affected.",
-   "is_draft": true,
-   "updated_at": "2026-12-30T05:21:14.475951+00:00"
+   "intro": "What to do if something arrives faulty, and when an item can come back.",
+   "body": "## Faulty or damaged items\n\nIf an item reaches you faulty or damaged, tell us **within 24 hours of receiving your order**. The 24 hours start when the item is in your hands.\n\n[Report a faulty item](/contact?subject=Faulty%20item) with your order number and a short description of the fault. We will reply and tell you what to do next.\n\n## When an item can be returned\n\nWe accept a return only when both of these are true:\n\n- The item is faulty.\n- The fault is attributable to UMMIGOLD.\n\n## Changes of mind\n\nWe cannot accept a return because you have changed your mind or no longer want the item. If you are unsure about a size, a material or a detail, [ask us](/contact) before you order and we will help you choose.\n\n## Changes and cancellations\n\nOnce payment has been made, an order cannot be changed or cancelled. Please check your items, sizes and delivery address before you pay.\n\n## Other questions about an order\n\n[Contact us](/contact) with your order number and we will help.",
+   "is_draft": false,
+   "updated_at": "2026-12-30T10:12:52.890245+00:00"
   },
   {
    "slug": "privacy",
@@ -2566,20 +3666,20 @@
    "intro": "What we collect, why, and the choices you have.",
    "body": "## What we collect\n\n- **Order details:** your name, email, phone number, delivery address and what you bought.\n- **Account details:** your name, email and password if you create an account. Passwords are stored in encrypted form and we cannot read them.\n- **Messages:** anything you send through our contact form.\n- **Cart and wishlist:** kept against a cookie so they are still there when you return.\n\n## How we use it\n\nWe use your details to process and deliver orders, answer questions, and send the newsletter if you signed up for it.\n\n## Payments\n\nCard details are entered on our payment provider's page. We never see or store your full card number.\n\n## Who we share it with\n\nOnly the companies needed to run the shop: our hosting, payment, email and delivery providers. We do not sell your information.\n\n## Cookies\n\nWe use essential cookies only: one for your cart and wishlist, and one to keep you signed in.\n\n## Your choices\n\nYou can ask for a copy of your information, ask us to correct it, or ask us to delete it. [Contact us](/contact) and we will help.",
    "is_draft": true,
-   "updated_at": "2026-12-30T05:21:14.475951+00:00"
+   "updated_at": "2026-12-30T10:12:52.890245+00:00"
   },
   {
    "slug": "terms",
    "title": "Terms and conditions",
    "intro": "The terms that apply when you buy from us.",
-   "body": "## Orders\n\nYour order is an offer to buy. It is accepted when we confirm payment and begin preparing it. If we cannot fulfil an order we will tell you and refund you in full.\n\n## Prices\n\nPrices are shown in the currency displayed on the site. Delivery is added at checkout. If a price is clearly wrong because of an error, we will contact you before going further.\n\n## Product information\n\nWe describe weight, fineness and stones as accurately as we can. Handmade pieces vary slightly, and colours can look different on screen.\n\n## Payment\n\nPieces are reserved when you place an order and sent once payment has cleared. Unpaid orders may be cancelled and the pieces returned to stock.\n\n## Ownership and risk\n\nA piece becomes yours when it has been paid for in full. Responsibility for it passes to you on delivery.\n\n## Using this site\n\nThe text, design and photography on this site belong to UMMIGOLD JEWELRY and may not be reused without permission.\n\n## Contact\n\nQuestions about these terms can be sent through our [contact page](/contact).",
+   "body": "## Orders\n\nYour order is an offer to buy. It is accepted when we confirm payment and begin preparing it. If we cannot fulfil an order we will tell you and refund you in full.\n\n## Prices\n\nPrices are shown in the currency displayed on the site. Delivery is added at checkout. If a price is clearly wrong because of an error, we will contact you before going further.\n\n## Product information\n\nWe describe weight, fineness and stones as accurately as we can. Handmade pieces vary slightly, and colours can look different on screen.\n\n## Payment\n\nPieces are reserved when you place an order and sent once payment has cleared. Unpaid orders may be cancelled and the pieces returned to stock.\n\n## Changes and cancellations\n\nOnce payment has been made, an order cannot be changed or cancelled. You can still [contact us](/contact) for help with anything else about your order.\n\n## Faulty items and returns\n\nTell us within 24 hours of receiving your order if an item is faulty or damaged. Items can be returned only if they are faulty and the fault is attributable to UMMIGOLD. The full policy is on our [returns page](/policies/returns).\n\n## Ownership and risk\n\nA piece becomes yours when it has been paid for in full. Responsibility for it passes to you on delivery.\n\n## Using this site\n\nThe text, design and photography on this site belong to UMMIGOLD JEWELRY and may not be reused without permission.\n\n## Contact\n\nQuestions about these terms can be sent through our [contact page](/contact).",
    "is_draft": true,
-   "updated_at": "2026-12-30T05:21:14.475951+00:00"
+   "updated_at": "2026-12-30T10:12:52.890245+00:00"
   }
  ],
  "shipping": [
   {
-   "id": "9446f828-b71f-454a-b643-e57b18809f7d",
+   "id": "5e8605db-e8e5-4819-984e-1b818a3fbb1c",
    "name": "Standard insured delivery",
    "estimate": "5 to 8 working days",
    "price": 2500,
@@ -2589,7 +3689,7 @@
    "position": 1
   },
   {
-   "id": "6e62aa28-f4ad-4330-bcc0-3f6a89bbc432",
+   "id": "521c08b9-e8e0-46f2-b0b1-9573f8b47d80",
    "name": "Express insured delivery",
    "estimate": "2 to 3 working days",
    "price": 4500,

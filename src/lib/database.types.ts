@@ -37,6 +37,40 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"blog_categories": {
+                  Row: {
+                    "id": string,"name": string,"position": number,"slug": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"name": string,"position"?: number,"slug": string
+                  }
+                  Update: {
+                    "id"?: string,"name"?: string,"position"?: number,"slug"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"blog_posts": {
+                  Row: {
+                    "author": string,"body": string,"category_id": string | null,"created_at": string,"excerpt": string,"id": string,"image_alt": string,"image_path": string | null,"is_featured": boolean,"published_at": string | null,"seo_description": string,"seo_title": string,"slug": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author"?: string,"body"?: string,"category_id"?: string | null,"created_at"?: string,"excerpt"?: string,"id"?: string,"image_alt"?: string,"image_path"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"seo_description"?: string,"seo_title"?: string,"slug": string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "author"?: string,"body"?: string,"category_id"?: string | null,"created_at"?: string,"excerpt"?: string,"id"?: string,"image_alt"?: string,"image_path"?: string | null,"is_featured"?: boolean,"published_at"?: string | null,"seo_description"?: string,"seo_title"?: string,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_posts_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "blog_categories"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"cart_items": {
                   Row: {
                     "added_at": string,"cart_id": string,"quantity": number,"variant_id": string
@@ -79,17 +113,23 @@ isOneToOne: false
                   ]
                 },"collections": {
                   Row: {
-                    "created_at": string,"description": string,"id": string,"image_path": string | null,"is_featured": boolean,"is_published": boolean,"kind": string,"name": string,"position": number,"rule": string | null,"slug": string
+                    "created_at": string,"description": string,"id": string,"image_path": string | null,"is_featured": boolean,"is_published": boolean,"kind": string,"name": string,"parent_id": string | null,"position": number,"rule": string | null,"size_guide": boolean,"slug": string,"spec_keys": (string)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"description"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"kind"?: string,"name": string,"position"?: number,"rule"?: string | null,"slug": string
+                    "created_at"?: string,"description"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"kind"?: string,"name": string,"parent_id"?: string | null,"position"?: number,"rule"?: string | null,"size_guide"?: boolean,"slug": string,"spec_keys"?: (string)[]
                   }
                   Update: {
-                    "created_at"?: string,"description"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"kind"?: string,"name"?: string,"position"?: number,"rule"?: string | null,"slug"?: string
+                    "created_at"?: string,"description"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"kind"?: string,"name"?: string,"parent_id"?: string | null,"position"?: number,"rule"?: string | null,"size_guide"?: boolean,"slug"?: string,"spec_keys"?: (string)[]
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "collections_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "collections"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"contact_messages": {
                   Row: {
@@ -155,6 +195,20 @@ isOneToOne: true
                   }
                   Update: {
                     "answer"?: string,"id"?: string,"position"?: number,"question"?: string,"topic"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"gold_purities": {
+                  Row: {
+                    "code": string,"fineness": string,"id": string,"is_active": boolean,"position": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"fineness": string,"id"?: string,"is_active"?: boolean,"position"?: number
+                  }
+                  Update: {
+                    "code"?: string,"fineness"?: string,"id"?: string,"is_active"?: boolean,"position"?: number
                   }
                   Relationships: [
                     
@@ -319,14 +373,14 @@ isOneToOne: false
                   ]
                 },"product_variants": {
                   Row: {
-                    "color": string,"id": string,"material": string,"position": number,"price": number | null,"product_id": string,"size": string,"sku": string | null,"stock": number
+                    "color": string,"id": string,"material": string,"position": number,"price": number | null,"product_id": string,"purity": string | null,"size": string,"sku": string | null,"stock": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "color"?: string,"id"?: string,"material"?: string,"position"?: number,"price"?: number | null,"product_id": string,"size"?: string,"sku"?: string | null,"stock"?: number
+                    "color"?: string,"id"?: string,"material"?: string,"position"?: number,"price"?: number | null,"product_id": string,"purity"?: string | null,"size"?: string,"sku"?: string | null,"stock"?: number
                   }
                   Update: {
-                    "color"?: string,"id"?: string,"material"?: string,"position"?: number,"price"?: number | null,"product_id"?: string,"size"?: string,"sku"?: string | null,"stock"?: number
+                    "color"?: string,"id"?: string,"material"?: string,"position"?: number,"price"?: number | null,"product_id"?: string,"purity"?: string | null,"size"?: string,"sku"?: string | null,"stock"?: number
                   }
                   Relationships: [
                     {
@@ -341,21 +395,39 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "products"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "product_variants_purity_fkey"
+      columns: ["purity"]
+isOneToOne: false
+      referencedRelation: "gold_purities"
+      referencedColumns: ["code"]
     }
                   ]
                 },"products": {
                   Row: {
-                    "care": string,"compare_at_price": number | null,"created_at": string,"description": string,"fineness": string,"id": string,"is_bestseller": boolean,"is_featured": boolean,"metal": string,"name": string,"price": number,"seo_description": string,"seo_title": string,"slug": string,"specs": NonNullable<Json>,"status": string,"tagline": string,"units_sold": number,"updated_at": string,"weight_grams": number | null
+                    "attributes": NonNullable<Json>,"care": string,"compare_at_price": number | null,"created_at": string,"department_id": string | null,"description": string,"diamond_carat": number | null,"fineness": string,"id": string,"is_bestseller": boolean,"is_featured": boolean,"metal": string,"name": string,"price": number,"purity": string | null,"seo_description": string,"seo_title": string,"slug": string,"specs": NonNullable<Json>,"status": string,"tagline": string,"units_sold": number,"updated_at": string,"weight_grams": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "care"?: string,"compare_at_price"?: number | null,"created_at"?: string,"description"?: string,"fineness"?: string,"id"?: string,"is_bestseller"?: boolean,"is_featured"?: boolean,"metal"?: string,"name": string,"price": number,"seo_description"?: string,"seo_title"?: string,"slug": string,"specs"?: NonNullable<Json>,"status"?: string,"tagline"?: string,"units_sold"?: number,"updated_at"?: string,"weight_grams"?: number | null
+                    "attributes"?: NonNullable<Json>,"care"?: string,"compare_at_price"?: number | null,"created_at"?: string,"department_id"?: string | null,"description"?: string,"diamond_carat"?: number | null,"fineness"?: string,"id"?: string,"is_bestseller"?: boolean,"is_featured"?: boolean,"metal"?: string,"name": string,"price": number,"purity"?: string | null,"seo_description"?: string,"seo_title"?: string,"slug": string,"specs"?: NonNullable<Json>,"status"?: string,"tagline"?: string,"units_sold"?: number,"updated_at"?: string,"weight_grams"?: number | null
                   }
                   Update: {
-                    "care"?: string,"compare_at_price"?: number | null,"created_at"?: string,"description"?: string,"fineness"?: string,"id"?: string,"is_bestseller"?: boolean,"is_featured"?: boolean,"metal"?: string,"name"?: string,"price"?: number,"seo_description"?: string,"seo_title"?: string,"slug"?: string,"specs"?: NonNullable<Json>,"status"?: string,"tagline"?: string,"units_sold"?: number,"updated_at"?: string,"weight_grams"?: number | null
+                    "attributes"?: NonNullable<Json>,"care"?: string,"compare_at_price"?: number | null,"created_at"?: string,"department_id"?: string | null,"description"?: string,"diamond_carat"?: number | null,"fineness"?: string,"id"?: string,"is_bestseller"?: boolean,"is_featured"?: boolean,"metal"?: string,"name"?: string,"price"?: number,"purity"?: string | null,"seo_description"?: string,"seo_title"?: string,"slug"?: string,"specs"?: NonNullable<Json>,"status"?: string,"tagline"?: string,"units_sold"?: number,"updated_at"?: string,"weight_grams"?: number | null
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "products_department_id_fkey"
+      columns: ["department_id"]
+isOneToOne: false
+      referencedRelation: "collections"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_purity_fkey"
+      columns: ["purity"]
+isOneToOne: false
+      referencedRelation: "gold_purities"
+      referencedColumns: ["code"]
+    }
                   ]
                 },"profiles": {
                   Row: {
@@ -439,6 +511,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"spec_fields": {
+                  Row: {
+                    "hint": string,"id": string,"is_filter": boolean,"is_highlight": boolean,"is_system": boolean,"key": string,"label": string,"options": string,"position": number,"type": string,"unit": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hint"?: string,"id"?: string,"is_filter"?: boolean,"is_highlight"?: boolean,"is_system"?: boolean,"key": string,"label": string,"options"?: string,"position"?: number,"type"?: string,"unit"?: string
+                  }
+                  Update: {
+                    "hint"?: string,"id"?: string,"is_filter"?: boolean,"is_highlight"?: boolean,"is_system"?: boolean,"key"?: string,"label"?: string,"options"?: string,"position"?: number,"type"?: string,"unit"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"testimonials": {
                   Row: {
                     "author": string,"created_at": string,"detail": string,"id": string,"is_published": boolean,"position": number,"quote": string
@@ -498,7 +584,7 @@ isOneToOne: false
                   ]
                 },"product_cards": {
                   Row: {
-                    "collection_slugs": (string)[],"compare_at_price": number | null,"created_at": string,"fineness": string,"id": string,"images": Json | null,"is_bestseller": boolean,"is_featured": boolean,"is_new": boolean | null,"max_price": number,"metal": string,"min_price": number,"name": string,"only_variant_id": string | null,"price": number,"search_text": string | null,"slug": string,"status": string,"stock": number,"tagline": string,"units_sold": number,"variant_count": number,"weight_grams": number | null
+                    "attributes": NonNullable<Json>,"category_name": string | null,"collection_slugs": (string)[] | null,"compare_at_price": number | null,"created_at": string,"department_name": string | null,"department_slug": string | null,"diamond_carat": number | null,"fineness": string | null,"id": string,"images": Json | null,"is_bestseller": boolean,"is_featured": boolean,"is_new": boolean | null,"max_price": number,"metal": string,"min_price": number,"name": string,"only_variant_id": string | null,"price": number,"purities": (string)[],"search_text": string | null,"slug": string,"status": string,"stock": number,"tagline": string,"units_sold": number,"variant_count": number,"weight_grams": number | null
                   }
                   ComputedFields: never
                   Relationships: [

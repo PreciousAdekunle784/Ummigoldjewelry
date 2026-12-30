@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/catalog";
+import { materialLine } from "@/lib/specs";
 import { Fineness } from "../ui/brand";
 import { CloseButton, Sheet } from "../ui/sheet";
 import { Photo } from "./bits";
@@ -27,10 +28,10 @@ export function QuickView() {
           {product && <Photo path={product.images[0]?.path} alt={product.images[0]?.alt || product.name} sizes="(min-width: 768px) 32rem, 100vw" />}
         </div>
         <div className="p-6 md:p-10 md:pt-14">
-          {failed ? <p>This piece could not be loaded. Close this window and try again.</p> : !product ? <p className="text-stone" role="status">Loading…</p> : (
+          {failed ? <p>This item could not be loaded. Close this window and try again.</p> : !product ? <p className="text-stone" role="status">Loading…</p> : (
             <>
               <h2 className="text-d3">{product.name}</h2>
-              <p className="mb-5 mt-2 flex items-center gap-2.5 text-sm text-stone"><Fineness value={product.fineness} className="text-xs" />{product.metal}</p>
+              <p className="mb-5 mt-2 flex items-center gap-2.5 text-sm text-stone">{product.purities.map((x) => <Fineness key={x} value={product.marks[x]} className="text-xs" />)}{materialLine(product, product.department?.name)}</p>
               <p className="mb-5 text-stone">{product.tagline}</p>
               <Purchase key={product.id} product={product} compact />
             </>

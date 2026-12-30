@@ -30,7 +30,7 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto overscroll-contain px-6"><CartLines onNavigate={close} /></div>
             <div className="border-t border-beige p-6">
               <p className="flex justify-between text-lg"><span>Subtotal</span><span className="tabular-nums">{formatMoney(shop!.cart.subtotal, currency)}</span></p>
-              <p className="mt-1 text-sm text-stone">Delivery and discount codes are worked out in your cart.</p>
+              <p className="mt-1 text-sm text-stone">Delivery and discount codes are worked out in your cart. Paid orders cannot be changed or cancelled.</p>
               <Link href="/checkout" onClick={close} className="btn mt-5 w-full">Check out</Link>
               <Link href="/cart" onClick={close} className="btn btn-line mt-2.5 w-full">View cart</Link>
             </div>

@@ -10,9 +10,9 @@ export const whatsappUrl = (n: string) => `https://wa.me/${n.replace(/\D/g, "")}
 
 export function Footer({ collections, store }: { collections: Collection[]; store: SiteContent["store"] }) {
   const columns = [
-    ["Shop", [["All jewellery", "/shop"], ...collections.filter((c) => c.kind === "category").map((c) => [c.name, `/collections/${c.slug}`]), ["New arrivals", "/shop?sort=newest"]]],
-    ["Customer care", [["Contact us", "/contact"], ["Track an order", "/track"], ["Questions and answers", "/faq"], ["Your account", "/account"], ["Wishlist", "/wishlist"]]],
-    ["UMMIGOLD", [["About us", "/about"], ["Collections", "/collections"]]],
+    ["Shop", [["Shop everything", "/shop"], ...collections.filter((c) => c.kind === "category" && !c.parent_id).map((c) => [c.name, `/collections/${c.slug}`]), ["New arrivals", "/shop?sort=newest"]]],
+    ["Customer care", [["Contact us", "/contact"], ["Track an order", "/track"], ["Report a faulty item", "/contact?subject=Faulty%20item"], ["Questions and answers", "/faq"], ["Your account", "/account"], ["Wishlist", "/wishlist"]]],
+    ["UMMIGOLD", [["About us", "/about"], ["Blog", "/blog"], ["Collections", "/collections"]]],
     ["Policies", [["Shipping and delivery", "/policies/shipping"], ["Returns and refunds", "/policies/returns"], ["Privacy", "/policies/privacy"], ["Terms", "/policies/terms"]]],
   ] as const;
   const social = SOCIALS.filter(([k]) => store[k]);

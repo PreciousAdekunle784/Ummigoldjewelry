@@ -17,7 +17,7 @@ const STEPS = ["received", "processing", "shipped", "delivered"] as const;
 const LABEL = { received: "Received", processing: "Being prepared", shipped: "On its way", delivered: "Delivered", cancelled: "Cancelled" } as const;
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<{ key?: string }> }) {
-  const [{ number }, { key }, user, { payment, store }] = await Promise.all([params, searchParams, getUser(), getContent()]);
+  const [{ number }, { key }, user, { payment, store, notices }] = await Promise.all([params, searchParams, getUser(), getContent()]);
   if (isPreview) notFound();
   const { data: o } = await serviceClient().from("orders").select("*, items:order_items(*), events:order_events(*)").eq("number", number.toUpperCase()).maybeSingle();
   // opened with the private link from checkout, or by the account that placed it
@@ -48,6 +48,12 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         <section className="mt-12"><h2 className="mb-4 text-d4">Updates</h2>
           <ul className="space-y-3">{o.events.filter((e) => e.is_public).sort((x, y) => y.created_at.localeCompare(x.created_at)).map((e) => <li key={e.id} className="flex gap-6"><time dateTime={e.created_at} className="w-32 shrink-0 text-stone">{new Date(e.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</time>{e.message}</li>)}</ul>
         </section>
+        {status !== "cancelled" && (
+          <section className="mt-12 bg-linen p-6 md:p-7"><h2 className="text-d4">{unpaid ? "Before you pay" : "Good to know"}</h2>
+            <p className="mt-2.5 empty:hidden">{unpaid ? notices.final : o.payment_status === "paid" && "This order has been paid for, so it can no longer be changed or cancelled. For help with anything else about it, contact us."}</p>
+            <p className="mt-2.5">{notices.faulty}</p>
+            <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2"><Link href={`/contact?subject=${encodeURIComponent(`Faulty item, order ${o.number}`)}`} className="link">Report a faulty item</Link><Link href="/policies/returns" className="link">Returns policy</Link></p></section>
+        )}
         <p className="mt-12 text-stone">Keep this page’s address to check on your order, or use <Link href="/track" className="text-charcoal underline underline-offset-4">order tracking</Link> with your order number and email. Questions? <Link href={`/contact?subject=${o.number}`} className="text-charcoal underline underline-offset-4">Contact us</Link>.</p>
       </div>
       <aside className="self-start bg-linen p-6 md:p-8">

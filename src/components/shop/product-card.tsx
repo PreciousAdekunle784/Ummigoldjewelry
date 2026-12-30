@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { Card } from "@/lib/catalog";
 import { cx } from "@/lib/cx";
+import { materialLine } from "@/lib/specs";
 import { Icon } from "../ui/icons";
 import { Fineness } from "../ui/brand";
 import { Photo, Price, WishButton } from "./bits";
@@ -35,7 +36,7 @@ export function ProductCard({ product: p, sizes = "(min-width: 1024px) 24vw, (mi
           <Link href={`/products/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link>
         </h3>
         <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-stone">
-          <Fineness value={p.fineness ?? ""} className="text-xs" />{p.metal}
+          <Fineness value={p.fineness ?? ""} className="text-xs" />{materialLine(p, p.category_name ?? p.department_name)}
         </p>
         <p className="mt-2 flex items-baseline justify-between gap-3 text-[0.9375rem]">
           <Price min={p.min_price!} max={p.max_price!} was={p.compare_at_price} />

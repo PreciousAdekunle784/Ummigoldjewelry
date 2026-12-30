@@ -55,7 +55,7 @@ export const defaults = {
       { title: "The number", text: "Somewhere inside there is a small stamp. It tells you how much of what you are wearing is pure gold." },
     ],
     number: "750",
-    number_text: "parts gold in every thousand. That is 18 carat.",
+    number_text: "parts gold in every thousand. That is 18K.",
   },
   campaign: {
     enabled: true,
@@ -72,7 +72,7 @@ export const defaults = {
       { title: "Fineness on every piece", text: "Gold content, weight and stones are listed on each product page, not in the small print." },
       { title: "Delivery priced up front", text: "See what delivery costs in your cart, before you enter a single detail." },
       { title: "Insured until it is in your hands", text: "Every parcel is insured in transit and signed for on arrival." },
-      { title: "Returns within 14 days", text: "Unworn pieces can come back for a refund. The full policy is one page long." },
+      { title: "Faulty on arrival? Tell us", text: "Let us know within 24 hours of receiving your order and we will help you put it right." },
     ],
   },
   social: {
@@ -91,7 +91,16 @@ export const defaults = {
   },
   product: {
     delivery: "Standard insured delivery takes 5 to 8 working days. Express takes 2 to 3. Prices are shown in your cart.",
-    returns: "Return an unworn piece within 14 days of delivery for a refund. Engraved or made-to-order pieces are excluded.",
+  },
+  notices: {
+    final: "Once payment has been made, an order cannot be changed or cancelled. Please check your items, sizes and delivery address before you pay.",
+    faulty: "If anything arrives faulty or damaged, tell us within 24 hours of receiving your order and we will help. We accept returns only for faults attributable to UMMIGOLD, not for a change of mind.",
+  },
+  ring_guide: {
+    title: "Find your ring size",
+    text: "",
+    file: "",
+    pending: "Our own sizing guide is being prepared and will be here soon. Until then, write to us and we will help you choose your size before you order.",
   },
   about: {
     title: "The jewellery you remember was always on someone",
@@ -105,7 +114,7 @@ export const defaults = {
       },
       {
         title: "Plain about materials",
-        text: "Gold is sold by its fineness, so we put that number next to every piece: 750 for 18k, 585 for 14k, 916 for 22k. Weight and stones are listed too. You should never have to ask what something is made of.",
+        text: "Gold is sold by its fineness, so we put that number next to every piece: 750 for 18k, 875 for 21k, 916 for 22k. Weight and stones are listed too. You should never have to ask what something is made of.",
         image: "/samples/medal-pendant-3.webp",
       },
       {
@@ -122,7 +131,7 @@ export type SiteContent = Widen<typeof defaults>;
 export type ContentKey = keyof SiteContent;
 
 export type Field =
-  | { name: string; label: string; type: "text" | "textarea" | "image" | "toggle" | "url"; hint?: string }
+  | { name: string; label: string; type: "text" | "textarea" | "image" | "file" | "toggle" | "url"; hint?: string }
   | { name: string; label: string; type: "select"; options: [string, string][]; hint?: string }
   | { name: string; label: string; type: "list"; item: string; fields: Field[]; hint?: string };
 
@@ -181,7 +190,7 @@ export const editor: Record<ContentKey, { title: string; description: string; fi
       { name: "enabled", label: "Show this chapter", type: "toggle" },
       { name: "title", label: "Headline", type: "text" },
       { name: "items", label: "Moments", type: "list", item: "moment", hint: "Three work best: each has its own turn of the ring.", fields: [{ name: "title", label: "Title", type: "text" }, { name: "text", label: "Text", type: "textarea" }] },
-      { name: "number", label: "Number inside the ring", type: "text", hint: "A fineness such as 750, 585 or 916" },
+      { name: "number", label: "Number inside the ring", type: "text", hint: "A fineness such as 750, 875 or 916" },
       { name: "number_text", label: "What the number means", type: "text" },
     ],
   },
@@ -206,8 +215,24 @@ export const editor: Record<ContentKey, { title: string; description: string; fi
     fields: [{ name: "title", label: "Headline", type: "text" }, { name: "text", label: "Text", type: "textarea" }],
   },
   product: {
-    title: "Product page delivery notes", description: "Short summaries shown on every product.",
-    fields: [{ name: "delivery", label: "Delivery", type: "textarea" }, { name: "returns", label: "Returns", type: "textarea" }],
+    title: "Product page delivery note", description: "A short summary shown on every product.",
+    fields: [{ name: "delivery", label: "Delivery", type: "textarea" }],
+  },
+  notices: {
+    title: "Order policy notices", description: "The two short notices customers see before they pay and with their order. The full pages are under Policies.",
+    fields: [
+      { name: "final", label: "Paid orders cannot be changed or cancelled", type: "textarea", hint: "Shown in the cart, beside the payment button, on the card payment page and in order emails" },
+      { name: "faulty", label: "Faulty items and returns", type: "textarea", hint: "Shown on product pages, in the cart and checkout, on orders and in order emails" },
+    ],
+  },
+  ring_guide: {
+    title: "Ring sizing guide", description: "Opens from “Find your ring size” on ring pages. Upload the official guide here when it is ready.",
+    fields: [
+      { name: "title", label: "Title", type: "text" },
+      { name: "file", label: "Official guide", type: "file", hint: "An image or a PDF, up to 15 MB. Until you add a guide or instructions, customers see the message below." },
+      { name: "text", label: "Instructions (optional)", type: "textarea", hint: "Start a line with ## for a heading, or - for a list" },
+      { name: "pending", label: "Message until the guide is ready", type: "textarea" },
+    ],
   },
   about: {
     title: "About page", description: "Your brand story.",
