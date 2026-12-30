@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Collection } from "@/lib/catalog";
 import type { SiteContent } from "@/lib/site-content";
-import { MakersMark, Wordmark } from "../ui/brand";
+import { Arc } from "../motion/words";
+import { MakersMark } from "../ui/brand";
 import { Icon } from "../ui/icons";
 
 export const SOCIALS = [["instagram", "Instagram"], ["tiktok", "TikTok"], ["facebook", "Facebook"], ["pinterest", "Pinterest"]] as const;
@@ -16,8 +17,9 @@ export function Footer({ collections, store }: { collections: Collection[]; stor
   ] as const;
   const social = SOCIALS.filter(([k]) => store[k]);
   return (
-    <footer className="bg-charcoal text-ivory">
-      <div className="wrap pb-10 pt-16 md:pt-24">
+    <footer className="relative overflow-x-clip bg-night text-ivory">
+      <Arc className="arc-end" />
+      <div className="wrap pb-8 pt-16 md:pt-24">
         <div className="grid gap-x-8 gap-y-14 lg:grid-cols-[1.3fr_2.7fr]">
           <div>
             <MakersMark className="size-12 text-champagne" />
@@ -41,9 +43,10 @@ export function Footer({ collections, store }: { collections: Collection[]; stor
             ))}
           </nav>
         </div>
-        <div className="mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-ivory/15 pt-8 text-sm text-ivory/60">
-          <Wordmark className="text-2xl text-ivory" />
+        <p aria-hidden data-reveal="words" className="display -mx-1 mt-20 whitespace-nowrap text-center text-[min(16.2vw,15.6rem)] leading-[0.95] text-champagne md:mt-28">{[..."UMMIGOLD"].map((c, i) => <span key={i} className="word"><span style={{ "--i": i * 1.6 } as React.CSSProperties}>{c}</span></span>)}</p>
+        <div className="mt-6 flex justify-between gap-6 text-sm text-ivory/60">
           <p>© {new Date().getFullYear()} UMMIGOLD JEWELRY</p>
+          <a href="#main" className="hover:text-ivory">Back to top</a>
         </div>
       </div>
     </footer>

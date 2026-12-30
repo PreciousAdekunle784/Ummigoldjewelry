@@ -68,6 +68,21 @@ Prices, discounts, delivery and stock are always worked out in the database, nev
 
 **Add a way to pay** (Paystack, PayPal, Klarna): implement `PaymentProvider` from `src/lib/payments/types.ts` in a new file, list it in `src/lib/payments/index.ts`, and add a webhook route that verifies the provider's signature and calls `confirmPayment()`.
 
+## How it moves
+
+One idea runs through the site: the curve of a bangle. Sections rise as arcs, pictures open as circles, buttons fill with a curve, and the homepage passes through a turning ring.
+
+- `src/app/globals.css`, under MOTION: reveals, page curtain, intro, cursor and hover effects. Plain CSS wherever CSS can do it.
+- `src/components/motion/runtime.tsx`: the one place that runs reveals, section arcs, parallax, the cursor, magnetic buttons and page changes.
+- `src/components/motion/scene.ts`: `useScene` runs a GSAP scene for as long as its element is on the page and undoes it afterwards. GSAP is the only animation library and loads after the page is usable.
+- `src/components/home/`: the homepage chapters. Their words and pictures are edited under Admin, Site content.
+
+To animate something new, add an attribute: `data-reveal="up"`, `data-reveal="mask"`, `data-parallax="8"`, `data-drift="40"`, `data-magnetic` or `data-cursor="View"`. For a headline, use `<Words text="…" />`.
+
+Hidden starting states exist only while `<html data-motion="on">` is set. It is never set for visitors who ask for less motion, and it is removed if scripts fail, so nothing can stay invisible. Cart, checkout, account and admin change pages instantly.
+
+The ring sequence is `public/samples/ring/`: 64 transparent frames, `l00` to `l63` for large screens and `s00` to `s63` for phones. Replace them with frames of a real piece, keeping the last one facing the camera.
+
 ## Test it
 
 Needs Docker. The tests write to the database they run against, so only use a local one.

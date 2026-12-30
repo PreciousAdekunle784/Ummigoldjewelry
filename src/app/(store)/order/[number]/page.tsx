@@ -30,7 +30,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const at = STEPS.indexOf(status as (typeof STEPS)[number]);
   const row = "flex justify-between";
   return (
-    <div className="wrap grid gap-x-20 gap-y-12 pb-28 pt-14 lg:grid-cols-[1.4fr_1fr]">
+    <div className="wrap grid gap-x-20 gap-y-12 pb-44 pt-14 lg:grid-cols-[1.4fr_1fr]">
       <div>
         <p className="text-stone">Order {o.number}</p>
         <h1 className="mt-2 text-d2">{title}</h1>

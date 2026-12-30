@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 
 /** A native dialog: focus is trapped, Escape closes it, and focus returns to where it was. */
 export function Sheet({ open, onClose, side, label, className, children }: {
-  open: boolean; onClose: () => void; side: "left" | "right" | "top" | "center" | "full"; label: string; className?: string; children: React.ReactNode;
+  open: boolean; onClose: () => void; side: "left" | "right" | "top" | "center" | "full" | "menu"; label: string; className?: string; children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {

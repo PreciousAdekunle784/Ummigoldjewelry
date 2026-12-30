@@ -19,7 +19,7 @@ export default async function AccountPage() {
   ]);
   const reviewed = new Set(reviews?.map((r) => r.product_id));
   return (
-    <div className="wrap pb-28 pt-14">
+    <div className="wrap pb-44 pt-14">
       <div className="flex flex-wrap items-end justify-between gap-4"><h1 className="text-d2">{profile?.full_name ? `Hello, ${profile.full_name.split(" ")[0]}` : "Your account"}</h1><form action={signOut}><button className="link">Sign out</button></form></div>
       <div className="mt-12 grid gap-x-20 gap-y-14 lg:grid-cols-[1.7fr_1fr]">
         <section><h2 className="text-d3">Orders</h2>

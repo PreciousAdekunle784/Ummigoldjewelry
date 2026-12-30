@@ -55,7 +55,7 @@ export function Listing({ categories, edits, metals, sorts, total, shown, more, 
   );
 
   return (
-    <div className="wrap grid gap-x-12 pb-28 lg:grid-cols-[13.5rem_1fr]">
+    <div className="wrap grid gap-x-12 pb-[clamp(8rem,14vw,13rem)] lg:grid-cols-[13.5rem_1fr]">
       <aside className="hidden lg:block" aria-label="Filters"><div className="no-bar sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">{panel("side")}</div></aside>
       <div>
         <div className="mb-6 flex items-center justify-between gap-4 border-b border-beige pb-4">

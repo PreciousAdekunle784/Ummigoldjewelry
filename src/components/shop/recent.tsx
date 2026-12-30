@@ -16,7 +16,7 @@ export function RecentlyViewed({ slug }: { slug: string }) {
   if (!products.length) return null;
   return (
     <section className="wrap pb-[clamp(4.5rem,9vw,9rem)]">
-      <h2 className="mb-10 text-d3">Recently viewed</h2>
+      <h2 className="mb-10 text-d2">Recently viewed</h2>
       <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 lg:grid-cols-4">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div>
     </section>
   );

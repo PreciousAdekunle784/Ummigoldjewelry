@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Product, Variant } from "@/lib/catalog";
 import { cx } from "@/lib/cx";
 import { Price, Quantity, WishButton } from "./bits";
@@ -34,6 +34,8 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
   const router = useRouter();
   const { axes, choice, setChoice, variant, min, max, soldOut, inStock } = usePurchase(product);
   const [quantity, setQuantity] = useState(1);
+  const root = useRef<HTMLDivElement>(null);
+  const [added, setAdded] = useState(false);
   const [missing, setMissing] = useState<string | null>(null);
   const stock = variant?.stock ?? 0;
   const qty = Math.min(quantity, Math.max(1, stock || 1));
@@ -44,13 +46,14 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
       setMissing(gap ? `Choose a ${gap.label.toLowerCase()} first.` : "That combination is not available. Try another.");
       return;
     }
-    const ok = await add(variant.id, qty, buyNow);
+    const ok = await add(variant.id, qty, buyNow, compact ? undefined : root.current ?? undefined);
+    if (ok && !buyNow) { setAdded(true); setTimeout(() => setAdded(false), 2400); }
     if (buyNow && ok) router.push("/checkout");
   };
 
   return (
-    <div>
-      <p className="text-lg"><Price min={min} max={max} was={product.compare_at_price} /></p>
+    <div ref={root}>
+      <p className="text-[1.375rem]"><Price min={min} max={max} was={product.compare_at_price} /></p>
       {axes.map((a) => (
         <fieldset key={a.key} className="mt-7">
           <legend className="mb-3 flex w-full items-baseline justify-between text-sm">
@@ -60,11 +63,11 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
             {a.options.map((o) => {
               const id = `${compact ? "q" : "p"}-${product.id}-${a.key}-${o}`, available = inStock(a.key, o);
               return (
-                <div key={o}>
+                <div key={o} className="relative">
                   <input type="radio" id={id} name={`${compact ? "q" : "p"}-${a.key}`} className="peer sr-only" checked={choice[a.key] === o} disabled={!available}
                     onChange={() => { setChoice((c) => ({ ...c, [a.key]: o })); setMissing(null); }} />
-                  <label htmlFor={id} className={cx("grid min-h-11 min-w-12 cursor-pointer place-items-center border border-[#b9ad9b] px-3.5 text-[0.9375rem] transition-colors hover:border-charcoal",
-                    "peer-checked:border-charcoal peer-checked:bg-charcoal peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze",
+                  <label htmlFor={id} className={cx("relative isolate grid min-h-13 min-w-14 cursor-pointer place-items-center overflow-hidden border border-[#b9ad9b] px-4 text-base transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:scale-0 before:rounded-full before:bg-charcoal before:transition-[scale] before:duration-500 before:ease-out hover:border-charcoal",
+                    "peer-checked:border-charcoal peer-checked:text-ivory peer-checked:before:scale-[1.6] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze",
                     !available && "cursor-not-allowed border-dashed text-stone/60 line-through hover:border-[#b9ad9b]")}>
                     {o}{!available && <span className="sr-only"> sold out</span>}
                   </label>
@@ -80,7 +83,7 @@ export function Purchase({ product, compact }: { product: Product; compact?: boo
       </p>
       <div className="mt-5 flex gap-3">
         {!soldOut && <Quantity value={qty} max={variant ? Math.min(stock, 20) : 1} onChange={setQuantity} />}
-        <button type="button" className="btn flex-1 px-4" disabled={soldOut || busy} onClick={() => submit(false)}>{soldOut ? "Sold out" : busy ? "Adding…" : "Add to cart"}</button>
+        <button type="button" data-magnetic className="btn flex-1 px-4" disabled={soldOut || busy} onClick={() => submit(false)}>{soldOut ? "Sold out" : busy ? "Adding…" : added ? "Added" : "Add to cart"}</button>
       </div>
       {!soldOut && <button type="button" className="btn btn-line mt-3 w-full" disabled={busy} onClick={() => submit(true)}>Buy now</button>}
       <p role="alert" className="mt-3 text-sm text-alert empty:hidden">{missing ?? (compact ? null : notice)}</p>

@@ -36,8 +36,8 @@ export const defaults = {
     cta_href: "/shop",
     link_label: "See the collections",
     link_href: "/collections",
-    image: "/samples/hero-desktop.webp",
-    image_mobile: "/samples/hero-mobile.webp",
+    image: "/samples/night-ring.webp",
+    image_mobile: "/samples/night-stones.webp",
   },
   story: {
     title: "Ummi means “my mother”",
@@ -45,6 +45,17 @@ export const defaults = {
     link_label: "Read our story",
     link_href: "/about",
     image: "/samples/story-3.webp",
+  },
+  craft: {
+    enabled: true,
+    title: "What a goldsmith looks at first",
+    items: [
+      { title: "The weight", text: "Good gold feels heavier than it looks. We list the grams on every piece, so you know before you hold it." },
+      { title: "The edge", text: "Follow the rim, where metal meets skin. It should be smooth enough to forget by the end of the first day." },
+      { title: "The number", text: "Somewhere inside there is a small stamp. It tells you how much of what you are wearing is pure gold." },
+    ],
+    number: "750",
+    number_text: "parts gold in every thousand. That is 18 carat.",
   },
   campaign: {
     enabled: true,
@@ -85,7 +96,7 @@ export const defaults = {
   about: {
     title: "The jewellery you remember was always on someone",
     intro: "UMMIGOLD takes its name from the Arabic word for “my mother”, because that is where most of us first saw gold being worn.",
-    image: "/samples/story-wide.webp",
+    image: "/samples/night-about.webp",
     sections: [
       {
         title: "Made to be kept",
@@ -156,13 +167,23 @@ export const editor: Record<ContentKey, { title: string; description: string; fi
     fields: [
       { name: "title", label: "Headline", type: "text" }, { name: "text", label: "Supporting text", type: "textarea" },
       ...cta(), ...cta("link", "Second link"),
-      { name: "image", label: "Wide image", type: "image", hint: "Landscape, at least 2400 px wide. Keep the left side calm so text stays readable." },
-      { name: "image_mobile", label: "Phone image", type: "image", hint: "Portrait, at least 1000 px wide. Keep the top calm." },
+      { name: "image", label: "Wide image", type: "image", hint: "Landscape, at least 2400 px wide. Dark images work best: the text is light and sits on the left." },
+      { name: "image_mobile", label: "Phone image", type: "image", hint: "Portrait, at least 1000 px wide. The text sits in the lower half." },
     ],
   },
   story: {
     title: "Homepage brand story", description: "The editorial section halfway down the homepage.",
     fields: [{ name: "title", label: "Headline", type: "text" }, { name: "text", label: "Text", type: "textarea" }, ...cta("link", "Link"), { name: "image", label: "Image", type: "image" }],
+  },
+  craft: {
+    title: "Homepage craft story", description: "The dark chapter where a ring turns as visitors scroll, then opens onto the rest of the page.",
+    fields: [
+      { name: "enabled", label: "Show this chapter", type: "toggle" },
+      { name: "title", label: "Headline", type: "text" },
+      { name: "items", label: "Moments", type: "list", item: "moment", hint: "Three work best: each has its own turn of the ring.", fields: [{ name: "title", label: "Title", type: "text" }, { name: "text", label: "Text", type: "textarea" }] },
+      { name: "number", label: "Number inside the ring", type: "text", hint: "A fineness such as 750, 585 or 916" },
+      { name: "number_text", label: "What the number means", type: "text" },
+    ],
   },
   campaign: {
     title: "Promotional banner", description: "A full-width campaign on the homepage.",

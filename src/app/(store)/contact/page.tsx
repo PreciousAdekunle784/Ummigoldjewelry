@@ -20,10 +20,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHead title="Contact us" text="Ask about sizing, an order, engraving or a piece you have seen. A person will read it and reply." crumbs={[["Home", "/"], ["Contact"]]} />
-      <div className="wrap grid gap-x-20 gap-y-14 pb-28 lg:grid-cols-[1.5fr_1fr]">
+      <div className="wrap grid gap-x-20 gap-y-14 pb-[clamp(8rem,14vw,13rem)] lg:grid-cols-[1.5fr_1fr]">
         <ContactForm subject={typeof subject === "string" ? subject.slice(0, 120) : undefined} />
         <div>
-          {rows.length > 0 && <dl className="mb-12 space-y-5">{rows.map(([k, v]) => <div key={k}><dt className="text-sm text-stone">{k}</dt><dd className="mt-1 text-lg">{v}</dd></div>)}</dl>}
+          {rows.length > 0 && <dl className="mb-12 space-y-5">{rows.map(([k, v]) => <div key={k}><dt className="text-sm text-stone">{k}</dt><dd className="display mt-1 text-d3">{v}</dd></div>)}</dl>}
           <div className="bg-linen p-7"><h2 className="text-d4">You might find it here first</h2><ul className="mt-4 space-y-1">{[["Track an order", "/track"], ["Sizing and care questions", "/faq#pieces"], ["Shipping and delivery", "/policies/shipping"], ["Returns and refunds", "/policies/returns"]].map(([l, h]) => <li key={h}><Link href={h} className="inline-block py-1.5 underline decoration-champagne underline-offset-4 hover:decoration-charcoal">{l}</Link></li>)}</ul></div>
         </div>
       </div>

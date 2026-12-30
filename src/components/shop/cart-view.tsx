@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Tables } from "@/lib/database.types";
 import { formatMoney } from "@/lib/money";
+import { Words } from "../motion/words";
 import { Icon } from "../ui/icons";
 import { CartLines, DiscountForm } from "./cart-lines";
 import { useShop } from "./provider";
@@ -21,8 +22,8 @@ export function CartView({ methods, suggestions }: { methods: Method[]; suggesti
 
   return (
     <>
-      <div className="wrap pb-24 pt-10">
-        <h1 className="text-d2">Your cart</h1>
+      <div className="wrap pb-40 pt-12 md:pt-20">
+        <h1 className="text-d1"><Words text="Your cart" /></h1>
         {!cart ? <p role="status" className="py-24 text-stone">Loading your cart…</p> : !count ? (
           <div className="py-16"><p className="text-lg text-stone">Nothing here yet. Pieces you add will wait here for you, even if you leave and come back.</p><Link href="/shop" className="btn mt-8">Shop all jewellery</Link></div>
         ) : (

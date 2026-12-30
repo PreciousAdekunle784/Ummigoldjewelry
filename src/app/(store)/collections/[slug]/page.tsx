@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Words } from "@/components/motion/words";
 import { Photo } from "@/components/shop/bits";
 import { ListingPage, type Search } from "@/components/shop/listing-page";
 import { Crumbs } from "@/components/ui/page";
@@ -17,13 +18,16 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   if (!c) notFound();
   return (
     <>
-      <div className="mb-12 grid bg-linen md:grid-cols-2">
-        <div className="flex flex-col justify-between gap-12 px-[clamp(1.25rem,4vw,4rem)] pb-12 pt-8 md:min-h-[26rem]">
+      <section className="relative mb-14 grid overflow-hidden md:mb-20 md:min-h-[min(82svh,54rem)] md:grid-cols-[1fr_1.15fr]">
+        <div className="relative z-10 flex flex-col justify-between gap-12 pt-8 [padding-inline:clamp(1.25rem,4vw,4rem)] md:order-1 md:pb-10">
           <Crumbs items={[["Home", "/"], ["Collections", "/collections"], [c.name]]} />
-          <div><h1 className="text-d2">{c.name}</h1><p className="mt-4 max-w-md text-lg text-stone">{c.description}</p></div>
+          <div className="max-md:order-first max-md:pt-4">
+            <h1 className={c.name.length > 10 ? "text-d1" : "text-d0"}><Words text={c.name} /></h1>
+            <p className="mt-6 max-w-sm text-lg text-stone" data-reveal="up">{c.description}</p>
+          </div>
         </div>
-        <div className="relative min-h-64 overflow-hidden"><Photo path={c.image_path} alt="" sizes="(min-width: 768px) 50vw, 100vw" priority label={false} /></div>
-      </div>
+        <div className="relative min-h-[24rem] overflow-hidden max-md:mt-10 md:order-2" data-reveal="mask"><div className="absolute inset-0 overflow-hidden bg-linen"><div data-parallax="5" className="absolute -inset-y-[8%] inset-x-0"><Photo path={c.image_path} alt="" sizes="(min-width: 768px) 54vw, 100vw" priority /></div></div></div>
+      </section>
       <ListingPage search={await searchParams} within={c} />
     </>
   );

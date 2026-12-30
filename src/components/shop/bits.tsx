@@ -18,12 +18,12 @@ export function Price({ min, max, was, className }: { min: number; max?: number;
 }
 
 /** Fills its (positioned) parent. Sample renderings are labelled until real photography replaces them. */
-export function Photo({ path, alt, sizes, className, priority, label = true }: { path?: string | null; alt: string; sizes: string; className?: string; priority?: boolean; label?: boolean }) {
+export function Photo({ path, alt, sizes, className, priority, label = true, labelTop }: { path?: string | null; alt: string; sizes: string; className?: string; priority?: boolean; label?: boolean; labelTop?: boolean }) {
   if (!path) return <span className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-stone">Photograph to follow</span>;
   return (
     <>
       <Image src={mediaUrl(path)} alt={alt} fill sizes={sizes} preload={priority} quality={82} className={cx("object-cover", className)} />
-      {label && isSample(path) && <span className="pointer-events-none absolute bottom-2 left-2.5 text-[0.6875rem] leading-none text-charcoal/55">Sample image</span>}
+      {label && isSample(path) && <span className={cx("pointer-events-none absolute left-2.5 text-[0.6875rem] leading-none text-charcoal/60", labelTop ? "top-3" : "bottom-2")}>Sample image</span>}
     </>
   );
 }
@@ -34,7 +34,7 @@ export function WishButton({ id, name, className, withLabel }: { id: string; nam
   return (
     <button type="button" aria-pressed={on} aria-label={withLabel ? undefined : `Save ${name} to wishlist`} onClick={() => wish(id)}
       className={cx("inline-flex items-center gap-2.5 transition-colors hover:text-bronze", on && "text-bronze", className)}>
-      <Icon name="heart" className="size-[1.35rem]" fill={on ? "currentColor" : "none"} />
+      <Icon name="heart" key={String(on)} className={cx("size-[1.35rem]", on && "animate-[bump_0.55s_var(--ease-out)]")} fill={on ? "currentColor" : "none"} />
       {withLabel && (on ? "Saved to wishlist" : "Save to wishlist")}
     </button>
   );
@@ -45,7 +45,7 @@ export function Quantity({ value, max, onChange, small, label = "Quantity" }: { 
   return (
     <div role="group" aria-label={label} className="inline-flex items-center border border-[#b9ad9b]">
       <button type="button" className={b} aria-label="One fewer" disabled={value <= 1} onClick={() => onChange(value - 1)}><Icon name="minus" className="size-4" /></button>
-      <span className="min-w-6 text-center tabular-nums" aria-live="polite">{value}</span>
+      <span className="min-w-6 overflow-hidden text-center tabular-nums" aria-live="polite"><span key={value} className="block animate-[up_0.4s_var(--ease-out)]">{value}</span></span>
       <button type="button" className={b} aria-label="One more" disabled={value >= max} onClick={() => onChange(value + 1)}><Icon name="plus" className="size-4" /></button>
     </div>
   );
