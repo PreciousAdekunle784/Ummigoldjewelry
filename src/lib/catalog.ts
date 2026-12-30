@@ -1,5 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { isPreview } from "./env";
+import * as preview from "./preview";
 import { publicClient } from "./supabase/server";
 import type { Database, Tables } from "./database.types";
 
@@ -25,7 +27,7 @@ export type ShopQuery = {
 const CARD = "id, slug, name, tagline, price, compare_at_price, metal, fineness, weight_grams, is_featured, is_bestseller, units_sold, created_at, status, is_new, stock, variant_count, only_variant_id, min_price, max_price, images, collection_slugs, search_text";
 
 export async function searchProducts(query: ShopQuery): Promise<{ products: Card[]; total: number }> {
-  return cachedSearch(query);
+  return isPreview ? preview.search(query) : cachedSearch(query);
 }
 const cachedSearch = unstable_cache(
   async (f: ShopQuery) => {
@@ -58,7 +60,8 @@ const cachedSearch = unstable_cache(
   { tags: ["catalog"], revalidate: 300 },
 );
 
-export const getCollections = unstable_cache(
+export const getCollections = async () => (isPreview ? preview.collections : cachedCollections());
+const cachedCollections = unstable_cache(
   async () => {
     const { data, error } = await publicClient().from("collections").select("*").eq("is_published", true).order("position");
     if (error) throw new Error(`Could not load collections: ${error.message}`);
@@ -68,7 +71,8 @@ export const getCollections = unstable_cache(
   { tags: ["catalog"], revalidate: 600 },
 );
 
-export const getMetals = unstable_cache(
+export const getMetals = async () => (isPreview ? preview.metals : cachedMetals());
+const cachedMetals = unstable_cache(
   async () => {
     const { data } = await publicClient().from("products").select("metal").eq("status", "active").neq("metal", "");
     return [...new Set((data ?? []).map((p) => p.metal))].sort();
@@ -77,7 +81,8 @@ export const getMetals = unstable_cache(
   { tags: ["catalog"], revalidate: 600 },
 );
 
-export const getProduct = unstable_cache(
+export const getProduct = async (slug: string) => (isPreview ? preview.product(slug) : cachedProduct(slug));
+const cachedProduct = unstable_cache(
   async (slug: string): Promise<Product | null> => {
     const { data, error } = await publicClient()
       .from("products")
@@ -112,8 +117,8 @@ export async function getRelated(product: Product, count = 4) {
 }
 
 export async function getCardsBySlug(slugs: string[]) {
-  const { data } = await publicClient().from("product_cards").select(CARD).eq("status", "active").in("slug", slugs.slice(0, 24));
-  const cards = (data ?? []) as unknown as Card[];
+  const cards = isPreview ? preview.cards
+    : ((await publicClient().from("product_cards").select(CARD).eq("status", "active").in("slug", slugs.slice(0, 24))).data ?? []) as unknown as Card[];
   return slugs.map((s) => cards.find((c) => c.slug === s)).filter((c): c is Card => !!c);
 }
 export type Db = Database;

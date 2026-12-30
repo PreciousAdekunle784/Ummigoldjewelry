@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { env } from "@/lib/env";
+import { env, isPreview } from "@/lib/env";
 import "./globals.css";
 
 const bellefair = localFont({ variable: "--font-bellefair", src: "./fonts/bellefair-latin-400-normal.woff2", weight: "400", display: "swap", adjustFontFallback: "Times New Roman" });
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: "UMMIGOLD JEWELRY | Gold worth handing down", template: "%s | UMMIGOLD JEWELRY" },
   description,
+  ...(isPreview && { robots: { index: false } }),
   applicationName: "UMMIGOLD JEWELRY",
   openGraph: { type: "website", siteName: "UMMIGOLD JEWELRY", title: "UMMIGOLD JEWELRY", description, images: [{ url: "/samples/hero-desktop.webp", width: 2200, height: 1210 }] },
   twitter: { card: "summary_large_image" },

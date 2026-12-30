@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { claimCart, forgetCart } from "@/lib/cart";
-import { env } from "@/lib/env";
+import { env, isPreview } from "@/lib/env";
 import { allowAttempt } from "@/lib/guard";
 import { getUser, serviceClient, sessionClient } from "@/lib/supabase/server";
 import type { FormState } from "./forms";
@@ -13,10 +13,13 @@ const password = z.string().min(8, "Use at least 8 characters.").max(72, "Use 72
 /** Only ever redirect within this site. */
 const safeNext = (v: FormDataEntryValue | null, fallback: string) => (typeof v === "string" && /^\/(?![/\\])/.test(v) ? v : fallback);
 
+const CLOSED = "Accounts open when the shop does. Please check back soon.";
+
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   const values = { email: String(form.get("email") ?? "") };
   const e = email.safeParse(values.email);
   if (!e.success) return { errors: { email: e.error.issues[0].message }, values };
+  if (isPreview) return { message: form.get("area") === "admin" ? "The dashboard needs a database. Connect Supabase first (see README)." : CLOSED, values };
   if (!(await allowAttempt("signin", 10, 600))) return { message: "Too many attempts. Please wait ten minutes and try again.", values };
   const db = await sessionClient();
   const { data, error } = await db.auth.signInWithPassword({ email: e.data, password: String(form.get("password") ?? "") });
@@ -38,6 +41,7 @@ export async function register(_: FormState, form: FormData): Promise<FormState>
   const values = { email: raw.email ?? "", full_name: raw.full_name ?? "" };
   const p = z.object({ full_name: z.string().trim().min(1, "Enter your name.").max(120), email, password }).safeParse(raw);
   if (!p.success) return { errors: Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.message])), values };
+  if (isPreview) return { message: CLOSED, values };
   if (!(await allowAttempt("register", 6, 3600))) return { message: "Too many attempts. Please try again later.", values };
   const db = await sessionClient();
   const { data, error } = await db.auth.signUp({ email: p.data.email, password: p.data.password, options: { data: { full_name: p.data.full_name }, emailRedirectTo: `${env.siteUrl}/account/callback` } });
@@ -56,6 +60,7 @@ export async function signOut() {
 export async function requestReset(_: FormState, form: FormData): Promise<FormState> {
   const p = email.safeParse(form.get("email") ?? "");
   if (!p.success) return { errors: { email: p.error.issues[0].message } };
+  if (isPreview) return { message: CLOSED };
   if (!(await allowAttempt("reset", 5, 3600))) return { message: "Too many attempts. Please try again later." };
   await (await sessionClient()).auth.resetPasswordForEmail(p.data, { redirectTo: `${env.siteUrl}/account/callback?next=/account/new-password` });
   return { ok: true, message: "If there is an account with that email, a link to choose a new password is on its way." };
@@ -64,6 +69,7 @@ export async function requestReset(_: FormState, form: FormData): Promise<FormSt
 export async function setPassword(_: FormState, form: FormData): Promise<FormState> {
   const p = password.safeParse(form.get("password") ?? "");
   if (!p.success) return { errors: { password: p.error.issues[0].message } };
+  if (isPreview) return { message: CLOSED };
   const { error } = await (await sessionClient()).auth.updateUser({ password: p.data });
   if (error) return { message: error.code === "same_password" ? "Choose a password you have not used here before." : "This link has expired. Request a new one." };
   redirect("/account");

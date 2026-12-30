@@ -66,7 +66,7 @@ export function ShopProvider({ currency, children }: { currency: string; childre
     discount: (code) => run(code ? applyDiscount(code) : removeDiscount(), true),
     wish: async (id) => {
       setShop((s) => s && { ...s, wishlist: s.wishlist.includes(id) ? s.wishlist.filter((x) => x !== id) : [id, ...s.wishlist] });
-      await run(toggleWishlist(id));
+      if (await run(toggleWishlist(id))) setDrawerState(true); // the drawer is where the reason is shown
     },
   }), [shop, currency, pending, notice, drawer, quickView, run]);
   return <ShopContext value={value}>{children}</ShopContext>;

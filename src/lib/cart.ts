@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { isPreview } from "./env";
 import { serviceClient } from "./supabase/server";
 
 export type CartItem = {
@@ -17,6 +18,7 @@ const UUID = /^[0-9a-f-]{36}$/i;
 const emptyQuote: Quote = { items: [], subtotal: 0, code: null, code_problem: null, code_min_subtotal: null, code_applied: false, free_shipping: false, discount: 0, shipping: null, shipping_name: null, total: 0 };
 
 export async function getCartId() {
+  if (isPreview) return null;
   const id = (await cookies()).get(COOKIE)?.value;
   return id && UUID.test(id) ? id : null;
 }

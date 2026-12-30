@@ -7,6 +7,7 @@ import { retryPayment } from "@/lib/actions/checkout";
 import { getContent } from "@/lib/content";
 import { countryName } from "@/lib/countries";
 import { cx } from "@/lib/cx";
+import { isPreview } from "@/lib/env";
 import { mediaUrl } from "@/lib/media";
 import { formatMoney } from "@/lib/money";
 import { getUser, serviceClient } from "@/lib/supabase/server";
@@ -17,6 +18,7 @@ const LABEL = { received: "Received", processing: "Being prepared", shipped: "On
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<{ key?: string }> }) {
   const [{ number }, { key }, user, { payment, store }] = await Promise.all([params, searchParams, getUser(), getContent()]);
+  if (isPreview) notFound();
   const { data: o } = await serviceClient().from("orders").select("*, items:order_items(*), events:order_events(*)").eq("number", number.toUpperCase()).maybeSingle();
   // opened with the private link from checkout, or by the account that placed it
   if (!o || !(key === o.access_token || (user && o.user_id === user.id))) notFound();

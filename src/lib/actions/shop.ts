@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import { ensureCart, getCartId, getQuote, getShop, type Shop } from "@/lib/cart";
+import { isPreview, PREVIEW_ORDERS } from "@/lib/env";
 import { allowAttempt } from "@/lib/guard";
 import { serviceClient } from "@/lib/supabase/server";
 
@@ -9,6 +10,7 @@ const id = z.uuid();
 const reply = async (error?: string): Promise<Result> => ({ ...(await getShop()), ...(error && { error }) });
 
 export async function addToCart(variantId: string, quantity = 1): Promise<Result> {
+  if (isPreview) return reply(PREVIEW_ORDERS);
   const q = z.int().min(1).max(20).safeParse(quantity);
   if (!id.safeParse(variantId).success || !q.success) return reply("That piece could not be added.");
   const db = serviceClient();
@@ -58,6 +60,7 @@ export async function removeDiscount(): Promise<Result> {
 }
 
 export async function toggleWishlist(productId: string): Promise<Result> {
+  if (isPreview) return reply("This is a preview of our new shop. Saving pieces opens soon.");
   if (!id.safeParse(productId).success) return reply();
   const cart = await ensureCart();
   const db = serviceClient();

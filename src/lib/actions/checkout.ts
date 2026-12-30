@@ -6,6 +6,7 @@ import { getCartId, getQuote, type Quote } from "@/lib/cart";
 import { getContent } from "@/lib/content";
 import { isCountry } from "@/lib/countries";
 import { emailOrderReceived } from "@/lib/email";
+import { isPreview, PREVIEW_ORDERS } from "@/lib/env";
 import { allowAttempt } from "@/lib/guard";
 import { getPaymentOptions, loadOrder, startPayment } from "@/lib/payments";
 import { getUser, serviceClient } from "@/lib/supabase/server";
@@ -41,6 +42,7 @@ export async function placeOrder(_: CheckoutState, form: FormData): Promise<Chec
     return { errors, message: "Some details need your attention." };
   }
   const d = parsed.data;
+  if (isPreview) return { message: PREVIEW_ORDERS };
   if (!(await getPaymentOptions()).some((p) => p.id === d.payment)) return { errors: { payment: "That payment method is not available." } };
   if (!(await allowAttempt("order", 10, 3600))) return { message: "Too many orders from this connection. Please try again later or contact us." };
   const cart = await getCartId();

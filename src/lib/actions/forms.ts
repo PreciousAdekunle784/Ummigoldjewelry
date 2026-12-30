@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getContent } from "@/lib/content";
+import { isPreview } from "@/lib/env";
 import { sendEmail } from "@/lib/email";
 import { allowAttempt } from "@/lib/guard";
 import { serviceClient } from "@/lib/supabase/server";
@@ -19,6 +20,7 @@ export async function sendMessage(_: FormState, form: FormData): Promise<FormSta
     message: z.string().trim().min(10, "Write a little more so we can help.").max(4000),
   }).safeParse(raw);
   if (!p.success) return { errors: problems(p.error), values: raw };
+  if (isPreview) return { message: "Messages open when the shop does, so this was not sent. Please check back soon.", values: raw };
   if (!(await allowAttempt("contact", 5, 3600))) return { message: "You have sent several messages already. Please try again in an hour.", values: raw };
   const { error } = await serviceClient().from("contact_messages").insert(p.data);
   if (error) return { message: "Your message could not be sent. Please try again.", values: raw };
@@ -31,6 +33,7 @@ export async function subscribe(_: FormState, form: FormData): Promise<FormState
   if (form.get("website")) return { ok: true, message: "You are on the list." };
   const p = email.safeParse(form.get("email") ?? "");
   if (!p.success) return { errors: { email: p.error.issues[0].message } };
+  if (isPreview) return { message: "Sign-up opens when the shop does. Please check back soon." };
   if (!(await allowAttempt("newsletter", 8, 3600))) return { message: "Please try again later." };
   const { error } = await serviceClient().from("newsletter_subscribers").upsert({ email: p.data.toLowerCase() }, { ignoreDuplicates: true });
   return error ? { message: "That did not work. Please try again." } : { ok: true, message: "You are on the list." };
@@ -39,6 +42,7 @@ export async function subscribe(_: FormState, form: FormData): Promise<FormState
 export async function trackOrder(_: FormState, form: FormData): Promise<FormState> {
   const values = { number: String(form.get("number") ?? "").trim().toUpperCase(), email: String(form.get("email") ?? "").trim().toLowerCase() };
   if (!values.number || !values.email) return { message: "Enter both your order number and email address.", values };
+  if (isPreview) return { message: "The shop has not opened yet, so there are no orders to track.", values };
   if (!(await allowAttempt("track", 10, 900))) return { message: "Too many attempts. Please try again in 15 minutes.", values };
   const number = values.number.startsWith("UG-") ? values.number : `UG-${values.number}`;
   const { data } = await serviceClient().from("orders").select("number, access_token").eq("number", number).eq("email", values.email).maybeSingle();

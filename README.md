@@ -13,6 +13,12 @@ The site ships with sample content so you can see it working. Replace or confirm
 - **Contact details and social links** are empty and stay hidden until you add them in Dashboard → Site content.
 - **Testimonials** stay hidden until you publish real ones.
 
+## Deploy a preview first (no database)
+
+Deploy the repository with no environment variables and the shop runs as a preview. Every page and the sample pieces can be browsed, and a bar at the top says ordering opens soon. The cart, checkout, accounts, contact form and dashboard explain that they are not open yet, nothing is stored, and search engines are asked to stay away.
+
+To turn it into the real shop, follow the steps below, add the environment variables to your host and redeploy.
+
 ## Set it up
 
 1. Create a project at [supabase.com](https://supabase.com).

@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { env } from "@/lib/env";
+import { env, isPreview } from "@/lib/env";
 
 /**
  * Keeps the sign-in session fresh and turns signed-out visitors away from private areas.
@@ -9,6 +9,11 @@ import { env } from "@/lib/env";
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
+  if (isPreview) {
+    const { pathname } = request.nextUrl;
+    if (pathname.startsWith("/admin") && pathname !== "/admin/login") return NextResponse.redirect(new URL("/admin/login", request.url));
+    return response;
+  }
   const supabase = createServerClient(env.supabaseUrl, env.supabaseKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),

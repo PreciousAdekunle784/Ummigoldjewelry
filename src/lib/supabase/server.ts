@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import type { Database } from "@/lib/database.types";
-import { env } from "@/lib/env";
+import { env, isPreview } from "@/lib/env";
 
 /** Anonymous client for public, cacheable reads. Row security limits it to published data. */
 export const publicClient = () =>
@@ -33,6 +33,7 @@ export const serviceClient = () =>
 
 /** The signed-in user, verified with the auth server, or null. */
 export const getUser = cache(async () => {
+  if (isPreview) return null;
   const jar = await cookies();
   if (!jar.getAll().some((c) => c.name.startsWith("sb-"))) return null;
   const { data } = await (await sessionClient()).auth.getUser();
