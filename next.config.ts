@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 
-const supabase = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "http://127.0.0.1:54321");
+// Hosts can use the plain names instead of the NEXT_PUBLIC_ ones. Only these three, which are safe to show in
+// a browser, are passed on. The secret key must never be added here.
+const shared: Record<string, string> = {};
+for (const name of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SITE_URL"]) {
+  const value = process.env[`NEXT_PUBLIC_${name}`] || process.env[name];
+  if (value) shared[`NEXT_PUBLIC_${name}`] = value;
+}
+const supabase = new URL(shared.NEXT_PUBLIC_SUPABASE_URL || "http://127.0.0.1:54321");
 const isLocal = ["127.0.0.1", "localhost"].includes(supabase.hostname);
 
 const nextConfig: NextConfig = {
+  env: shared,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

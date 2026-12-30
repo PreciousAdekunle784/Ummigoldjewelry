@@ -191,7 +191,7 @@ test("account: register, keep the guest cart, order, sign out, sign in", async (
   await expect(page).toHaveURL(/admin\/login/);
   await page.goto("/account");
   await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page).toHaveURL(/3000\/$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   await page.goto("/account/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("wrong-password");

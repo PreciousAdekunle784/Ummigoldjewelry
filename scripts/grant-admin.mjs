@@ -3,9 +3,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 const [email, password] = process.argv.slice(2);
-const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
+const { SUPABASE_SECRET_KEY: key } = process.env, url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 if (!email || !url || !key) {
-  console.error("Usage: npm run admin:grant -- owner@example.com [password]\nNEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY must be set in .env.local");
+  console.error("Usage: npm run admin:grant -- owner@example.com [password]\nSUPABASE_URL and SUPABASE_SECRET_KEY must be set in .env.local");
   process.exit(1);
 }
 const db = createClient(url, key, { auth: { persistSession: false } });

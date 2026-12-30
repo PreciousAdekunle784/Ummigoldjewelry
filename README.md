@@ -36,7 +36,7 @@ To turn it into the real shop, follow the steps below, add the environment varia
 
 ### Put it online
 
-Import the repository in Vercel (or any Node host), add the same variables with `NEXT_PUBLIC_SITE_URL` set to your real address, and deploy.
+Import the repository in Vercel (or any Node host), add the same variables with `SITE_URL` set to your real address, and deploy.
 
 ### Take card payments
 
